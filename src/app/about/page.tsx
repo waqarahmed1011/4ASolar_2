@@ -84,7 +84,7 @@ export default function AboutPage() {
           title={["Clean energy that's", "accessible to everyone."]}
           paragraphs={[
             "With a team of experienced professionals, we specialize in evaluating, designing, installing and maintaining cutting-edge solar PV and energy storage systems tailored to the unique needs of our customers. Our solutions are engineered for each individual site to maximize efficiency and savings while contributing to a cleaner planet.",
-            "With a vision to make clean energy accessible to everyone, we provide tailored solutions that help individuals and businesses reduce their electricity bills and achieve energy independence. We also provide complete consultation services and solar designs — including solar plan sets for permitting.",
+            "With a vision to make clean energy accessible to everyone in Illinois, we provide tailored solutions that help individuals and businesses reduce their electricity bills and achieve energy independence. We also provide complete consultation services and solar designs — including solar plan sets for permitting.",
           ]}
           bullets={["Attention to detail", "Quality workmanship", "Dedication to customer satisfaction"]}
           image="/images/photos/installer-sunny-roof.jpg"
@@ -147,7 +147,7 @@ export default function AboutPage() {
                 <p className="lead" style={{ marginTop: 20 }}>
                   Sam Syed brings fifteen years of solar electric and advanced energy storage design and installation experience.
                   Before solar, he spent a decade as a Senior Electrical Engineer at Motorola designing secure cryptographic
-                  hardware. He has run highly respected solar companies in San Diego, California, and now brings that knowledge
+                  hardware. He has run two successful, highly respected solar companies in San Diego, California, and now brings that knowledge
                   and experience home to Illinois.
                 </p>
                 <p className="lead" style={{ marginTop: 18 }}>
