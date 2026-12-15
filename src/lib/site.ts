@@ -78,8 +78,8 @@ export const ABOUT_LINKS = COMPANY_LINKS;
 export const NAV: NavGroup[] = [
   { label: "Services", children: SERVICE_LINKS },
   { label: "Get Started", children: GET_STARTED_LINKS },
-  { label: "Resources", children: RESOURCE_LINKS },
   { label: "Company", children: COMPANY_LINKS },
+  { label: "Resources", children: RESOURCE_LINKS },
 ];
 
 // Review platforms. Replace the placeholder URLs once the real profile links are confirmed.

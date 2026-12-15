@@ -124,14 +124,6 @@ export default function AboutPage() {
                     </a>
                   ))}
                 </div>
-                <p className="founder-sub">Certifications</p>
-                <ul className="founder-creds">
-                  {CREDENTIALS.map((c) => <li key={c}>{c}</li>)}
-                </ul>
-                <p className="founder-sub">Expertise</p>
-                <ul className="founder-creds">
-                  {EXPERTISE.map((c) => <li key={c}>{c}</li>)}
-                </ul>
               </div>
             </Reveal>
             <div>
@@ -160,6 +152,20 @@ export default function AboutPage() {
                   That background is why every 4A Solar system is sized on engineering math — the right size for your actual
                   needs, no pressure, no guesswork.
                 </p>
+              </Reveal>
+              <Reveal delay={0.15} className="founder-lists">
+                <div>
+                  <p className="founder-sub">Certifications</p>
+                  <ul className="founder-creds">
+                    {CREDENTIALS.map((c) => <li key={c}>{c}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <p className="founder-sub">Expertise</p>
+                  <ul className="founder-creds">
+                    {EXPERTISE.map((c) => <li key={c}>{c}</li>)}
+                  </ul>
+                </div>
               </Reveal>
             </div>
           </div>
@@ -203,8 +209,8 @@ export default function AboutPage() {
       </main>
       <SiteFooter />
       <style>{`
-        .founder { display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 72px; align-items: start; }
-        .founder-card { background: #eee8e2; border-radius: 28px; overflow: hidden; }
+        .founder { display: grid; grid-template-columns: 0.85fr 1.25fr; gap: 64px; align-items: start; }
+        .founder-card { background: #eee8e2; border-radius: 28px; overflow: hidden; position: sticky; top: 110px; }
         .founder-photo { position: relative; aspect-ratio: 2000 / 1676; background: #d9d2cb; }
         .founder-body { padding: 30px 36px 36px; }
         .founder-badges { display: flex; gap: 10px; align-items: center; margin: 22px 0 6px; flex-wrap: wrap; }
@@ -213,6 +219,8 @@ export default function AboutPage() {
         .founder-badges a:focus-visible { outline: 2px solid #ff5938; outline-offset: 3px; }
         .founder-badges img { background: #fff; border-radius: 10px; padding: 6px; display: block; }
         .founder-sub { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #9f908d; margin: 22px 0 10px; }
+        .founder-lists { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px 40px; margin-top: 30px; padding-top: 8px; border-top: 1px solid rgba(31,30,30,0.08); }
+        @media (max-width: 640px) { .founder-lists { grid-template-columns: 1fr; } }
         .founder-creds { display: grid; gap: 8px; }
         .founder-creds li { font-size: 14.5px; color: #3d3a39; padding-left: 18px; position: relative; }
         .founder-creds li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #FF5938; }
@@ -220,7 +228,7 @@ export default function AboutPage() {
         .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.12); }
         .timeline-year { color: #FF5938; font-size: 15px; letter-spacing: 0.04em; padding-top: 4px; }
         .about-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-        @media (max-width: 900px) { .founder-body { padding: 24px; } .founder, .about-quotes { grid-template-columns: 1fr; gap: 32px; } .timeline-item { grid-template-columns: 1fr; gap: 8px; } }
+        @media (max-width: 900px) { .founder-card { position: static; } .founder-body { padding: 24px; } .founder, .about-quotes { grid-template-columns: 1fr; gap: 32px; } .timeline-item { grid-template-columns: 1fr; gap: 8px; } }
       `}</style>
     </>
   );

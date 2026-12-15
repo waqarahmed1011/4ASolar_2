@@ -93,11 +93,11 @@ export const REVIEWS: Review[] = [
   },
   {
     group: "customer",
-    name: "Mohammed Saleem",
-    title: "Founder & CEO, sVector",
-    context: "1.2 MW solar projects, Kuwait Ministry of Electricity & Water",
+    name: "Karen M.",
+    title: "Homeowner · Poway, CA",
+    context: "Yelp review",
     quote:
-      "I worked with Muqheet on 1.2 MW solar projects for the Kuwait Ministry of Electricity and Water. Muqheet brings 100% dedication to a project. He is very sound technically and creative in providing solutions. He is a tremendous resource to us when we need help and advice on projects with solar, solar thermal and wind energy elements.",
+      "Sam spent three hours with us surveying our property, reviewing a year of energy bills and educating us on the science of solar. He answered every question thoroughly and impartially, including the limitations of a system for our home. He is the personification of an ethical businessman combined with impressive knowledge.",
   },
   {
     group: "customer",

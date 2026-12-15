@@ -325,9 +325,34 @@ function Scene({ f, micro, focus, flows, onPick, walkthrough }: { f: Flows; micr
         </g>
       )}
 
+      {/* Drifting clouds (fade out at night) */}
+      <g opacity={0.25 + day * 0.65} aria-hidden="true">
+        {[
+          { x: 120, y: 120, k: 1, d: 0 },
+          { x: 760, y: 70, k: 0.8, d: -24 },
+          { x: 420, y: 170, k: 0.6, d: -48 },
+        ].map((c, i) => (
+          <g key={i} className="hsw-cloud" style={{ animationDelay: `${c.d}s` }}>
+            <g transform={`translate(${c.x} ${c.y}) scale(${c.k})`} fill={mix("3a4766", "ffffff", day)}>
+              <ellipse cx="0" cy="0" rx="58" ry="22" />
+              <ellipse cx="-34" cy="6" rx="34" ry="16" />
+              <ellipse cx="38" cy="4" rx="40" ry="18" />
+              <ellipse cx="6" cy="-16" rx="32" ry="20" />
+            </g>
+          </g>
+        ))}
+      </g>
+
       {/* Ground */}
       <rect y="600" width="1200" height="100" fill="url(#hsw-ground)" />
       <rect y="600" width="1200" height="3" fill="rgba(0,0,0,0.12)" />
+      {/* Background trees */}
+      <g aria-hidden="true" fill={mix("1f2e22", "4f8a3c", day)}>
+        <ellipse cx="60" cy="560" rx="46" ry="62" />
+        <rect x="56" y="580" width="8" height="24" fill={mix("2a211a", "6b4a2f", day)} />
+        <ellipse cx="128" cy="575" rx="32" ry="44" opacity="0.9" />
+        <rect x="125" y="590" width="6" height="14" fill={mix("2a211a", "6b4a2f", day)} />
+      </g>
       {[40, 990, 1160].map((x, i) => (
         <g key={x} transform={`translate(${x} 600)`} opacity={0.9}>
           <rect x="-4" y={-60 - i * 10} width="8" height={60 + i * 10} fill="#5a4636" />
@@ -527,6 +552,70 @@ function MiniBars({ rows }: { rows: { label: string; v: number; color: string }[
   );
 }
 
+
+/* ── 24-hour chart (Explore mode) ─────────────────────────────────────────── */
+const PRICE = 0.17; // illustrative all-in ComEd residential rate, $/kWh
+const DAY = Array.from({ length: 97 }, (_, i) => {
+  const t = i * 0.25;
+  return { t, pv: solarKw(t), load: houseKw(t) + evKw(t), soc: SOC_BY_QUARTER[Math.min(95, i)] };
+});
+
+function solarSoFar(t: number) {
+  let kwh = 0;
+  for (let x = 0; x < t; x += 0.25) kwh += solarKw(x) * Math.min(0.25, t - x);
+  return kwh;
+}
+
+function DayChart({ t, onScrub }: { t: number; onScrub: (t: number) => void }) {
+  const W = 340, H = 112, P = { l: 6, r: 6, t: 10, b: 20 };
+  const max = 7;
+  const x = (v: number) => P.l + (v / 24) * (W - P.l - P.r);
+  const y = (v: number) => H - P.b - (v / max) * (H - P.t - P.b);
+  const ySoc = (v: number) => H - P.b - (v / 100) * (H - P.t - P.b);
+  const pvLine = DAY.map((d, i) => `${i ? "L" : "M"}${x(d.t).toFixed(1)} ${y(d.pv).toFixed(1)}`).join(" ");
+  const pvArea = `${pvLine} L${x(24)} ${y(0)} L${x(0)} ${y(0)} Z`;
+  const loadLine = DAY.map((d, i) => `${i ? "L" : "M"}${x(d.t).toFixed(1)} ${y(d.load).toFixed(1)}`).join(" ");
+  const socLine = DAY.map((d, i) => `${i ? "L" : "M"}${x(d.t).toFixed(1)} ${ySoc(d.soc).toFixed(1)}`).join(" ");
+  const drag = useRef(false);
+  const scrub = (e: React.PointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const v = clamp(((e.clientX - r.left) / r.width) * W, P.l, W - P.r);
+    onScrub(Math.round(((v - P.l) / (W - P.l - P.r)) * 24 * 4) / 4 % 24);
+  };
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="hsw-chart"
+      aria-hidden="true"
+      onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); scrub(e); }}
+      onPointerMove={(e) => { if (drag.current) scrub(e); }}
+      onPointerUp={() => { drag.current = false; }}
+    >
+      <defs>
+        <linearGradient id="hsw-pv-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={C.dc} stopOpacity="0.55" />
+          <stop offset="1" stopColor={C.dc} stopOpacity="0.05" />
+        </linearGradient>
+      </defs>
+      {[0, 6, 12, 18, 24].map((h) => (
+        <g key={h}>
+          <line x1={x(h)} x2={x(h)} y1={P.t} y2={H - P.b} stroke="rgba(31,30,30,0.07)" />
+          <text x={x(h)} y={H - 6} textAnchor={h === 0 ? "start" : h === 24 ? "end" : "middle"} className="hsw-chart-t">
+            {h === 0 || h === 24 ? "12a" : h === 12 ? "12p" : h < 12 ? `${h}a` : `${h - 12}p`}
+          </text>
+        </g>
+      ))}
+      <path d={pvArea} fill="url(#hsw-pv-fill)" />
+      <path d={pvLine} fill="none" stroke={C.dc} strokeWidth="2" />
+      <path d={loadLine} fill="none" stroke="#6b6361" strokeWidth="1.6" strokeDasharray="4 3" />
+      <path d={socLine} fill="none" stroke={C.bat} strokeWidth="1.8" />
+      <line x1={x(t)} x2={x(t)} y1={P.t - 4} y2={H - P.b} stroke="#1f1e1e" strokeWidth="1.5" />
+      <circle cx={x(t)} cy={y(solarKw(t))} r="4.5" fill="#fff" stroke={C.dc} strokeWidth="2.5" />
+      <circle cx={x(t)} cy={ySoc(SOC_BY_QUARTER[Math.min(95, Math.round(t * 4))])} r="3.5" fill="#fff" stroke={C.bat} strokeWidth="2" />
+    </svg>
+  );
+}
+
 /* ── Main component ───────────────────────────────────────────────────────── */
 export function HowSolarWorks({ id = "how-solar-works" }: { id?: string }) {
   const [mode, setMode] = useState<"walk" | "explore">("walk");
@@ -714,6 +803,7 @@ export function HowSolarWorks({ id = "how-solar-works" }: { id?: string }) {
 
         {mode === "walk" ? (
           <div className="hsw-card" aria-live="polite">
+            <div className="hsw-card-in">
             <ol className="hsw-steps" aria-label="Steps">
               {STEPS.map((st, i) => (
                 <li key={st.title}>
@@ -742,48 +832,56 @@ export function HowSolarWorks({ id = "how-solar-works" }: { id?: string }) {
                 <button type="button" className="virya-btn-primary" onClick={() => { setMode("explore"); setExploreT(13); }}>Explore a full day →</button>
               )}
             </div>
+            </div>
           </div>
         ) : (
           <div className="hsw-card">
-            <p className="hsw-count">Explore a day</p>
-            <h3 className="hsw-title">24 hours with solar + battery</h3>
-            <p className="hsw-text">
-              Drag through a typical clear summer day for an 8 kW system with a 13.5 kWh battery. Watch production rise and
-              fall, the battery fill at midday and carry the evening, and the meter change direction.
-            </p>
-            <div className="hsw-time">
-              <label htmlFor={`${id}-time`}>Time of day <strong>{clock(exploreT)}</strong></label>
-              <input id={`${id}-time`} type="range" className="range" min={0} max={23.75} step={0.25} value={exploreT} onChange={(e) => { setPlaying(false); setExploreT(Number(e.target.value)); }} />
-              <div className="hsw-ticks" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+            <div className="hsw-card-in">
+            <div className="hsw-body">
+              <p className="hsw-count">Explore a day</p>
+              <h3 className="hsw-title">24 hours with solar + battery</h3>
+              <p className="hsw-sub">8 kW system · 13.5 kWh battery · drag the chart</p>
+              <div className="hsw-chart-wrap">
+                <DayChart t={exploreT} onScrub={(v) => { setPlaying(false); setExploreT(v); }} />
+                <ul className="hsw-chart-key" aria-hidden="true">
+                  <li><i style={{ background: C.dc }} /> Solar</li>
+                  <li><i className="is-dash" /> Home use</li>
+                  <li><i style={{ background: C.bat }} /> Battery %</li>
+                </ul>
+              </div>
+              <div className="hsw-time">
+                <label htmlFor={`${id}-time`} className="sr-only">Time of day</label>
+                <input id={`${id}-time`} type="range" className="range" min={0} max={23.75} step={0.25} value={exploreT} aria-valuetext={clock(exploreT)} onChange={(e) => { setPlaying(false); setExploreT(Number(e.target.value)); }} />
+              </div>
+              <div className="hsw-ctrls">
+                <button type="button" className="virya-btn-primary hsw-play" onClick={() => setPlaying((p) => !p)}>
+                  {playing ? "❚❚ Pause" : "▶ Play"}
+                </button>
+                <label className="hsw-switch">
+                  <input type="checkbox" checked={outage} onChange={(e) => setOutage(e.target.checked)} />
+                  <span /> Outage
+                </label>
+                <label className="hsw-switch">
+                  <input type="checkbox" checked={micro} onChange={(e) => setMicro(e.target.checked)} />
+                  <span /> Microinverters
+                </label>
+              </div>
+              <div className="hsw-tally">
+                <div><span>Solar made so far</span><strong>{solarSoFar(exploreT).toFixed(1)} kWh</strong></div>
+                <div><span>Worth about</span><strong className="is-money">${(solarSoFar(exploreT) * PRICE).toFixed(2)}</strong></div>
+                <div><span>Full day</span><strong>${(solarSoFar(24) * PRICE).toFixed(2)}</strong></div>
+              </div>
+              {f.outage && f.curtailed > 0.05 && (
+                <p className="hsw-fine">Battery full during the outage, so the inverter dials production back to match what the home needs.</p>
+              )}
             </div>
-            <div className="hsw-ctrls">
-              <button type="button" className="virya-btn-primary" onClick={() => setPlaying((p) => !p)}>
-                {playing ? "Pause" : "Play the day"}
-              </button>
-              <label className="hsw-switch">
-                <input type="checkbox" checked={outage} onChange={(e) => setOutage(e.target.checked)} />
-                <span /> Simulate a grid outage
-              </label>
-              <label className="hsw-switch">
-                <input type="checkbox" checked={micro} onChange={(e) => setMicro(e.target.checked)} />
-                <span /> Microinverters
-              </label>
             </div>
-            <MiniBars
-              rows={[
-                { label: "Solar production", v: f.pv, color: C.dc },
-                { label: "Home & EV use", v: f.house + f.ev, color: "#9f908d" },
-                { label: f.charge >= 0 ? "Charging battery" : "Battery supplying", v: f.charge, color: C.bat },
-                { label: f.outage ? "Grid (down)" : f.grid >= 0 ? "Sent to grid" : "From grid", v: f.outage ? 0 : f.grid, color: f.grid >= 0 ? C.ac : C.grid },
-              ]}
-            />
-            {f.outage && f.curtailed > 0.05 && (
-              <p className="hsw-fine">Battery full during the outage, so the inverter dials production back to match what the home needs.</p>
-            )}
-            <p className="hsw-fine">Illustrative model of a clear summer day. Your real numbers depend on your roof, usage and equipment; we model them precisely in your free design.</p>
           </div>
         )}
       </div>
+      {mode === "explore" && (
+        <p className="hsw-foot">Illustrative clear summer day at 17¢/kWh. We model your real roof, usage and rate in your free design.</p>
+      )}
 
       <style>{`
         .hsw { --hsw-r: 24px; }
@@ -794,7 +892,8 @@ export function HowSolarWorks({ id = "how-solar-works" }: { id?: string }) {
         .hsw-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: #6b6361; }
         .hsw-legend li { display: inline-flex; align-items: center; gap: 7px; }
         .hsw-legend i { width: 18px; height: 5px; border-radius: 3px; display: inline-block; }
-        .hsw-stage { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 20px; align-items: stretch; }
+        .hsw-stage { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(340px, 1fr); gap: 20px; align-items: stretch; max-width: calc((100svh - 240px) * 2.78 + 20px); margin-inline: auto; }
+        .hsw-top { max-width: calc((100svh - 240px) * 2.78 + 20px); margin-inline: auto; }
         .hsw-scene { position: relative; border-radius: var(--hsw-r); overflow: hidden; background: #0b1430; box-shadow: 0 30px 70px -30px rgba(15,20,30,0.45); align-self: start; }
         .hsw-svg { display: block; width: 100%; height: auto; }
         .hsw-clock { position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,0.9); color: #1f1e1e; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
@@ -830,13 +929,20 @@ export function HowSolarWorks({ id = "how-solar-works" }: { id?: string }) {
         @keyframes hswSpin { to { transform: rotate(360deg); } }
         .hsw-star { animation: hswTwinkle 3s ease-in-out infinite; }
         @keyframes hswTwinkle { 50% { opacity: .3; } }
+        .hsw-cloud { animation: hswDrift 90s linear infinite; }
+        @keyframes hswDrift { from { transform: translateX(-260px); } to { transform: translateX(1300px); } }
         .hsw-pulse { animation: hswPulse 1.6s ease-in-out infinite; }
         @keyframes hswPulse { 50% { opacity: .45; } }
         .hsw-ray { stroke: #ffd864; stroke-width: 3; stroke-dasharray: 10 22; stroke-linecap: round; opacity: .85; animation: hswRay 1.4s linear infinite; }
         @keyframes hswRay { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
         .hsw-glint { transition: opacity .6s ease; }
-        .hsw-card { background: #fff; border-radius: var(--hsw-r); padding: clamp(22px, 2.4vw, 32px); display: flex; flex-direction: column; border: 1px solid rgba(31,30,30,0.08); box-shadow: 0 30px 70px -40px rgba(15,20,30,0.35); }
-        .hsw-steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 22px; }
+        .hsw-card { background: #fff; border-radius: var(--hsw-r); border: 1px solid rgba(31,30,30,0.08); box-shadow: 0 30px 70px -40px rgba(15,20,30,0.35); position: relative; overflow: hidden; }
+        .hsw-card-in { padding: clamp(20px, 2vw, 28px); display: flex; flex-direction: column; height: 100%; }
+        @media (min-width: 1101px) {
+          .hsw-card-in { position: absolute; inset: 0; }
+          .hsw-card-in > .hsw-body { overflow-y: auto; min-height: 0; scrollbar-width: thin; margin-right: -8px; padding-right: 8px; }
+        }
+        .hsw-steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 16px; flex-shrink: 0; }
         .hsw-steps button { width: 100%; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
         .hsw-steps span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: #f2eeea; color: #6b6361; transition: background .25s, color .25s, transform .25s; }
         .hsw-steps em { font-style: normal; font-size: 11px; color: #9f908d; text-align: center; line-height: 1.2; }
@@ -844,11 +950,25 @@ export function HowSolarWorks({ id = "how-solar-works" }: { id?: string }) {
         .hsw-steps .is-on span { background: #ff5938; color: #fff; transform: scale(1.12); }
         .hsw-steps .is-on em { color: #1f1e1e; }
         .hsw-body { animation: hswIn .5s var(--ease-out, ease); flex: 1; }
+        .hsw-text-sm { font-size: 15px; line-height: 1.55; }
+        .hsw-chart-wrap { margin-top: 12px; background: #f8f5f2; border-radius: 14px; padding: 10px 10px 8px; }
+        .hsw-chart { width: 100%; height: auto; display: block; cursor: ew-resize; touch-action: none; }
+        .hsw-chart-t { font-size: 10px; fill: #9f908d; font-family: inherit; }
+        .hsw-chart-key { display: flex; gap: 14px; font-size: 12px; color: #6b6361; margin-top: 4px; padding-left: 4px; }
+        .hsw-chart-key li { display: inline-flex; align-items: center; gap: 6px; }
+        .hsw-chart-key i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+        .hsw-chart-key i.is-dash { background: repeating-linear-gradient(90deg, #6b6361 0 4px, transparent 4px 7px); }
+        .hsw-tally { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px 14px; padding: 12px 16px; background: #fff6f3; border-radius: 14px; }
+        .hsw-sub { font-size: 13.5px; color: #9f908d; margin-top: 4px; }
+        .hsw-tally span { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #9f908d; }
+        .hsw-tally strong { font-weight: 400; font-size: 19px; color: #1f1e1e; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .hsw-tally strong.is-money { color: #1d8a5f; }
         @keyframes hswIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
         .hsw-count { font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #ff5938; }
         .hsw-title { font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; color: #1f1e1e; margin-top: 8px; }
-        .hsw-text { margin-top: 12px; color: #4a4645; font-size: 16px; line-height: 1.65; }
-        .hsw-mini { margin-top: 18px; }
+        .hsw-text { margin-top: 10px; color: #4a4645; font-size: 15.5px; line-height: 1.6; }
+        .hsw-mini { margin-top: 14px; }
+        .hsw-mini .hsw-mini-svg { max-height: 132px; }
         .hsw-mini-svg { width: 100%; height: auto; display: block; background: #f8f5f2; border-radius: 14px; padding: 8px; }
         .hsw-mini-t { font-size: 11.5px; fill: #4a4645; font-family: inherit; }
         .hsw-mini-acc { fill: #c48a00; }
@@ -869,13 +989,15 @@ export function HowSolarWorks({ id = "how-solar-works" }: { id?: string }) {
         .hsw-note { margin-top: 18px; padding: 14px 16px; background: #f8f5f2; border-left: 3px solid #ff5938; border-radius: 0 12px 12px 0; }
         .hsw-note-k { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #9f908d; }
         .hsw-note p { font-size: 14.5px; line-height: 1.6; color: #3a3736; margin-top: 4px; }
-        .hsw-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+        .hsw-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; flex-wrap: wrap; flex-shrink: 0; padding-top: 14px; border-top: 1px solid rgba(31,30,30,0.06); }
         .hsw-nav button:disabled { opacity: .35; cursor: default; }
-        .hsw-time { margin-top: 18px; }
+        .hsw-time { margin-top: 10px; }
         .hsw-time label { display: flex; justify-content: space-between; font-size: 14px; color: #6b6361; margin-bottom: 8px; }
         .hsw-time strong { color: #1f1e1e; font-weight: 400; font-variant-numeric: tabular-nums; }
         .hsw-ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: #9f908d; margin-top: 6px; }
-        .hsw-ctrls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; margin: 18px 0; }
+        .hsw-ctrls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 12px 0; }
+        .hsw-play { padding: 10px 18px; font-size: 15px; }
+        .hsw-foot { font-size: 12.5px; color: #9f908d; text-align: right; margin: 10px auto 0; max-width: calc((100svh - 240px) * 2.78 + 20px); }
         .hsw-switch { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; color: #1f1e1e; cursor: pointer; }
         .hsw-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
         .hsw-switch span { width: 40px; height: 24px; border-radius: 99px; background: #d9d2cb; position: relative; transition: background .2s; flex-shrink: 0; }
@@ -896,7 +1018,7 @@ export function HowSolarWorks({ id = "how-solar-works" }: { id?: string }) {
           .hsw-legend { font-size: 12.5px; gap: 10px; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .hsw-dots, .hsw-meter.is-on, .hsw-star, .hsw-pulse, .hsw-ray, .hsw-photon, .hsw-electron, .hsw-mini-flow, .hsw-outage { animation: none !important; }
+          .hsw-dots, .hsw-meter.is-on, .hsw-star, .hsw-cloud, .hsw-pulse, .hsw-ray, .hsw-photon, .hsw-electron, .hsw-mini-flow, .hsw-outage { animation: none !important; }
           .hsw-dots { stroke-dasharray: none; }
           .hsw-body { animation: none; }
         }

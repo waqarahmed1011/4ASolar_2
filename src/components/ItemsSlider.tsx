@@ -45,7 +45,7 @@ const slides = [
   {
     href: "/ev-chargers",
     icon: "/icons/solar.svg",
-    image: "/images/photos/ev-garage.jpg",
+    image: "/images/photos/ev-wall-chargers.jpg",
     titleDark: "EV charger ",
     titleMuted: "installation",
     titleRest: " for home and business.",

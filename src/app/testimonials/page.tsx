@@ -6,7 +6,8 @@ import { PageHero, CTABand } from "@/components/page/blocks";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { REVIEWS, REVIEW_GROUP_LABELS, type ReviewGroup } from "@/content/reviews";
-import { YELP_REVIEWS, YELP_REVIEW_TOTAL } from "@/content/yelpReviews";
+import Link from "next/link";
+import { YELP_REVIEWS, YELP_REVIEW_TOTAL, TOP_YELP } from "@/content/yelpReviews";
 
 export const metadata = pageMetadata({
   title: "Testimonials & Reviews — What Clients Say About Sam Syed",
@@ -90,10 +91,10 @@ export default function TestimonialsPage() {
           <div className="wrap">
             <div className="yelp-head">
               <div>
-                <p className="eyebrow" style={{ marginBottom: 16 }}>On Yelp</p>
+                <p className="eyebrow" style={{ marginBottom: 16 }}>Reviews on Yelp</p>
                 <h2 id="yelp-h" className="h-section">
                   <span style={{ color: "#1f1e1e", display: "block" }}>From Sam&rsquo;s</span>
-                  <span style={{ color: "#9f908d", display: "block" }}>San Diego customers.</span>
+                  <span style={{ color: "#9f908d", display: "block" }}>solar installs.</span>
                 </h2>
               </div>
               <div className="yelp-stat">
@@ -101,13 +102,13 @@ export default function TestimonialsPage() {
                 <span>
                   <span style={{ color: "#FF5938", letterSpacing: 2 }} aria-hidden="true">★★★★★</span>
                   <span style={{ display: "block", fontSize: 14, color: "#6b6462", marginTop: 4, maxWidth: 280 }}>
-                    Yelp reviews from Sam&rsquo;s years installing solar in San Diego. These {YELP_REVIEWS.length} mention him by name.
+                    Yelp reviews from Sam&rsquo;s years installing solar in San Diego.
                   </span>
                 </span>
               </div>
             </div>
             <div className="masonry" style={{ marginTop: 44 }}>
-              {YELP_REVIEWS.map((r, i) => (
+              {TOP_YELP.map((n) => YELP_REVIEWS.find((r) => r.name === n)!).map((r, i) => (
                 <Reveal key={`${r.name}-${r.date}`} delay={(i % 3) * 0.06} className="card-soft masonry-item">
                   <figure style={{ padding: 28 }}>
                     <div className="yelp-top">
@@ -126,6 +127,9 @@ export default function TestimonialsPage() {
                   </figure>
                 </Reveal>
               ))}
+            </div>
+            <div style={{ display: "flex", justifyContent: "center", marginTop: 28 }}>
+              <Link href="/testimonials/all" className="virya-btn-ghost">View all reviews →</Link>
             </div>
           </div>
         </section>

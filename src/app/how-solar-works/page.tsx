@@ -4,6 +4,8 @@ import { ContactSection } from "@/components/ContactSection";
 import { FAQ } from "@/components/page/FAQ";
 import { PageHero, RelatedLinks, CTABand } from "@/components/page/blocks";
 import { HowSolarWorks } from "@/components/solar/HowSolarWorks";
+import { BusinessEnergy } from "@/components/solar/BusinessEnergy";
+import { SplitHeading } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -33,7 +35,7 @@ export default function HowSolarWorksPage() {
         <PageHero
           eyebrow="How solar works"
           title={["From sunlight to socket,", "one step at a time."]}
-          intro="Click through each part of a home solar system, or play a full day and watch power move between your panels, battery, home and the grid."
+          intro="Click through each part of a home solar system, play a full day, then see how the same pieces cut costs for a business."
           image="/images/photos/gable-roof-solar.jpg"
           imageAlt="Home with rooftop solar panels"
           crumbs={[{ name: "Resources", href: "/resources" }, { name: "How Solar Works", href: "/how-solar-works" }]}
@@ -41,6 +43,25 @@ export default function HowSolarWorksPage() {
         <section className="section" style={{ background: "#eee8e2" }}>
           <div className="wrap">
             <HowSolarWorks />
+          </div>
+        </section>
+        <section className="section" style={{ background: "#ffffff" }} aria-label="How solar works for a business">
+          <div className="wrap">
+            <div style={{ maxWidth: 760, marginBottom: 36 }}>
+              <p className="eyebrow" style={{ marginBottom: 16 }}>For businesses &amp; non-profits</p>
+              <SplitHeading
+                className="h-section"
+                lines={[
+                  <span key="a" style={{ color: "#1f1e1e" }}>Solar, storage and EV charging</span>,
+                  <span key="b" style={{ color: "#9f908d" }}>for a commercial building.</span>,
+                ]}
+              />
+              <p className="lead" style={{ marginTop: 18 }}>
+                Commercial customers pay for energy and for their highest spike in demand. Pick a building type, size the array,
+                add battery peak shaving and EV chargers, then play the day.
+              </p>
+            </div>
+            <BusinessEnergy id="be-hsw" />
           </div>
         </section>
         <FAQ title={["Solar questions,", "answered simply."]} items={FAQS} />

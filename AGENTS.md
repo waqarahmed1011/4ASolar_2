@@ -574,7 +574,9 @@ These items are flagged — do not invent or use placeholder text for them; wait
 
 ## Current Site State (Dec 2026 — supersedes the Section Mapping above where they conflict)
 
-- **Navigation (grouped, in this order):** Services ▾ (Residential, Commercial, Non-Profits, Batteries, EV Chargers, Maintenance Service, Solar Panel Repair, Roof Repair) · Solar Incentives · Jobs / Careers · About ▾ (About Us, About Solar, Testimonials). Source of truth: `src/lib/site.ts`.
+- **Navigation (grouped, in this order):** Services ▾ · Get Started ▾ · Company ▾ · Resources ▾. Source of truth: `NAV` in `src/lib/site.ts`.
+- **Reviews:** never use Mohammed Saleem's review or name anywhere on the site (client instruction). All reviews live on `/testimonials/all`; the Testimonials page shows the top 6 Yelp reviews (`TOP_YELP`).
+- **Illinois Shines / Solar for All logos:** always link to https://illinoisshines.com/ and https://www.illinoissfa.com/ wherever they appear.
 - **Contact data:** always import from `SITE` in `src/lib/site.ts`; never hardcode phone/email.
 - **Hero:** stock-photo crossfade slideshow (no wind/turbine video — 4A Solar has no connection to wind). Logo sits on a white card.
 - **Illinois Shines:** 4A Solar is an active participating contractor; the Illinois Shines section sits above Illinois Solar for All on the homepage and links to https://illinoisshines.com/.

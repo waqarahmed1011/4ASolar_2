@@ -15,6 +15,8 @@ export interface ServicePageData {
   secondary?: { eyebrow?: string; title: [string, string]; paragraphs: string[]; bullets?: string[]; image: string; imageAlt: string };
   stats?: { v: string; l: string }[];
   calculator?: boolean;
+  /** Show the interactive business energy model, starting on this building type. */
+  business?: "office" | "warehouse" | "community" | "restaurant";
   faqs: FAQItem[];
   related: string[];
   cta: { title: string; body: string };
@@ -90,6 +92,7 @@ export const SERVICES: Record<string, ServicePageData> = {
 
   commercial: {
     slug: "commercial",
+    business: "office",
     navLabel: "Commercial Solar",
     metaTitle: "Commercial Solar Installation for Illinois Businesses",
     metaDescription:
@@ -135,8 +138,8 @@ export const SERVICES: Record<string, ServicePageData> = {
         "We model your interval data, rate class and demand charges, and we can add battery storage for peak demand shaving — so you know the financial return before you commit.",
       ],
       bullets: ["Detailed ROI and payback modeling", "Peak demand shaving with commercial storage", "Complete solar plan sets for permitting", "Ongoing O&M and monitoring"],
-      image: "/images/photos/commercial-racking.jpg",
-      imageAlt: "Business owners celebrating a successful project",
+      image: "/images/photos/panels-trees.jpg",
+      imageAlt: "Rows of dark solar panels on a low roof with trees behind",
     },
     process: [
       { title: "Energy assessment", body: "We review utility bills, interval data, rate class and site conditions." },
@@ -158,6 +161,7 @@ export const SERVICES: Record<string, ServicePageData> = {
 
   "non-profits": {
     slug: "non-profits",
+    business: "community",
     navLabel: "Solar for Non-Profits",
     metaTitle: "Solar for Non-Profits, Churches & Community Organizations",
     metaDescription:
@@ -167,8 +171,8 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Put more of your budget", "toward your mission."],
       intro:
         "Non-profit organizations have access to Illinois solar incentives and funding pathways that for-profit entities can't use. We help you structure the project to maximize every available dollar.",
-      image: "/images/photos/crew-three-installers.jpg",
-      imageAlt: "Ground-mounted solar panels beside trees",
+      image: "/images/photos/commercial-rooftop-sunset.jpg",
+      imageAlt: "Two solar technicians reviewing a large flat-roof solar array at sunset",
     },
     intro: {
       title: ["Clean energy that", "serves your community."],
@@ -177,8 +181,8 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Because non-profits don't have a federal tax liability, project structure matters. We'll walk your board through ownership options, Illinois Shines REC payments, Illinois Solar for All eligibility and grant opportunities.",
       ],
       bullets: ["Board-ready proposals and savings reports", "Illinois Solar for All and Illinois Shines expertise", "Grant and funding pathway guidance", "Community and education opportunities"],
-      image: "/images/photos/brick-home-solar.jpg",
-      imageAlt: "Solar array in an open field",
+      image: "/images/photos/installer-commercial.jpg",
+      imageAlt: "Technician installing panels on a large commercial solar array",
     },
     features: {
       eyebrow: "What we help with",
@@ -292,8 +296,8 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Residential EV charger installations are customized to your home's needs. Our trained professionals ensure a seamless installation so you can charge quickly and efficiently right from your driveway or garage — and pair it with solar to charge on clean, home-grown energy.",
       ],
       bullets: ["Level 2 home chargers", "Panel capacity checks and upgrades", "Solar + EV integrated designs", "Commercial and multi-unit charging"],
-      image: "/images/photos/ev-garage.jpg",
-      imageAlt: "Home with driveway",
+      image: "/images/photos/ev-wall-chargers.jpg",
+      imageAlt: "Three wall-mounted Level 2 EV chargers with an electric car plugged in",
     },
     features: {
       eyebrow: "Commercial EV chargers as a service",

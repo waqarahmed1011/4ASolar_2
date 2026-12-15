@@ -6,7 +6,7 @@ import { CITIES } from "@/content/cities";
 const PATHS = [
   "", "/residential", "/commercial", "/non-profits", "/batteries", "/ev-chargers", "/maintenance",
   "/solar-panel-repair", "/roof-repair", "/solar-incentives", "/careers", "/about", "/about-solar",
-  "/testimonials", "/resources", "/projects", "/financing", "/roof-check", "/book", "/service-area",
+  "/testimonials", "/testimonials/all", "/resources", "/projects", "/financing", "/roof-check", "/book", "/service-area",
   "/how-solar-works", "/sustainability", "/privacy-policy", "/cookie-policy",
 ];
 

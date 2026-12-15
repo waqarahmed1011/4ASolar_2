@@ -110,7 +110,6 @@ function HeroFull({ mounted }: { mounted: boolean }) {
       <Slides slides={FULL_SLIDES} active={active} onLoad={markLoaded} sizes="100vw" />
       <div className="heroA-shade" />
       <div className={`heroA-center ${mounted ? "is-in" : ""}`}>
-        <div className="heroA-halo" aria-hidden="true" />
         <h1 className="sr-only">4A Solar — engineer-led solar installer proudly serving Chicago and surrounding areas. Keep it simple.</h1>
         <Image
           src="/images/4asolar-logo.png"
@@ -178,7 +177,9 @@ function HeroSplit({ mounted }: { mounted: boolean }) {
         <Slides slides={SPLIT_SLIDES} active={active} onLoad={markLoaded} sizes="(max-width: 1024px) 100vw, 55vw" />
         <div className="hero-media-shade" />
         <div className="hero-badge">
-          <Image src="/images/illinois-shines-logo.webp" alt="Illinois Shines" width={240} height={80} style={{ width: 120, height: "auto" }} />
+          <a href="https://illinoisshines.com/" target="_blank" rel="noopener noreferrer" aria-label="Illinois Shines (opens in a new tab)">
+            <Image src="/images/illinois-shines-logo.webp" alt="Illinois Shines" width={240} height={80} style={{ width: 120, height: "auto", display: "block" }} />
+          </a>
           <span>Participating contractor</span>
         </div>
         <Dots count={SPLIT_SLIDES.length} active={active} go={go} />
@@ -235,7 +236,9 @@ function HeroAddress({ mounted }: { mounted: boolean }) {
           <div className="heroC-badges">
             <Image src="/images/nabcep-installation.png" alt="NABCEP Board Certified PV Installation Professional" width={120} height={120} />
             <Image src="/images/nabcep-inspector.png" alt="NABCEP Board Certified PV System Inspector" width={120} height={120} />
-            <Image src="/images/illinois-shines-logo.webp" alt="Illinois Shines participating contractor" width={240} height={80} className="heroC-shines" />
+            <a href="https://illinoisshines.com/" target="_blank" rel="noopener noreferrer" aria-label="Illinois Shines (opens in a new tab)">
+              <Image src="/images/illinois-shines-logo.webp" alt="Illinois Shines participating contractor" width={240} height={80} className="heroC-shines" />
+            </a>
           </div>
           <ul className="heroC-stats">
             <li><strong>15+</strong> years in solar</li>

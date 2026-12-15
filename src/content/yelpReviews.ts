@@ -13,6 +13,9 @@ export interface YelpReview {
   highlight: string;
 }
 
+/** The six shown on the Testimonials page; the rest appear on /testimonials/all. */
+export const TOP_YELP = ["Paul K.", "Lili G.", "Jim L.", "James S.", "H. H.", "Ryan B."];
+
 /** Total Yelp reviews for Sam's San Diego company at the time of writing. */
 export const YELP_REVIEW_TOTAL = 62;
 

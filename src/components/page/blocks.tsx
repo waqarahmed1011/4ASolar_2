@@ -199,12 +199,13 @@ export function Process({ title = ["How it works.", "Simple, start to finish."],
 
 /* ---------------------------------- Trust strip ---------------------------------- */
 
-const BADGES = [
+// NABCEP badges open the enlarged view (BadgeLightbox); program logos link to their sites.
+const BADGES: { src: string; alt: string; w: number; href?: string }[] = [
   { src: "/images/nabcep-installation.png", alt: "NABCEP Board Certified PV Installation Professional", w: 70 },
   { src: "/images/nabcep-inspector.png", alt: "NABCEP Board Certified PV System Inspector", w: 70 },
   { src: "/images/nabcep-logo.jpg", alt: "North American Board of Certified Energy Practitioners", w: 150 },
-  { src: "/images/illinois-shines-logo.webp", alt: "Illinois Shines", w: 170 },
-  { src: "/images/brand_assets/ILSFAlogo2.png", alt: "Illinois Solar for All", w: 130 },
+  { src: "/images/illinois-shines-logo.webp", alt: "Illinois Shines", w: 170, href: "https://illinoisshines.com/" },
+  { src: "/images/brand_assets/ILSFAlogo2.png", alt: "Illinois Solar for All", w: 130, href: "https://www.illinoissfa.com/" },
 ];
 
 export function TrustStrip() {
@@ -215,9 +216,14 @@ export function TrustStrip() {
           Certified, licensed and trusted across 15+ years of solar work.
         </p>
         <div className="trust-logos">
-          {BADGES.map((b) => (
-            <Image key={b.src} src={b.src} alt={b.alt} width={b.w * 2} height={140} style={{ width: b.w, height: "auto" }} />
-          ))}
+          {BADGES.map((b) => {
+            const img = <Image src={b.src} alt={b.alt} width={b.w * 2} height={140} style={{ width: b.w, height: "auto", display: "block" }} />;
+            return b.href ? (
+              <a key={b.src} href={b.href} target="_blank" rel="noopener noreferrer" className="trust-link" aria-label={`${b.alt} (opens in a new tab)`}>{img}</a>
+            ) : (
+              <span key={b.src}>{img}</span>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -271,7 +277,7 @@ export function CTABand({ title, body }: { title: string; body: string }) {
     <section style={{ background: "#ffffff", padding: "0 0 96px" }}>
       <div className="wrap">
         <Reveal className="cta-band">
-          <Image src="/images/photos/gable-roof-solar.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
+          <Image src="/images/photos/commercial-racking.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
           <div className="cta-band-inner">
             <h2 className="h-section" style={{ color: "#fff", maxWidth: 680 }}>{title}</h2>
             <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 18, marginTop: 14, maxWidth: 560, lineHeight: 1.55 }}>{body}</p>
