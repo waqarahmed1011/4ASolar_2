@@ -108,3 +108,10 @@ export const SERVICE_OPTIONS = [
   "Solar Incentives Consultation",
   "Other",
 ];
+
+/** Official verification pages for Sam's NABCEP credentials. */
+export const CREDENTIAL_LINKS = {
+  installation: "https://www.credly.com/badges/5d62327c-d8b6-4895-a98c-7f81efedebfe",
+  inspector: "https://www.credly.com/badges/f8a48c7e-9ee4-4f0f-8e5a-263b0734f0f2",
+  nabcep: "https://www.nabcep.org/",
+} as const;

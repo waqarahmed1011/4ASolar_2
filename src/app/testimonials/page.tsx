@@ -6,6 +6,7 @@ import { PageHero, CTABand } from "@/components/page/blocks";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { REVIEWS, REVIEW_GROUP_LABELS, type ReviewGroup } from "@/content/reviews";
+import { YELP_REVIEWS, YELP_REVIEW_TOTAL } from "@/content/yelpReviews";
 
 export const metadata = pageMetadata({
   title: "Testimonials & Reviews — What Clients Say About Sam Syed",
@@ -36,7 +37,7 @@ export default function TestimonialsPage() {
         <PageHero
           eyebrow="Testimonials"
           title={["Five stars from", "every customer."]}
-          intro="For 15+ years, homeowners, businesses, students and fellow engineers have trusted Sam Syed. Here's what they say — in their own words."
+          intro="For 15+ years, homeowners, businesses, students and fellow engineers have trusted Sam Syed, including 62 Yelp reviews from his San Diego customers. Here's what they say, in their own words."
           image="/images/photos/gable-roof-solar.jpg"
           imageAlt="Solar panels under a blue sky"
           crumbs={[{ name: "Testimonials", href: "/testimonials" }]}
@@ -85,11 +86,55 @@ export default function TestimonialsPage() {
           </div>
         </section>
 
+        <section className="section" style={{ background: "#ffffff" }} aria-labelledby="yelp-h">
+          <div className="wrap">
+            <div className="yelp-head">
+              <div>
+                <p className="eyebrow" style={{ marginBottom: 16 }}>On Yelp</p>
+                <h2 id="yelp-h" className="h-section">
+                  <span style={{ color: "#1f1e1e", display: "block" }}>From Sam&rsquo;s</span>
+                  <span style={{ color: "#9f908d", display: "block" }}>San Diego customers.</span>
+                </h2>
+              </div>
+              <div className="yelp-stat">
+                <span className="yelp-num">{YELP_REVIEW_TOTAL}</span>
+                <span>
+                  <span style={{ color: "#FF5938", letterSpacing: 2 }} aria-hidden="true">★★★★★</span>
+                  <span style={{ display: "block", fontSize: 14, color: "#6b6462", marginTop: 4, maxWidth: 280 }}>
+                    Yelp reviews from Sam&rsquo;s years installing solar in San Diego. These {YELP_REVIEWS.length} mention him by name.
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div className="masonry" style={{ marginTop: 44 }}>
+              {YELP_REVIEWS.map((r, i) => (
+                <Reveal key={`${r.name}-${r.date}`} delay={(i % 3) * 0.06} className="card-soft masonry-item">
+                  <figure style={{ padding: 28 }}>
+                    <div className="yelp-top">
+                      <span style={{ color: "#FF5938", letterSpacing: 2 }} aria-hidden="true">★★★★★</span>
+                      <span className="yelp-pill">Yelp</span>
+                    </div>
+                    <p className="yelp-highlight">{r.highlight}</p>
+                    <blockquote style={{ fontSize: 15.5, lineHeight: 1.65, color: "#3d3a39", marginTop: 10 }}>&ldquo;{r.quote}&rdquo;</blockquote>
+                    <figcaption className="review-who">
+                      <span className="review-avatar" aria-hidden="true">{initials(r.name.replace(/[^A-Za-z ]/g, " "))}</span>
+                      <span>
+                        <span className="review-name">{r.name}</span>
+                        <span className="review-meta">{r.location} · {r.date}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {GROUPS.map((g, gi) => {
           const list = REVIEWS.filter((r) => r.group === g && !r.featured);
           if (!list.length) return null;
           return (
-            <section key={g} className="section" style={{ background: gi % 2 ? "#eee8e2" : "#ffffff", paddingTop: 80, paddingBottom: 80 }}>
+            <section key={g} className="section" style={{ background: gi % 2 ? "#ffffff" : "#eee8e2", paddingTop: 80, paddingBottom: 80 }}>
               <div className="wrap">
                 <h2 className="h-section" style={{ color: "#1f1e1e", marginBottom: 36 }}>
                   {REVIEW_GROUP_LABELS[g]}<span style={{ color: "#9f908d" }}>.</span>
@@ -139,6 +184,12 @@ export default function TestimonialsPage() {
         .review-name { display: block; color: #1f1e1e; font-size: 16px; }
         .review-meta { display: block; color: #9f908d; font-size: 13.5px; margin-top: 2px; }
         .masonry { columns: 3 320px; column-gap: 18px; }
+        .yelp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+        .yelp-stat { display: flex; align-items: center; gap: 16px; }
+        .yelp-num { font-size: 64px; line-height: 1; letter-spacing: -0.03em; color: #1f1e1e; }
+        .yelp-top { display: flex; justify-content: space-between; align-items: center; }
+        .yelp-pill { font-size: 12px; letter-spacing: 0.06em; color: #d32323; border: 1px solid rgba(211,35,35,0.3); border-radius: 999px; padding: 3px 10px; }
+        .yelp-highlight { font-size: 19px; line-height: 1.4; color: #1f1e1e; margin-top: 14px; letter-spacing: -0.01em; }
         .masonry-item { break-inside: avoid; margin-bottom: 18px; display: block; }
         @media (max-width: 800px) { .featured-grid { grid-template-columns: 1fr; } .featured-review.is-hero { grid-column: auto; } }
       `}</style>

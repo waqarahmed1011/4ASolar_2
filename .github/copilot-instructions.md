@@ -205,6 +205,15 @@ This section contains everything an agent needs to work on this project without 
 - ETA Certified PV Installer
 - OSHA Certified
 - NEC Code for Photovoltaics, NFPA Certificate
+- Solar Heating (Hot Water) EL — NST Certificate
+- Wind Site Assessor — MREA Certificate
+- Wind Systems — MREA Certificate
+- Lightning Protection Systems Installation — Harger Certificate
+- LEED O&M Rating System Certificate
+
+**Expertise (Sam):** PV systems designer, engineer, inventor and installer; off-grid battery-based systems designer, builder and installer; solar electric systems consultant.
+
+**Credential verification links** (in `CREDENTIAL_LINKS`, `src/lib/site.ts`): PV Installation Professional and PV System Inspector badges link to Sam's Credly pages; the NABCEP board logo links to https://www.nabcep.org/. Sam's photo: `public/images/sam-syed.jpg`.
 
 **Badge image files (in brand_assets, copy into this project's public/images folder):**
 - NABCEP Board Certified PV Installation Professional badge

@@ -7,6 +7,7 @@ import { PageHero, SplitSection, StatBand, FeatureGrid, CTABand, TrustStrip } fr
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { REVIEWS } from "@/content/reviews";
+import { CREDENTIAL_LINKS } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About 4A Solar & Founder Sam Syed — NABCEP-Certified Engineer",
@@ -19,15 +20,29 @@ export const metadata = pageMetadata({
 
 const CREDENTIALS = [
   "NABCEP Certified PV Installation Professional",
-  "NABCEP Certified PV System Inspector",
   "NABCEP Certified PV Technical Sales",
+  "NABCEP Certified PV System Inspector",
   "ETA Certified PV Installer",
-  "OSHA Certified",
   "NEC Code for Photovoltaics — NFPA Certificate",
+  "OSHA Certified",
   "Solar Heating (Hot Water) — NST Certificate",
-  "Wind Site Assessor & Wind Systems — MREA",
-  "Lightning Protection Systems Installation — Harger",
+  "Wind Site Assessor — MREA Certificate",
+  "Wind Systems — MREA Certificate",
+  "Lightning Protection Systems Installation — Harger Certificate",
+  "LEED O&M Rating System Certificate",
   "B.S. Electronics & Communications Engineering",
+];
+
+const EXPERTISE = [
+  "Photovoltaic (solar electric) systems designer, engineer, inventor and installer",
+  "Off-grid, battery-based solar electric systems designer, builder and installer",
+  "Solar electric systems consultant",
+];
+
+const BADGES = [
+  { src: "/images/nabcep-installation.png", alt: "NABCEP Board Certified PV Installation Professional — verify on Credly", w: 140, h: 140, show: 64, href: CREDENTIAL_LINKS.installation },
+  { src: "/images/nabcep-inspector.png", alt: "NABCEP Board Certified PV System Inspector — verify on Credly", w: 140, h: 140, show: 64, href: CREDENTIAL_LINKS.inspector },
+  { src: "/images/nabcep-logo.jpg", alt: "North American Board of Certified Energy Practitioners — nabcep.org", w: 300, h: 114, show: 120, href: CREDENTIAL_LINKS.nabcep },
 ];
 
 export default function AboutPage() {
@@ -43,7 +58,13 @@ export default function AboutPage() {
           jobTitle: "Founder, 4A Solar",
           worksFor: { "@type": "Organization", name: "4A Solar" },
           alumniOf: "Osmania University",
-          knowsAbout: ["Photovoltaics", "Energy storage", "Electrical engineering", "Solar education"],
+          image: "https://4asolar.com/images/sam-syed.jpg",
+          knowsAbout: ["Photovoltaics", "Off-grid battery systems", "Energy storage", "Electrical engineering", "Solar education"],
+          hasCredential: [
+            { "@type": "EducationalOccupationalCredential", name: "NABCEP Certified PV Installation Professional", url: CREDENTIAL_LINKS.installation, recognizedBy: { "@type": "Organization", name: "NABCEP", url: CREDENTIAL_LINKS.nabcep } },
+            { "@type": "EducationalOccupationalCredential", name: "NABCEP Certified PV System Inspector", url: CREDENTIAL_LINKS.inspector, recognizedBy: { "@type": "Organization", name: "NABCEP", url: CREDENTIAL_LINKS.nabcep } },
+            ...CREDENTIALS.slice(1, 2).concat(CREDENTIALS.slice(3)).map((name) => ({ "@type": "EducationalOccupationalCredential", name })),
+          ],
         }}
       />
       <SiteHeader />
@@ -82,17 +103,36 @@ export default function AboutPage() {
         <section className="section" style={{ background: "#ffffff" }}>
           <div className="wrap founder">
             <Reveal className="founder-card">
-              <div className="founder-mono" aria-hidden="true">SS</div>
-              <p style={{ fontSize: 26, color: "#1f1e1e", marginTop: 22 }}>Muqheet &ldquo;Sam&rdquo; Syed</p>
-              <p style={{ fontSize: 15, color: "#9f908d", marginTop: 4 }}>Founder · Electrical Engineer · NABCEP Instructor</p>
-              <div className="founder-badges">
-                <Image src="/images/nabcep-installation.png" alt="NABCEP PV Installation Professional" width={140} height={140} style={{ width: 64, height: "auto" }} />
-                <Image src="/images/nabcep-inspector.png" alt="NABCEP PV System Inspector" width={140} height={140} style={{ width: 64, height: "auto" }} />
-                <Image src="/images/nabcep-logo.jpg" alt="NABCEP" width={300} height={114} style={{ width: 120, height: "auto" }} />
+              <div className="founder-photo">
+                <Image
+                  src="/images/sam-syed.jpg"
+                  alt="Sam Syed, founder of 4A Solar, on a lift beside a commercial solar array he installed"
+                  fill
+                  sizes="(max-width: 900px) 92vw, 640px"
+                  quality={90}
+                  style={{ objectFit: "contain" }}
+                  priority
+                />
               </div>
-              <ul className="founder-creds">
-                {CREDENTIALS.map((c) => <li key={c}>{c}</li>)}
-              </ul>
+              <div className="founder-body">
+                <p style={{ fontSize: 26, color: "#1f1e1e" }}>Muqheet &ldquo;Sam&rdquo; Syed</p>
+                <p style={{ fontSize: 15, color: "#9f908d", marginTop: 4 }}>Engineer and solar energy professional · Founder</p>
+                <div className="founder-badges">
+                  {BADGES.map((b) => (
+                    <a key={b.src} href={b.href} target="_blank" rel="noopener noreferrer" aria-label={`${b.alt} (opens in a new tab)`}>
+                      <Image src={b.src} alt={b.alt} width={b.w} height={b.h} style={{ width: b.show, height: "auto" }} />
+                    </a>
+                  ))}
+                </div>
+                <p className="founder-sub">Certifications</p>
+                <ul className="founder-creds">
+                  {CREDENTIALS.map((c) => <li key={c}>{c}</li>)}
+                </ul>
+                <p className="founder-sub">Expertise</p>
+                <ul className="founder-creds">
+                  {EXPERTISE.map((c) => <li key={c}>{c}</li>)}
+                </ul>
+              </div>
             </Reveal>
             <div>
               <p className="eyebrow" style={{ marginBottom: 16 }}>Meet the founder</p>
@@ -111,7 +151,8 @@ export default function AboutPage() {
                   and experience home to Illinois.
                 </p>
                 <p className="lead" style={{ marginTop: 18 }}>
-                  Sam is NABCEP certified in installation, inspection and technical sales — a rare combination — and has taught
+                  Sam is NABCEP certified in installation, inspection and technical sales — a rare combination. He also holds ETA, NFPA,
+                  OSHA, Harger lightning protection and LEED O&M certificates, and has taught
                   solar PV courses at community colleges in Southern California. He has trained 200+ solar professionals and
                   volunteers with GRID Alternatives, bringing solar to low-income families.
                 </p>
@@ -163,10 +204,15 @@ export default function AboutPage() {
       <SiteFooter />
       <style>{`
         .founder { display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 72px; align-items: start; }
-        .founder-card { background: #eee8e2; border-radius: 28px; padding: 36px; }
-        .founder-mono { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; letter-spacing: 0.04em; color: #fff; background: linear-gradient(135deg, #FF5938, #08426E); }
-        .founder-badges { display: flex; gap: 10px; align-items: center; margin: 24px 0; flex-wrap: wrap; }
-        .founder-badges img { background: #fff; border-radius: 10px; padding: 6px; }
+        .founder-card { background: #eee8e2; border-radius: 28px; overflow: hidden; }
+        .founder-photo { position: relative; aspect-ratio: 2000 / 1676; background: #d9d2cb; }
+        .founder-body { padding: 30px 36px 36px; }
+        .founder-badges { display: flex; gap: 10px; align-items: center; margin: 22px 0 6px; flex-wrap: wrap; }
+        .founder-badges a { display: block; border-radius: 10px; transition: transform .25s var(--ease-out), box-shadow .25s ease; }
+        .founder-badges a:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(15,20,30,0.45); }
+        .founder-badges a:focus-visible { outline: 2px solid #ff5938; outline-offset: 3px; }
+        .founder-badges img { background: #fff; border-radius: 10px; padding: 6px; display: block; }
+        .founder-sub { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #9f908d; margin: 22px 0 10px; }
         .founder-creds { display: grid; gap: 8px; }
         .founder-creds li { font-size: 14.5px; color: #3d3a39; padding-left: 18px; position: relative; }
         .founder-creds li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #FF5938; }
@@ -174,7 +220,7 @@ export default function AboutPage() {
         .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.12); }
         .timeline-year { color: #FF5938; font-size: 15px; letter-spacing: 0.04em; padding-top: 4px; }
         .about-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-        @media (max-width: 900px) { .founder, .about-quotes { grid-template-columns: 1fr; gap: 32px; } .timeline-item { grid-template-columns: 1fr; gap: 8px; } }
+        @media (max-width: 900px) { .founder-body { padding: 24px; } .founder, .about-quotes { grid-template-columns: 1fr; gap: 32px; } .timeline-item { grid-template-columns: 1fr; gap: 8px; } }
       `}</style>
     </>
   );

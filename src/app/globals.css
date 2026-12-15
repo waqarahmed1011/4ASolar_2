@@ -655,5 +655,10 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes lbPop { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
 .badge-lb-card img { width: 100%; height: auto; display: block; }
 .badge-lb-card figcaption { margin-top: 16px; font-size: 15px; color: #4a4645; }
+.badge-lb-link { display: block; border-radius: 12px; cursor: pointer; transition: transform .25s var(--ease-out); }
+.badge-lb-link:hover { transform: scale(1.02); }
+.badge-lb-link:focus-visible, .badge-lb-cta:focus-visible { outline: 2px solid #ff5938; outline-offset: 4px; }
+.badge-lb-cta { display: block; margin-top: 10px; color: #ff5938; font-size: 15px; text-decoration: none; }
+.badge-lb-cta:hover { text-decoration: underline; }
 .badge-lb-close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #f2eeea; color: #1f1e1e; font-size: 24px; line-height: 1; cursor: pointer; }
 .badge-lb-close:hover { background: #ff5938; color: #fff; }
