@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
-import { StubPage } from "@/components/StubPage";
+import { ServicePage } from "@/components/page/ServicePage";
+import { SERVICES } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Battery Storage Systems | 4A Solar",
-  description:
-    "Battery storage systems paired with solar for Illinois homes and businesses. Stay powered through outages and maximize your self-consumption with a professionally designed backup system from 4A Solar.",
-};
+const data = SERVICES["batteries"];
+
+export const metadata = pageMetadata({
+  title: data.metaTitle,
+  description: data.metaDescription,
+  path: "/batteries",
+  image: data.hero.image,
+});
 
 export default function BatteriesPage() {
-  return <StubPage heading="Battery Storage Systems" />;
+  return <ServicePage data={data} />;
 }

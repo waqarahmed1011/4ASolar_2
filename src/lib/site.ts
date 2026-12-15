@@ -1,0 +1,88 @@
+// Single source of truth for 4A Solar business facts, navigation and links.
+
+export const SITE = {
+  name: "4A Solar",
+  tagline: "Keep It Simple",
+  url: "https://4asolar.com",
+  phone: "773-502-1529",
+  phoneHref: "tel:+17735021529",
+  email: "info@4asolar.com",
+  emailHref: "mailto:info@4asolar.com",
+  license: "24-35956",
+  city: "Chicago",
+  region: "IL",
+  baseLocation: "Chicago, IL",
+  areaSummary:
+    "Based in Chicago, IL. Serving the greater Chicagoland area, Wisconsin, Indiana and Michigan.",
+  areasServed: ["Chicago", "Chicagoland", "Illinois", "Wisconsin", "Indiana", "Michigan"],
+  hours: [
+    { days: "Mon–Fri", time: "8am–6pm" },
+    { days: "Sat", time: "9am–3pm" },
+  ],
+  founder: "Muqheet \"Sam\" Syed",
+  copyright: "JBW Tech Co",
+} as const;
+
+export interface NavLink {
+  label: string;
+  href: string;
+  description?: string;
+}
+
+export interface NavGroup {
+  label: string;
+  href?: string;
+  children?: NavLink[];
+}
+
+// Order follows the client's requested menu order, grouped for usability.
+export const SERVICE_LINKS: NavLink[] = [
+  { label: "Residential", href: "/residential", description: "Solar for Chicagoland homes" },
+  { label: "Commercial", href: "/commercial", description: "Cut operating costs for your business" },
+  { label: "Non-Profits", href: "/non-profits", description: "Mission-aligned clean energy" },
+  { label: "Batteries", href: "/batteries", description: "Backup power & energy storage" },
+  { label: "EV Chargers", href: "/ev-chargers", description: "Home & commercial charging" },
+  { label: "Maintenance Service", href: "/maintenance", description: "Inspections, cleaning & upgrades" },
+  { label: "Solar Panel Repair", href: "/solar-panel-repair", description: "Diagnostics for any brand" },
+  { label: "Roof Repair", href: "/roof-repair", description: "Roofing & solar remove-and-reinstall" },
+];
+
+export const ABOUT_LINKS: NavLink[] = [
+  { label: "About Us", href: "/about", description: "Meet Sam and the 4A Solar team" },
+  { label: "About Solar", href: "/about-solar", description: "How solar works, in plain English" },
+  { label: "Testimonials", href: "/testimonials", description: "What our clients say" },
+];
+
+export const NAV: NavGroup[] = [
+  { label: "Services", children: SERVICE_LINKS },
+  { label: "Solar Incentives", href: "/solar-incentives" },
+  { label: "Jobs / Careers", href: "/careers" },
+  { label: "About", children: ABOUT_LINKS },
+];
+
+// Review platforms. Replace the placeholder URLs once the real profile links are confirmed.
+export const REVIEW_PLATFORMS = [
+  { name: "Google", href: "#", label: "Read our Google Reviews" },
+  { name: "Yelp", href: "#", label: "Read our Yelp reviews" },
+  { name: "Facebook", href: "#", label: "Read our Facebook reviews" },
+] as const;
+
+export const SOCIAL_LINKS = [
+  { name: "LinkedIn", href: "#" },
+  { name: "YouTube", href: "#" },
+  { name: "Instagram", href: "#" },
+  { name: "Yelp", href: "#" },
+] as const;
+
+export const SERVICE_OPTIONS = [
+  "Residential Solar",
+  "Commercial Solar",
+  "Solar for Non-Profits",
+  "Battery Storage",
+  "EV Charger Installation",
+  "Maintenance Service",
+  "Solar Panel Repair",
+  "Roof Repair / Remove & Reinstall",
+  "Solar Incentives Consultation",
+  "Other",
+];

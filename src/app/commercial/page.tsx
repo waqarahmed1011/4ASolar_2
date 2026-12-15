@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
-import { StubPage } from "@/components/StubPage";
+import { ServicePage } from "@/components/page/ServicePage";
+import { SERVICES } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Commercial Solar | 4A Solar",
-  description:
-    "Commercial solar systems for Illinois businesses of all sizes. Reduce operating costs, qualify for the federal Investment Tax Credit, and achieve energy independence with a NABCEP-certified installer.",
-};
+const data = SERVICES["commercial"];
+
+export const metadata = pageMetadata({
+  title: data.metaTitle,
+  description: data.metaDescription,
+  path: "/commercial",
+  image: data.hero.image,
+});
 
 export default function CommercialPage() {
-  return <StubPage heading="Commercial Solar" />;
+  return <ServicePage data={data} />;
 }

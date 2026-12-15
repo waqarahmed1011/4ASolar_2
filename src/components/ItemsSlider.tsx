@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useInView, fadeUp } from "@/hooks/useInView";
 
 const slides = [
   {
+    href: "/residential",
     icon: "/icons/solar.svg",
     image: "/images/solar-residential.jpg",
     titleDark: "Residential ",
@@ -14,6 +16,7 @@ const slides = [
     desc: "Custom-sized systems for Illinois homeowners. Every design is based on your actual usage and roof conditions — no oversizing, no upselling.",
   },
   {
+    href: "/commercial",
     icon: "/icons/solar.svg",
     image: "/images/solar-commercial.jpg",
     titleDark: "Commercial ",
@@ -22,6 +25,7 @@ const slides = [
     desc: "We design and install commercial solar systems that reduce operating costs and qualify for federal and state tax incentives.",
   },
   {
+    href: "/non-profits",
     icon: "/icons/solar.svg",
     image: "/images/solar-nonprofit.jpg",
     titleDark: "Solar for ",
@@ -30,6 +34,7 @@ const slides = [
     desc: "Non-profit organizations qualify for special incentive pathways. We help you navigate grant eligibility and maximize savings.",
   },
   {
+    href: "/batteries",
     icon: "/icons/solar.svg",
     image: "/images/solar-battery.jpg",
     titleDark: "Battery ",
@@ -38,6 +43,7 @@ const slides = [
     desc: "Pair your solar system with battery backup to keep the lights on during outages and maximize your self-consumption.",
   },
   {
+    href: "/ev-chargers",
     icon: "/icons/solar.svg",
     image: "/images/solar-ev.jpg",
     titleDark: "EV charger ",
@@ -46,6 +52,7 @@ const slides = [
     desc: "We install Level 2 EV chargers alongside your solar system, letting you charge your vehicle on clean Illinois solar energy.",
   },
   {
+    href: "/maintenance",
     icon: "/icons/solar.svg",
     image: "/images/solar-repairs.jpg",
     titleDark: "Service and ",
@@ -54,12 +61,13 @@ const slides = [
     desc: "We diagnose and repair solar systems of any brand. Annual inspections available to keep your system producing at peak output.",
   },
   {
+    href: "/solar-incentives",
     icon: "/icons/solar.svg",
     image: "/images/solar-incentives.jpg",
     titleDark: "Solar incentives ",
     titleMuted: "consulting",
     titleRest: " — Illinois and federal.",
-    desc: "We walk you through the Federal ITC, Illinois Shines SRECs, ComEd rebates, and net metering so you know exactly what you'll save.",
+    desc: "We walk you through Illinois Shines REC payments, ComEd rebates, net metering and any federal credits you still qualify for — so you know exactly what you'll save.",
   },
 ];
 
@@ -92,7 +100,7 @@ export function ItemsSlider() {
   const next = () => setOffset((o) => Math.min(maxOffset, o + (cardWidth + CARD_GAP)));
 
   return (
-    <section style={{ background: "#eee8e2", padding: "80px 0" }}>
+    <section id="services" style={{ background: "#eee8e2", padding: "96px 0" }}>
       <div ref={ref} style={{ maxWidth: 1440, margin: "0 auto", padding: isMobile ? "0 24px" : "0 80px" }}>
         <h2
           style={{
@@ -119,7 +127,9 @@ export function ItemsSlider() {
               }}
             >
               {slides.map((slide, i) => (
-                <div
+                <Link
+                  href={slide.href}
+                  className="service-card"
                   key={i}
                   style={{
                     flexShrink: 0,
@@ -128,6 +138,7 @@ export function ItemsSlider() {
                     overflow: "hidden",
                     background: "#ffffff",
                     cursor: "pointer",
+                    textDecoration: "none",
                     display: "flex",
                     flexDirection: "column",
                     ...fadeUp(inView, i * 0.06),
@@ -165,8 +176,9 @@ export function ItemsSlider() {
                     >
                       {slide.desc}
                     </p>
+                    <span className="service-card-more">Learn more <span aria-hidden="true">→</span></span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
-import { StubPage } from "@/components/StubPage";
+import { ServicePage } from "@/components/page/ServicePage";
+import { SERVICES } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "EV Charger Installation | 4A Solar",
-  description:
-    "Level 2 EV charger installation for Illinois homes and businesses. Charge your vehicle on clean solar energy with a professional installation from 4A Solar, Illinois' NABCEP-certified solar installer.",
-};
+const data = SERVICES["ev-chargers"];
+
+export const metadata = pageMetadata({
+  title: data.metaTitle,
+  description: data.metaDescription,
+  path: "/ev-chargers",
+  image: data.hero.image,
+});
 
 export default function EvChargersPage() {
-  return <StubPage heading="EV Charger Installation" />;
+  return <ServicePage data={data} />;
 }

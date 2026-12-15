@@ -1,125 +1,96 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SITE } from "@/lib/site";
+
+const SLIDES = [
+  { src: "/images/stock/installer-roof.jpg", alt: "Installer placing a solar panel on a residential roof" },
+  { src: "/images/stock/commercial-rooftop.jpg", alt: "Commercial rooftop solar array at sunset" },
+  { src: "/images/stock/building-sunset.jpg", alt: "Solar array in front of a modern building at dusk" },
+  { src: "/images/stock/array-sky.jpg", alt: "Rows of solar panels under a blue sky" },
+];
+
+const SLIDE_MS = 6000;
 
 export function HeroSection() {
   const [mounted, setMounted] = useState(false);
+  const [active, setActive] = useState(0);
+
   useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 80);
+    const t = setTimeout(() => setMounted(true), 60);
     return () => clearTimeout(t);
   }, []);
 
-  const fly = (delay: number): React.CSSProperties => ({
-    opacity: mounted ? 1 : 0,
-    transform: mounted ? "translateY(0)" : "translateY(22px)",
-    transition: `opacity 0.75s ease ${delay}s, transform 0.75s ease ${delay}s`,
-  });
+  useEffect(() => {
+    const id = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), SLIDE_MS);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <section
-      style={{
-        position: "relative",
-        minHeight: "100vh",
-        display: "grid",
-        placeItems: "center",
-        overflow: "hidden",
-        background: "#1a1a1a",
-      }}
-    >
-      <video
-        className="absolute inset-0 w-full h-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster="/images/virya-image-1.jpg"
-      >
-        <source src="/videos/hero.mp4" type="video/mp4" />
-      </video>
+    <section className="hero" aria-label="4A Solar — Keep It Simple">
+      <div className="hero-slides" aria-hidden="true">
+        {SLIDES.map((s, i) => (
+          <div key={s.src} className={`hero-slide ${i === active ? "is-active" : ""}`}>
+            <Image
+              src={s.src}
+              alt=""
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              className="hero-slide-img"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="hero-overlay" />
 
-      <div className="absolute inset-0 bg-black/35" />
+      <div className={`hero-content ${mounted ? "is-in" : ""}`}>
+        <div className="hero-logo-card">
+          <Image
+            src="/images/4asolar-logo.png"
+            width={880}
+            height={283}
+            alt="4A Solar logo"
+            priority
+            sizes="(max-width: 768px) 80vw, 560px"
+            className="w-full h-auto"
+          />
+        </div>
 
-      <div
-        className="relative z-10 text-center"
-        style={{ padding: "0 80px" }}
-      >
-        <h1
-          style={{
-            fontSize: "clamp(56px, 8.33vw, 120px)",
-            fontWeight: 400,
-            lineHeight: 1.0,
-            letterSpacing: "-0.02em",
-            color: "#fefefe",
-            maxWidth: "900px",
-            margin: "0 auto",
-            whiteSpace: "pre-line",
-            ...fly(0.1),
-          }}
-        >
-          {"Keep It Simple."}
-        </h1>
-
-        <p
-          style={{
-            fontSize: "18px",
-            color: "rgba(254,254,254,0.85)",
-            lineHeight: 1.6,
-            maxWidth: "560px",
-            margin: "24px auto 0",
-          }}
-        >
+        <h1 className="hero-title">Keep It Simple.</h1>
+        <p className="hero-sub">
+          Engineer-designed solar, battery storage and EV charging for Chicagoland homes,
+          businesses and non-profits — from a NABCEP-certified team with 15+ years of experience.
         </p>
 
-        <div
-          style={{
-            marginTop: "32px",
-            display: "flex",
-            gap: "16px",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            ...fly(0.35),
-          }}
-        >
-          <Link
-            href="/#contact"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              background: "#ffffff",
-              color: "#1f1e1e",
-              borderRadius: "999px",
-              padding: "16px 32px",
-              fontSize: "16px",
-              fontWeight: 400,
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Get a Free Quote →
+        <div className="hero-ctas">
+          <Link href="/#contact" className="hero-btn-light">
+            Get a Free Quote <span aria-hidden="true">→</span>
           </Link>
-          <a
-            href="tel:773-502-1529"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              background: "transparent",
-              color: "#fefefe",
-              border: "1.5px solid rgba(254,254,254,0.6)",
-              borderRadius: "999px",
-              padding: "16px 32px",
-              fontSize: "16px",
-              fontWeight: 400,
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Call Us
+          <a href={SITE.phoneHref} className="virya-btn-outline">
+            Call {SITE.phone}
           </a>
         </div>
       </div>
+
+      <div className="hero-dots" role="tablist" aria-label="Hero images">
+        {SLIDES.map((s, i) => (
+          <button
+            key={s.src}
+            role="tab"
+            aria-selected={i === active}
+            aria-label={`Show image ${i + 1}`}
+            className={`hero-dot ${i === active ? "is-active" : ""}`}
+            onClick={() => setActive(i)}
+          />
+        ))}
+      </div>
+
+      <a href="#services" className="hero-scroll" aria-label="Scroll to services">
+        <span />
+      </a>
     </section>
   );
 }

@@ -1,35 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useInView, fadeUp } from "@/hooks/useInView";
+import { HOME_TESTIMONIALS } from "@/content/reviews";
+import { ReviewPlatforms } from "@/components/ReviewPlatforms";
 
-const testimonials = [
-  {
-    quote: "From the survey and planning to the finished product, Sam executed the entire installation with thorough professionalism. He had excellent knowledge of the system and provided multiple alternatives that would work well with our house. Finished exactly on time, no surprises whatsoever. I would recommend anyone interested in solar to hire Sam.",
-    name: "Henry Chang",
-    title: "Homeowner",
-  },
-  {
-    quote: "Sam installed a complicated off-grid solar system for our two new homes. Because of his analysis and understanding of our needs, we are now enjoying free electricity. His hard work and creativity were unlike anything we had seen. An awesome experience we will never forget.",
-    name: "Victoria Srour",
-    title: "Homeowner",
-  },
-  {
-    quote: "Sam managed the installation of a solar system for my home. He got it done quickly and cleanly. There were no problems with the installation or the system. Sam was easy to talk to and incredibly responsive to every question I asked. First-class service from start to finish.",
-    name: "Jim Knoke",
-    title: "Senior Engineer",
-  },
-  {
-    quote: "We purchased a solar system from Sam and could not be happier. He was very knowledgeable and helped us understand every step of the process. He stayed in contact after installation to make sure everything ran perfectly. His engineering background made all the difference.",
-    name: "Cindy Forcier",
-    title: "Product Manager",
-  },
-  {
-    quote: "Sam has installed over 100 solar systems since 2011. His company received five-star reviews from every customer on Yelp. Everyone who works with him remarks on how knowledgeable he is and how his team always goes above and beyond to make sure every customer is completely satisfied, through the installation and long after.",
-    name: "Mike Neville",
-    title: "Solar Industry Professional",
-  },
-] as const;
+const testimonials = HOME_TESTIMONIALS;
 
 const CARD_GAP = 24;
 
@@ -60,7 +37,7 @@ export function ProjectsSlider() {
   const next = () => setOffset((o) => Math.min(maxOffset, o + (cardWidth + CARD_GAP)));
 
   return (
-    <section style={{ background: "#eee8e2", padding: "80px 0" }}>
+    <section id="testimonials" style={{ background: "#eee8e2", padding: "96px 0" }}>
       <div ref={ref} style={{ maxWidth: 1440, margin: "0 auto", padding: isMobile ? "0 24px" : "0 80px" }}>
         {/* Header row */}
         <div
@@ -104,21 +81,13 @@ export function ProjectsSlider() {
               {" "}100% Five-Star Customer Satisfaction Rating
             </span>
           </div>
-          <button
-            style={{
-              background: "transparent",
-              color: "#1f1e1e",
-              border: "1.5px solid rgba(31,30,30,0.25)",
-              borderRadius: 999,
-              padding: "12px 24px",
-              fontSize: 14,
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-              marginTop: 8,
-            }}
+          <Link
+            href="/testimonials"
+            className="virya-btn-ghost"
+            style={{ whiteSpace: "nowrap", marginTop: 8 }}
           >
-            See all reviews
-          </button>
+            See all reviews →
+          </Link>
         </div>
 
         {/* Slider */}
@@ -213,6 +182,7 @@ export function ProjectsSlider() {
 
           <button
             onClick={prev}
+            aria-label="Previous testimonial"
             disabled={offset === 0}
             style={{
               position: "absolute",
@@ -237,6 +207,7 @@ export function ProjectsSlider() {
           </button>
           <button
             onClick={next}
+            aria-label="Next testimonial"
             disabled={offset >= maxOffset}
             style={{
               position: "absolute",
@@ -258,6 +229,23 @@ export function ProjectsSlider() {
           >
             →
           </button>
+        </div>
+
+        <div
+          style={{
+            marginTop: 48,
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 20,
+            ...fadeUp(inView, 0.2),
+          }}
+        >
+          <p style={{ fontSize: 16, color: "#1f1e1e", maxWidth: 360, lineHeight: 1.5 }}>
+            Read more reviews — or leave one — on your favorite platform.
+          </p>
+          <ReviewPlatforms />
         </div>
       </div>
     </section>

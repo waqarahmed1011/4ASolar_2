@@ -19,7 +19,7 @@ const panels = [
   },
   {
     word: "Businesses",
-    desc: "Commercial solar reduces your operating costs, qualifies for the federal Investment Tax Credit, and signals sustainability to your customers. We handle the entire project from engineering to interconnection.",
+    desc: "Commercial solar reduces your operating costs, can qualify for the federal Investment Tax Credit (for eligible projects placed in service by the end of 2027), and signals sustainability to your customers. We handle the entire project from engineering to interconnection.",
     image: "/images/virya-image-8.jpg",
     href: "/commercial",
     tags: [

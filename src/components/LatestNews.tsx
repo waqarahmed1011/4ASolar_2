@@ -6,15 +6,15 @@ const articles = [
   {
     tags: ["Education"],
     title: "How Does Solar Energy Work? A Plain-English Explanation",
-    date: "Morton Grove, IL",
+    date: "Chicago, IL",
     excerpt:
-      "Solar panels convert sunlight directly into electricity through photovoltaic cells. That electricity flows through an inverter, powers your home, and any surplus gets sent back to the grid — earning you a credit on your ComEd bill through net metering.",
+      "Solar panels convert sunlight directly into electricity through photovoltaic cells. That electricity flows through an inverter, powers your home, and any surplus flows back to the grid — earning you bill credits from ComEd.",
     href: "/resources/how-solar-works",
   },
   {
     tags: ["Guide"],
     title: "Your Step-by-Step Guide to Going Solar in Illinois",
-    date: "Morton Grove, IL",
+    date: "Chicago, IL",
     excerpt:
       "Going solar in Illinois involves four main steps: a site assessment, system design, permits and interconnection, and installation. We walk every customer through each stage — here's what to expect from your first call to flip-the-switch day.",
     href: "/resources/guide-to-going-solar",
@@ -22,9 +22,9 @@ const articles = [
   {
     tags: ["Education"],
     title: "Understanding Net Metering: How Solar Credits Work in Illinois",
-    date: "Morton Grove, IL",
+    date: "Chicago, IL",
     excerpt:
-      "Net metering allows your solar system to send excess electricity back to the ComEd grid in exchange for bill credits. When your panels produce more than you use, the meter runs backward — and those credits offset the electricity you draw at night or on cloudy days.",
+      "Illinois changed net metering on January 1, 2025. New ComEd solar customers now earn supply-side credits for exported power plus an upfront distributed generation rebate. Here's what that means for sizing — and why batteries matter more than ever.",
     href: "/resources/net-metering",
   },
 ];

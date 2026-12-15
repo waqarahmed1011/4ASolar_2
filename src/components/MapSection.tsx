@@ -1,153 +1,93 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { useInView, fadeUp } from "@/hooks/useInView";
+import { SplitHeading } from "@/components/motion/Reveal";
 
-const tabs = ["Morton Grove (HQ)", "Skokie · Evanston · Niles", "Glenview · Park Ridge", "Schaumburg & beyond"] as const;
-type Tab = (typeof tabs)[number];
+const REGIONS = [
+  { name: "Illinois", note: "Headquarters · Chicago & Chicagoland", hq: true },
+  { name: "Wisconsin", note: "Southeast Wisconsin & beyond" },
+  { name: "Indiana", note: "Northwest Indiana & beyond" },
+  { name: "Michigan", note: "Southwest Michigan & beyond" },
+];
+
+const AREAS = ["Chicago", "North Shore", "Northwest Suburbs", "West Suburbs", "South Suburbs", "Lake County", "DuPage County", "Will County"];
 
 export function MapSection() {
-  const [activeTab, setActiveTab] = useState<Tab>("Morton Grove (HQ)");
   const { ref, inView } = useInView();
 
   return (
-    <section style={{ background: "#eee8e2", padding: "80px 0" }}>
-      <div
-        ref={ref}
-        className="map-section-grid"
-        style={{
-          maxWidth: 1200,
-          margin: "0 auto",
-          padding: "0 40px",
-          display: "grid",
-          gridTemplateColumns: "35fr 65fr",
-          gap: 40,
-          alignItems: "center",
-        }}
-      >
+    <section id="service-area" style={{ background: "#eee8e2", padding: "110px 0" }} aria-labelledby="area-heading">
+      <div ref={ref} className="area-grid" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
         <div style={fadeUp(inView)}>
-          <h2
-            style={{
-              fontSize: "clamp(36px, 3.84vw, 55px)",
-              fontWeight: 400,
-              letterSpacing: "-0.02em",
-              lineHeight: 1.1,
-            }}
-          >
-            <span style={{ color: "#1f1e1e" }}>Serving All of</span>
-            <br />
-            <span style={{ color: "#9f908d" }}>Illinois</span>
-          </h2>
-
-          <p
-            style={{
-              fontSize: 20,
-              color: "#1f1e1e",
-              margin: "16px 0 32px",
-              lineHeight: 1.4,
-            }}
-          >
-            Based in Morton Grove. Available across Chicagoland and statewide.
+          <p className="eyebrow" style={{ marginBottom: 16 }}>Service area</p>
+          <SplitHeading
+            className="h-section"
+            lines={[
+              <span key="a" style={{ color: "#1f1e1e" }}>Based in Chicago.</span>,
+              <span key="b" style={{ color: "#9f908d" }}>Serving the Midwest.</span>,
+            ]}
+          />
+          <p id="area-heading" className="lead" style={{ margin: "20px 0 32px", maxWidth: 460 }}>
+            We&apos;re based in Chicago, IL and serve the greater Chicagoland area, plus neighboring Wisconsin, Indiana and Michigan.
           </p>
 
-          <a
-            href="#contact"
-            style={{
-              background: "transparent",
-              color: "#1f1e1e",
-              border: "1.5px solid rgba(31,30,30,0.25)",
-              borderRadius: 999,
-              padding: "12px 24px",
-              fontSize: 14,
-              cursor: "pointer",
-              textDecoration: "none",
-              display: "inline-block",
-              transition: "border-color 0.2s ease",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(31,30,30,0.6)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(31,30,30,0.25)";
-            }}
-          >
-            Check if we serve your area
-          </a>
+          <ul style={{ display: "grid", gap: 10, marginBottom: 32 }}>
+            {REGIONS.map((r, i) => (
+              <li
+                key={r.name}
+                className="area-region"
+                style={fadeUp(inView, 0.1 + i * 0.08)}
+              >
+                <span className={`area-dot ${r.hq ? "is-hq" : ""}`} aria-hidden="true" />
+                <span>
+                  <span style={{ fontSize: 18, color: "#1f1e1e", display: "block" }}>{r.name}</span>
+                  <span style={{ fontSize: 14, color: "#9f908d" }}>{r.note}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <Link href="/#contact" className="virya-btn-ghost">
+            Check if we serve your area →
+          </Link>
         </div>
 
         <div style={fadeUp(inView, 0.15)}>
-          <div
-            style={{
-              position: "relative",
-              width: "100%",
-              maxHeight: 400,
-              overflow: "hidden",
-              borderRadius: 8,
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/chicago-aerial.jpg"
-              alt="Chicago and Chicagoland area"
-              style={{ width: "100%", height: "auto" }}
+          <div className="area-image">
+            <Image
+              src="/images/stock/chicago-skyline.jpg"
+              alt="Chicago skyline along Lake Michigan — 4A Solar's home base"
+              fill
+              sizes="(max-width: 900px) 100vw, 60vw"
+              style={{ objectFit: "cover" }}
             />
+            <div className="area-pin" style={{ left: "46%", top: "38%" }}>
+              <span className="area-pin-pulse" />
+              <span className="area-pin-label">4A Solar · Chicago, IL</span>
+            </div>
           </div>
-
-          <div
-            style={{
-              display: "flex",
-              gap: 24,
-              marginTop: 16,
-              fontSize: 14,
-              color: "#9f908d",
-              flexWrap: "wrap",
-            }}
-          >
-            <span>Chicagoland</span>
-            <span>North Shore</span>
-            <span>Northwest Suburbs</span>
-            <span>All of Illinois</span>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              gap: 8,
-              marginTop: 16,
-              flexWrap: "wrap",
-            }}
-          >
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                style={{
-                  background: activeTab === tab ? "#FF5938" : "transparent",
-                  border: `1.5px solid ${activeTab === tab ? "#FF5938" : "rgba(31,30,30,0.2)"}`,
-                  borderRadius: 999,
-                  padding: "10px 20px",
-                  fontSize: 14,
-                  color: activeTab === tab ? "#ffffff" : "#1f1e1e",
-                  cursor: "pointer",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  transition: "background 0.2s ease, border-color 0.2s ease, color 0.2s ease",
-                }}
-              >
-                {tab}
-              </button>
+          <div style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap" }}>
+            {AREAS.map((a) => (
+              <span key={a} className="pill">{a}</span>
             ))}
           </div>
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 768px) {
-          .map-section-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
+        .area-grid { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 64px; align-items: center; }
+        .area-region { display: flex; gap: 14px; align-items: center; padding: 14px 18px; background: rgba(255,255,255,0.65); border-radius: 14px; border: 1px solid rgba(31,30,30,0.06); }
+        .area-dot { width: 10px; height: 10px; border-radius: 50%; background: #9f908d; flex-shrink: 0; }
+        .area-dot.is-hq { background: #FF5938; box-shadow: 0 0 0 5px rgba(255,89,56,0.18); }
+        .area-image { position: relative; aspect-ratio: 4 / 3.2; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(31,30,30,0.15); }
+        .area-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(10,14,20,0.45)); }
+        .area-pin { position: absolute; z-index: 2; transform: translate(-50%, -50%); }
+        .area-pin-pulse { display: block; width: 18px; height: 18px; border-radius: 50%; background: #FF5938; box-shadow: 0 0 0 0 rgba(255,89,56,0.6); animation: pinpulse 2.2s ease-out infinite; }
+        @keyframes pinpulse { 0% { box-shadow: 0 0 0 0 rgba(255,89,56,0.6); } 100% { box-shadow: 0 0 0 38px rgba(255,89,56,0); } }
+        .area-pin-label { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); white-space: nowrap; background: #fff; color: #1f1e1e; font-size: 13px; padding: 7px 12px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        @media (max-width: 900px) { .area-grid { grid-template-columns: 1fr; gap: 48px; } }
       `}</style>
     </section>
   );

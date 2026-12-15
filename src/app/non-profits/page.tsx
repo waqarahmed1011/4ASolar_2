@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
-import { StubPage } from "@/components/StubPage";
+import { ServicePage } from "@/components/page/ServicePage";
+import { SERVICES } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Solar for Non-Profits | 4A Solar",
-  description:
-    "4A Solar helps Illinois non-profits navigate grant-eligible solar pathways and special incentive programs unavailable to for-profit entities, maximizing savings and mission impact.",
-};
+const data = SERVICES["non-profits"];
+
+export const metadata = pageMetadata({
+  title: data.metaTitle,
+  description: data.metaDescription,
+  path: "/non-profits",
+  image: data.hero.image,
+});
 
 export default function NonProfitsPage() {
-  return <StubPage heading="Solar for Non-Profits" />;
+  return <ServicePage data={data} />;
 }
