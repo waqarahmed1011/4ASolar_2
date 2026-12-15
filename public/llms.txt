@@ -1,6 +1,6 @@
 # 4A Solar
 
-> 4A Solar is an engineer-led solar installer based in Chicago, Illinois, serving the greater Chicagoland area, Wisconsin, Indiana and Michigan. Founded by Muqheet "Sam" Syed, a former Motorola Senior Electrical Engineer with 15+ years of solar experience, 100+ solar PV systems installed and 200+ solar professionals trained. Tagline: "Keep It Simple."
+> 4A Solar is an engineer-led solar installer based in Chicago, Illinois, serving Chicago and the surrounding Chicagoland suburbs (occasional projects elsewhere in Illinois and in WI, IN and MI). Founded by Muqheet "Sam" Syed, a former Motorola Senior Electrical Engineer with 15+ years of solar experience, 100+ solar PV systems installed and 200+ solar professionals trained. Tagline: "Keep It Simple."
 
 - Phone: 773-502-1529
 - Email: info@4asolar.com
@@ -19,10 +19,15 @@
 - [Solar Panel Repair](https://4asolar.com/solar-panel-repair)
 - [Roof Repair & Solar Remove/Reinstall](https://4asolar.com/roof-repair)
 - [Solar Incentives](https://4asolar.com/solar-incentives)
+- [Financing: loans, leases, PPAs, C-PACE](https://4asolar.com/financing)
+- [Free roof solar-potential check](https://4asolar.com/roof-check)
+- [Book a free consultation](https://4asolar.com/book)
 
 ## Company
 - [About Us](https://4asolar.com/about)
 - [Testimonials](https://4asolar.com/testimonials)
+- [Projects & case studies](https://4asolar.com/projects)
+- [Service area: Chicago & Chicagoland cities](https://4asolar.com/service-area)
 - [Careers (Second Chance hiring for returning citizens)](https://4asolar.com/careers)
 
 ## Learn

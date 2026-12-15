@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 
 const SLIDES = [
   { src: "/images/stock/installer-roof.jpg", alt: "Installer placing a solar panel on a residential roof" },
+  { src: "/images/stock/modern-home.jpg", alt: "Modern home at dusk" },
   { src: "/images/stock/commercial-rooftop.jpg", alt: "Commercial rooftop solar array at sunset" },
-  { src: "/images/stock/building-sunset.jpg", alt: "Solar array in front of a modern building at dusk" },
   { src: "/images/stock/array-sky.jpg", alt: "Rows of solar panels under a blue sky" },
 ];
 
@@ -17,6 +17,12 @@ const SLIDE_MS = 6000;
 export function HeroSection() {
   const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState(0);
+  // Only fade to a slide once its image has actually loaded — prevents black frames.
+  const [loaded, setLoaded] = useState<boolean[]>(() => SLIDES.map(() => false));
+
+  const markLoaded = useCallback((i: number) => {
+    setLoaded((prev) => (prev[i] ? prev : prev.map((v, j) => (j === i ? true : v))));
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 60);
@@ -24,73 +30,94 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    const id = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), SLIDE_MS);
+    const id = setInterval(() => {
+      setActive((i) => {
+        const next = (i + 1) % SLIDES.length;
+        return loaded[next] ? next : i;
+      });
+    }, SLIDE_MS);
     return () => clearInterval(id);
-  }, []);
+  }, [loaded]);
 
   return (
     <section className="hero" aria-label="4A Solar — Keep It Simple">
-      <div className="hero-slides" aria-hidden="true">
-        {SLIDES.map((s, i) => (
-          <div key={s.src} className={`hero-slide ${i === active ? "is-active" : ""}`}>
-            <Image
-              src={s.src}
-              alt=""
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              className="hero-slide-img"
-            />
-          </div>
-        ))}
-      </div>
-      <div className="hero-overlay" />
-
       <div className={`hero-content ${mounted ? "is-in" : ""}`}>
-        <div className="hero-logo-card">
-          <Image
-            src="/images/4asolar-logo.png"
-            width={880}
-            height={283}
-            alt="4A Solar logo"
-            priority
-            sizes="(max-width: 768px) 80vw, 560px"
-            className="w-full h-auto"
-          />
-        </div>
+        <Image
+          src="/images/4asolar-logo.png"
+          width={880}
+          height={283}
+          alt="4A Solar — Keep It Simple"
+          priority
+          sizes="(max-width: 1024px) 86vw, 620px"
+          className="hero-logo"
+        />
 
-        <h1 className="hero-title">Keep It Simple.</h1>
+        <h1 className="hero-title">
+          Solar, done right. <span>Kept simple.</span>
+        </h1>
         <p className="hero-sub">
           Engineer-designed solar, battery storage and EV charging for Chicagoland homes,
           businesses and non-profits — from a NABCEP-certified team with 15+ years of experience.
         </p>
 
         <div className="hero-ctas">
-          <Link href="/#contact" className="hero-btn-light">
+          <Link href="/#contact" className="virya-btn-primary">
             Get a Free Quote <span aria-hidden="true">→</span>
           </Link>
-          <a href={SITE.phoneHref} className="virya-btn-outline">
-            Call {SITE.phone}
+          <Link href="/roof-check" className="hero-btn-ghost">
+            Check my roof
+          </Link>
+          <a href={SITE.phoneHref} className="hero-phone">
+            or call {SITE.phone}
           </a>
         </div>
+
+        <ul className="hero-proof" aria-label="Highlights">
+          <li><strong>15+</strong> years in solar</li>
+          <li><strong>100+</strong> systems installed</li>
+          <li><strong>5.0</strong> ★ customer rating</li>
+        </ul>
       </div>
 
-      <div className="hero-dots" role="tablist" aria-label="Hero images">
-        {SLIDES.map((s, i) => (
-          <button
-            key={s.src}
-            role="tab"
-            aria-selected={i === active}
-            aria-label={`Show image ${i + 1}`}
-            className={`hero-dot ${i === active ? "is-active" : ""}`}
-            onClick={() => setActive(i)}
-          />
-        ))}
+      <div className={`hero-media ${mounted ? "is-in" : ""}`}>
+        <div className="hero-slides" aria-hidden="true">
+          {SLIDES.map((s, i) => (
+            <div
+              key={s.src}
+              className={`hero-slide ${i === active ? "is-active" : ""}`}
+            >
+              <Image
+                src={s.src}
+                alt=""
+                fill
+                priority={i === 0}
+                loading={i === 0 ? undefined : "eager"}
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="hero-slide-img"
+                onLoad={() => markLoaded(i)}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="hero-media-shade" />
+        <div className="hero-badge">
+          <Image src="/images/illinois-shines-logo.webp" alt="Illinois Shines" width={240} height={80} style={{ width: 120, height: "auto" }} />
+          <span>Participating contractor</span>
+        </div>
+        <div className="hero-dots" role="tablist" aria-label="Hero images">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.src}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              aria-label={`Show image ${i + 1}`}
+              className={`hero-dot ${i === active ? "is-active" : ""}`}
+              onClick={() => loaded[i] && setActive(i)}
+            />
+          ))}
+        </div>
       </div>
-
-      <a href="#services" className="hero-scroll" aria-label="Scroll to services">
-        <span />
-      </a>
     </section>
   );
 }

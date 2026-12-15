@@ -22,7 +22,7 @@ const TIMELINE = [
   { year: "2012–2018", title: "Adjunct Faculty of Photovoltaics", body: "Taught PV system sizing, design, installation, testing and commissioning at Cuyamaca College and MiraCosta College." },
   { year: "2012–present", title: "Volunteer installer, GRID Alternatives", body: "Free technical and installation services helping low-income families own solar." },
   { year: "2015–present", title: "Education Committee, Solar Power International", body: "Developing training material and reviewing abstracts for the national solar conference." },
-  { year: "Today", title: "4A Solar, Chicago", body: "Bringing 15+ years of engineering-first solar to Chicagoland, Wisconsin, Indiana and Michigan." },
+  { year: "Today", title: "4A Solar, Chicago", body: "Bringing 15+ years of engineering-first solar home to Chicago and the Chicagoland suburbs." },
 ];
 
 const CREDENTIALS = [

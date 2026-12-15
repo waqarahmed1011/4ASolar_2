@@ -377,7 +377,7 @@ export const SERVICES: Record<string, ServicePageData> = {
     navLabel: "Solar Panel Repair",
     metaTitle: "Solar Panel & Inverter Repair — Any Brand, Any Installer",
     metaDescription:
-      "Fast diagnostics and repairs for solar panels, inverters, wiring and monitoring. NABCEP-certified PV System Inspector serving Chicagoland, Wisconsin, Indiana and Michigan.",
+      "Fast diagnostics and repairs for solar panels, inverters, wiring and monitoring. NABCEP-certified PV System Inspector serving Chicago and the Chicagoland suburbs.",
     hero: {
       eyebrow: "Solar panel repair",
       title: ["Production dropped?", "We'll find out why."],

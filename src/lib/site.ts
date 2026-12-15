@@ -13,8 +13,11 @@ export const SITE = {
   region: "IL",
   baseLocation: "Chicago, IL",
   areaSummary:
-    "Based in Chicago, IL. Serving the greater Chicagoland area, Wisconsin, Indiana and Michigan.",
-  areasServed: ["Chicago", "Chicagoland", "Illinois", "Wisconsin", "Indiana", "Michigan"],
+    "Based in Chicago, IL. Proudly serving Chicago and the surrounding Chicagoland suburbs.",
+  areaShort: "Chicago & Chicagoland",
+  // Primary market is Chicagoland; projects in neighboring states are occasional.
+  areaFootnote: "Select projects elsewhere in Illinois and in neighboring Wisconsin, Indiana and Michigan.",
+  areasServed: ["Chicago", "Chicagoland", "Cook County", "DuPage County", "Lake County", "Will County", "Kane County"],
   hours: [
     { days: "Mon–Fri", time: "8am–6pm" },
     { days: "Sat", time: "9am–3pm" },
@@ -51,11 +54,20 @@ export const ABOUT_LINKS: NavLink[] = [
   { label: "About Us", href: "/about", description: "Meet Sam and the 4A Solar team" },
   { label: "About Solar", href: "/about-solar", description: "How solar works, in plain English" },
   { label: "Testimonials", href: "/testimonials", description: "What our clients say" },
+  { label: "Projects", href: "/projects", description: "Case studies & project gallery" },
+  { label: "Service Area", href: "/service-area", description: "Chicago & the suburbs we serve" },
+];
+
+export const INCENTIVE_LINKS: NavLink[] = [
+  { label: "Solar Incentives", href: "/solar-incentives", description: "Illinois Shines, ComEd rebates & more" },
+  { label: "Financing", href: "/financing", description: "Loans, leases, PPAs & cash" },
+  { label: "Roof Check", href: "/roof-check", description: "See your roof's solar potential" },
+  { label: "Book a Consultation", href: "/book", description: "Pick a time that works for you" },
 ];
 
 export const NAV: NavGroup[] = [
   { label: "Services", children: SERVICE_LINKS },
-  { label: "Solar Incentives", href: "/solar-incentives" },
+  { label: "Solar Incentives", children: INCENTIVE_LINKS },
   { label: "Jobs / Careers", href: "/careers" },
   { label: "About", children: ABOUT_LINKS },
 ];

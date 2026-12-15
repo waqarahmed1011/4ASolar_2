@@ -1,0 +1,116 @@
+// Roof solar-potential lookup.
+// 1. With GOOGLE_MAPS_API_KEY: Google Geocoding + Google Solar API (roof-specific, from satellite imagery).
+// 2. Without it: US Census geocoder + NREL PVWatts (location-based sunlight estimate). NREL_API_KEY
+//    is recommended; the public DEMO_KEY works for light traffic only.
+
+const GOOGLE_KEY = process.env.GOOGLE_MAPS_API_KEY;
+const NREL_KEY = process.env.NREL_API_KEY || "DEMO_KEY";
+const PANEL_WATTS = 400;
+const DC_TO_AC = 0.86;
+
+interface Result {
+  source: "google-solar" | "nrel-pvwatts";
+  address: string;
+  lat: number;
+  lng: number;
+  roofSpecific: boolean;
+  maxPanels?: number;
+  maxKw?: number;
+  roofAreaSqft?: number;
+  sunshineHours?: number;
+  segments?: number;
+  kwhPerKw: number;
+  maxAnnualKwh?: number;
+  imagery?: string;
+}
+
+async function geocodeGoogle(address: string) {
+  const u = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&components=country:US&key=${GOOGLE_KEY}`;
+  const r = await fetch(u, { cache: "no-store" });
+  const j = await r.json();
+  const hit = j.results?.[0];
+  if (!hit) return null;
+  return { lat: hit.geometry.location.lat as number, lng: hit.geometry.location.lng as number, label: hit.formatted_address as string };
+}
+
+async function geocodeCensus(address: string) {
+  const u = `https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=${encodeURIComponent(address)}&benchmark=Public_AR_Current&format=json`;
+  const r = await fetch(u, { cache: "no-store" });
+  if (!r.ok) return null;
+  const j = await r.json();
+  const hit = j.result?.addressMatches?.[0];
+  if (!hit) return null;
+  return { lat: hit.coordinates.y as number, lng: hit.coordinates.x as number, label: hit.matchedAddress as string };
+}
+
+async function pvwattsYield(lat: number, lng: number): Promise<number> {
+  const u = `https://developer.nrel.gov/api/pvwatts/v8.json?api_key=${NREL_KEY}&lat=${lat}&lon=${lng}&system_capacity=1&azimuth=180&tilt=25&array_type=1&module_type=0&losses=14`;
+  try {
+    const r = await fetch(u, { cache: "no-store" });
+    const j = await r.json();
+    const v = Number(j.outputs?.ac_annual);
+    if (Number.isFinite(v) && v > 0) return Math.round(v);
+  } catch {
+    /* fall through */
+  }
+  return 1200; // conservative Chicagoland average if NREL is unavailable
+}
+
+async function googleSolar(lat: number, lng: number) {
+  for (const quality of ["HIGH", "MEDIUM"]) {
+    const u = `https://solar.googleapis.com/v1/buildingInsights:findClosest?location.latitude=${lat}&location.longitude=${lng}&requiredQuality=${quality}&key=${GOOGLE_KEY}`;
+    const r = await fetch(u, { cache: "no-store" });
+    if (r.ok) return r.json();
+  }
+  return null;
+}
+
+export async function POST(request: Request) {
+  let address = "";
+  try {
+    const body = await request.json();
+    address = String(body?.address ?? "").trim().slice(0, 200);
+  } catch {
+    /* ignore */
+  }
+  if (address.length < 8) return Response.json({ error: "Please enter a full street address, city and ZIP." }, { status: 400 });
+
+  try {
+    const geo = GOOGLE_KEY ? await geocodeGoogle(address) : await geocodeCensus(address);
+    if (!geo) return Response.json({ error: "We couldn't find that address. Try including the city and ZIP code." }, { status: 404 });
+
+    if (GOOGLE_KEY) {
+      const b = await googleSolar(geo.lat, geo.lng);
+      const sp = b?.solarPotential;
+      if (sp?.maxArrayPanelsCount) {
+        const configs: { panelsCount: number; yearlyEnergyDcKwh: number }[] = sp.solarPanelConfigs ?? [];
+        const max = configs[configs.length - 1];
+        const watts = sp.panelCapacityWatts ?? PANEL_WATTS;
+        const maxKw = (sp.maxArrayPanelsCount * watts) / 1000;
+        const maxAnnualKwh = max ? Math.round(max.yearlyEnergyDcKwh * DC_TO_AC) : Math.round(maxKw * 1200);
+        const result: Result = {
+          source: "google-solar",
+          address: geo.label,
+          lat: geo.lat,
+          lng: geo.lng,
+          roofSpecific: true,
+          maxPanels: sp.maxArrayPanelsCount,
+          maxKw: Math.round(maxKw * 10) / 10,
+          roofAreaSqft: Math.round((sp.wholeRoofStats?.areaMeters2 ?? sp.maxArrayAreaMeters2 ?? 0) * 10.764),
+          sunshineHours: Math.round(sp.maxSunshineHoursPerYear ?? 0),
+          segments: sp.roofSegmentStats?.length,
+          kwhPerKw: Math.round(maxAnnualKwh / maxKw),
+          maxAnnualKwh,
+          imagery: `/api/roof-map?lat=${geo.lat}&lng=${geo.lng}`,
+        };
+        return Response.json(result);
+      }
+    }
+
+    const kwhPerKw = await pvwattsYield(geo.lat, geo.lng);
+    const result: Result = { source: "nrel-pvwatts", address: geo.label, lat: geo.lat, lng: geo.lng, roofSpecific: false, kwhPerKw };
+    return Response.json(result);
+  } catch {
+    return Response.json({ error: "Our roof lookup is busy right now. Please try again, or call us." }, { status: 502 });
+  }
+}

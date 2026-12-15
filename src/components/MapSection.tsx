@@ -4,15 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useInView, fadeUp } from "@/hooks/useInView";
 import { SplitHeading } from "@/components/motion/Reveal";
+import { CITIES } from "@/content/cities";
+import { SITE } from "@/lib/site";
 
 const REGIONS = [
-  { name: "Illinois", note: "Headquarters · Chicago & Chicagoland", hq: true },
-  { name: "Wisconsin", note: "Southeast Wisconsin & beyond" },
-  { name: "Indiana", note: "Northwest Indiana & beyond" },
-  { name: "Michigan", note: "Southwest Michigan & beyond" },
+  { name: "Chicago", note: "Home base · every neighborhood", hq: true },
+  { name: "North Shore & North Suburbs", note: "Evanston, Skokie, Wilmette, Glenview, Northbrook" },
+  { name: "Northwest Suburbs", note: "Schaumburg, Arlington Heights, Des Plaines, Park Ridge" },
+  { name: "West & South Suburbs", note: "Oak Park, Naperville, Elmhurst, Aurora, Joliet" },
 ];
-
-const AREAS = ["Chicago", "North Shore", "Northwest Suburbs", "West Suburbs", "South Suburbs", "Lake County", "DuPage County", "Will County"];
 
 export function MapSection() {
   const { ref, inView } = useInView();
@@ -26,11 +26,12 @@ export function MapSection() {
             className="h-section"
             lines={[
               <span key="a" style={{ color: "#1f1e1e" }}>Based in Chicago.</span>,
-              <span key="b" style={{ color: "#9f908d" }}>Serving the Midwest.</span>,
+              <span key="b" style={{ color: "#9f908d" }}>Serving Chicagoland.</span>,
             ]}
           />
           <p id="area-heading" className="lead" style={{ margin: "20px 0 32px", maxWidth: 460 }}>
-            We&apos;re based in Chicago, IL and serve the greater Chicagoland area, plus neighboring Wisconsin, Indiana and Michigan.
+            We&apos;re based in Chicago and focus on the city and its surrounding suburbs — so we&apos;re close by for
+            your consultation, installation and every service call after.
           </p>
 
           <ul style={{ display: "grid", gap: 10, marginBottom: 32 }}>
@@ -49,9 +50,12 @@ export function MapSection() {
             ))}
           </ul>
 
-          <Link href="/#contact" className="virya-btn-ghost">
-            Check if we serve your area →
-          </Link>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+            <Link href="/service-area" className="virya-btn-ghost">
+              See all areas we serve →
+            </Link>
+          </div>
+          <p style={{ fontSize: 13.5, color: "#9f908d", marginTop: 18, maxWidth: 420, lineHeight: 1.55 }}>{SITE.areaFootnote}</p>
         </div>
 
         <div style={fadeUp(inView, 0.15)}>
@@ -69,8 +73,8 @@ export function MapSection() {
             </div>
           </div>
           <div style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap" }}>
-            {AREAS.map((a) => (
-              <span key={a} className="pill">{a}</span>
+            {CITIES.slice(0, 12).map((c) => (
+              <Link key={c.slug} href={`/solar/${c.slug}`} className="pill area-chip">{c.name}</Link>
             ))}
           </div>
         </div>
@@ -87,6 +91,8 @@ export function MapSection() {
         .area-pin-pulse { display: block; width: 18px; height: 18px; border-radius: 50%; background: #FF5938; box-shadow: 0 0 0 0 rgba(255,89,56,0.6); animation: pinpulse 2.2s ease-out infinite; }
         @keyframes pinpulse { 0% { box-shadow: 0 0 0 0 rgba(255,89,56,0.6); } 100% { box-shadow: 0 0 0 38px rgba(255,89,56,0); } }
         .area-pin-label { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); white-space: nowrap; background: #fff; color: #1f1e1e; font-size: 13px; padding: 7px 12px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .area-chip { text-decoration: none; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+        .area-chip:hover { background: #FF5938; color: #fff; border-color: #FF5938; }
         @media (max-width: 900px) { .area-grid { grid-template-columns: 1fr; gap: 48px; } }
       `}</style>
     </section>

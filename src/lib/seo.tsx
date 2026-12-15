@@ -42,15 +42,13 @@ export function localBusinessJsonLd() {
     telephone: "+1-773-502-1529",
     email: SITE.email,
     description:
-      "Engineer-led solar installer based in Chicago, IL. Residential, commercial and non-profit solar, battery storage, EV chargers, maintenance, solar panel repair and roof remove-and-reinstall. Serving Chicagoland, Wisconsin, Indiana and Michigan.",
+      "Engineer-led solar installer based in Chicago, IL. Residential, commercial and non-profit solar, battery storage, EV chargers, maintenance, solar panel repair and roof remove-and-reinstall. Serving Chicago and the Chicagoland suburbs.",
     address: { "@type": "PostalAddress", addressLocality: "Chicago", addressRegion: "IL", addressCountry: "US" },
     areaServed: [
       { "@type": "City", name: "Chicago" },
       { "@type": "AdministrativeArea", name: "Chicagoland" },
       { "@type": "State", name: "Illinois" },
-      { "@type": "State", name: "Wisconsin" },
-      { "@type": "State", name: "Indiana" },
-      { "@type": "State", name: "Michigan" },
+
     ],
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
@@ -88,7 +86,7 @@ export function serviceJsonLd(name: string, description: string, path: string) {
     description,
     url: `${SITE.url}${path}`,
     provider: { "@id": `${SITE.url}/#business` },
-    areaServed: ["Chicagoland", "Illinois", "Wisconsin", "Indiana", "Michigan"],
+    areaServed: ["Chicago", "Chicagoland"],
   };
 }
 

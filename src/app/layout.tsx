@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { JsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MobileCTA } from "@/components/MobileCTA";
+import { Analytics } from "@/components/Analytics";
 
 const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
@@ -72,6 +73,7 @@ export default function RootLayout({
         <SmoothScroll />
         {children}
         <MobileCTA />
+        <Analytics />
       </body>
     </html>
   );

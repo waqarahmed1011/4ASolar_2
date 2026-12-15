@@ -9,14 +9,18 @@ const LEARN = [
   { label: "About Solar", href: "/about-solar" },
   { label: "Solar Resources", href: "/resources" },
   { label: "Savings Calculator", href: "/#calculator" },
+  { label: "Roof Check", href: "/roof-check" },
+  { label: "Financing", href: "/financing" },
   { label: "Illinois Shines", href: "https://illinoisshines.com/", external: true },
 ];
 
 const COMPANY = [
   { label: "About Us", href: "/about" },
+  { label: "Projects", href: "/projects" },
   { label: "Testimonials", href: "/testimonials" },
   { label: "Jobs / Careers", href: "/careers" },
-  { label: "Service Area", href: "/#service-area" },
+  { label: "Service Area", href: "/service-area" },
+  { label: "Book a Consultation", href: "/book" },
   { label: "Contact Us", href: "/#contact" },
 ];
 
@@ -76,8 +80,8 @@ export function SiteFooter() {
       <div className="footer-content">
         <div className="footer-top">
           <div>
-            <Link href="/" className="logo-chip" aria-label="4A Solar home">
-              <Image src="/images/4asolar-logo.png" width={880} height={283} alt="4A Solar — Keep It Simple" className="logo-chip-img" />
+            <Link href="/" aria-label="4A Solar home" style={{ display: "inline-block" }}>
+              <Image src="/images/4asolar-logo.png" width={880} height={283} alt="4A Solar — Keep It Simple" className="logo-white" style={{ width: 210, height: "auto" }} />
             </Link>
             <p style={{ color: "rgba(255,255,255,0.6)", fontSize: 15, lineHeight: 1.6, marginTop: 20, maxWidth: 340 }}>
               Engineer-led solar, battery storage, EV charging and solar service. {SITE.areaSummary}

@@ -5,7 +5,7 @@ export const HOME_FAQS = [
   },
   {
     q: "What areas does 4A Solar serve?",
-    a: "We're based in Chicago and serve the greater Chicagoland area, plus Wisconsin, Indiana and Michigan.",
+    a: "We're based in Chicago and focus on Chicago and the surrounding Chicagoland suburbs — Cook, DuPage, Lake, Will and Kane counties. We occasionally take on projects elsewhere in Illinois and in neighboring Wisconsin, Indiana and Michigan; just ask.",
   },
   {
     q: "Is 4A Solar part of Illinois Shines?",

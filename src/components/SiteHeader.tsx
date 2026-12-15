@@ -54,7 +54,12 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
   };
 
   const isActive = (href?: string) => !!href && pathname === href;
-  const light = !scrolled; // transparent header over dark hero
+  const isHome = pathname === "/";
+  // Header sits on a light surface everywhere; on the home banner the big logo is
+  // already in view, so the header logo only appears once the visitor scrolls.
+  const solid = scrolled || !isHome;
+  const showLogo = !isHome || scrolled;
+  const light = false;
 
   return (
     <>
@@ -65,7 +70,7 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
       >
         <div className="virya-wrapper flex items-center justify-between gap-4 h-full">
           <span className="hidden sm:inline">{SITE.areaSummary}</span>
-          <span className="sm:hidden">Chicagoland · WI · IN · MI</span>
+          <span className="sm:hidden">Chicago & Chicagoland</span>
           <div className="flex items-center gap-5">
             <a href={SITE.emailHref} className="hidden md:inline hover:text-white transition-colors">
               {SITE.email}
@@ -77,16 +82,22 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
         </div>
       </div>
 
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${solid ? "is-solid" : ""}`}>
         <div className="virya-wrapper flex items-center justify-between gap-6 w-full">
-          <Link href="/" className="logo-chip shrink-0" aria-label="4A Solar home">
+          <Link
+            href="/"
+            className={`header-logo shrink-0 ${showLogo ? "" : "is-hidden"}`}
+            aria-label="4A Solar home"
+            tabIndex={showLogo ? undefined : -1}
+            aria-hidden={showLogo ? undefined : true}
+          >
             <Image
               src="/images/4asolar-logo.png"
               width={880}
               height={283}
               alt="4A Solar — Keep It Simple"
               priority
-              className="logo-chip-img"
+              className="header-logo-img"
             />
           </Link>
 
@@ -176,13 +187,13 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
       {/* Mobile menu */}
       <div className={`mobile-menu ${mobileOpen ? "is-open" : ""}`} aria-hidden={!mobileOpen}>
         <div className="flex items-center justify-between mb-8">
-          <Link href="/" onClick={() => setMobileOpen(false)} className="logo-chip" aria-label="4A Solar home">
-            <Image src="/images/4asolar-logo.png" width={880} height={283} alt="4A Solar" className="logo-chip-img" />
+          <Link href="/" onClick={() => setMobileOpen(false)} className="header-logo" aria-label="4A Solar home">
+            <Image src="/images/4asolar-logo.png" width={880} height={283} alt="4A Solar" className="header-logo-img mobile-menu-logo" />
           </Link>
           <button
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
-            className="p-2 text-white"
+            className="p-2 text-[#1f1e1e]"
           >
             <CloseIcon width={28} height={28} />
           </button>
@@ -245,7 +256,7 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
           >
             Get a Free Quote
           </Link>
-          <a href={SITE.phoneHref} className="virya-btn-outline justify-center">
+          <a href={SITE.phoneHref} className="virya-btn-ghost justify-center">
             Call {SITE.phone}
           </a>
         </div>
