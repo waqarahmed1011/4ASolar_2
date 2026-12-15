@@ -39,7 +39,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Bring the power of", "the sun home."],
       intro:
         "Custom solar PV systems for Chicagoland homes — engineered around your actual usage and roof, so you save more and never pay for panels you don't need.",
-      image: "/images/stock/installer-roof.jpg",
+      image: "/images/photos/crew-lifting-panel.jpg",
       imageAlt: "Installer mounting a solar panel on a home in Chicagoland",
     },
     intro: {
@@ -54,7 +54,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Illinois Shines REC incentives and ComEd rebates handled for you",
         "Battery-ready designs for backup power",
       ],
-      image: "/images/stock/modern-home.jpg",
+      image: "/images/photos/blue-house-solar.jpg",
       imageAlt: "Modern home at dusk",
     },
     features: {
@@ -99,7 +99,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Lower operating costs.", "Power your brand."],
       intro:
         "Fifteen years of proven commercial solar PV design and installation — customized systems that drive down energy costs, improve sustainability and deliver a strong return.",
-      image: "/images/stock/commercial-rooftop.jpg",
+      image: "/images/photos/commercial-crew.jpg",
       imageAlt: "Commercial rooftop solar array at sunset",
     },
     intro: {
@@ -108,7 +108,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "4A Solar brings fifteen years of proven commercial solar PV design and installation experience. We've helped businesses and organizations reduce their electric bills with customized solar solutions that drive down energy costs, improve sustainability and strengthen your brand's commitment to environmental responsibility.",
         "We understand the unique energy demands of commercial enterprises. Our team evaluates, designs, installs and maintains solar PV systems tailored to your operational needs — whether you're powering a small business, an office building, a large facility or a multi-unit site.",
       ],
-      image: "/images/stock/building-sunset.jpg",
+      image: "/images/photos/installer-commercial.jpg",
       imageAlt: "Solar array beside a commercial building",
     },
     features: {
@@ -135,7 +135,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "We model your interval data, rate class and demand charges, and we can add battery storage for peak demand shaving — so you know the financial return before you commit.",
       ],
       bullets: ["Detailed ROI and payback modeling", "Peak demand shaving with commercial storage", "Complete solar plan sets for permitting", "Ongoing O&M and monitoring"],
-      image: "/images/stock/consultation.jpg",
+      image: "/images/photos/commercial-racking.jpg",
       imageAlt: "Business owners celebrating a successful project",
     },
     process: [
@@ -167,7 +167,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Put more of your budget", "toward your mission."],
       intro:
         "Non-profit organizations have access to Illinois solar incentives and funding pathways that for-profit entities can't use. We help you structure the project to maximize every available dollar.",
-      image: "/images/stock/panels-trees.jpg",
+      image: "/images/photos/crew-three-installers.jpg",
       imageAlt: "Ground-mounted solar panels beside trees",
     },
     intro: {
@@ -177,7 +177,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Because non-profits don't have a federal tax liability, project structure matters. We'll walk your board through ownership options, Illinois Shines REC payments, Illinois Solar for All eligibility and grant opportunities.",
       ],
       bullets: ["Board-ready proposals and savings reports", "Illinois Solar for All and Illinois Shines expertise", "Grant and funding pathway guidance", "Community and education opportunities"],
-      image: "/images/stock/ground-array.jpg",
+      image: "/images/photos/brick-home-solar.jpg",
       imageAlt: "Solar array in an open field",
     },
     features: {
@@ -219,7 +219,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Store your sunshine.", "Keep the lights on."],
       intro:
         "Advanced solar batteries let you store surplus energy, use it at night or during peak pricing, and keep power flowing during utility outages.",
-      image: "/images/stock/technician-hands.jpg",
+      image: "/images/photos/battery-wall.jpg",
       imageAlt: "Technician wiring a solar energy system",
     },
     intro: {
@@ -228,7 +228,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "At 4A Solar, we're committed to helping you get the most out of your solar energy system. We empower customers to generate and store solar energy — and to take advantage of energy arbitrage using advanced storage batteries.",
         "With batteries like the Tesla Powerwall, Enphase Encharge, Neo Volta and others, you can store surplus energy generated during the day and use it at night or during peak demand and time-of-use (TOU) periods, maximizing your solar investment and enhancing your energy security.",
       ],
-      image: "/images/stock/modern-home.jpg",
+      image: "/images/photos/battery-exterior.jpg",
       imageAlt: "Home with lights on at night",
     },
     features: {
@@ -252,7 +252,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Whether you're a homeowner looking to safeguard against outages and take advantage of TOU arbitrage, or a business optimizing energy use with peak shaving, we'll design the right storage solution.",
       ],
       bullets: ["Tesla Powerwall", "Enphase Encharge / IQ Battery", "Neo Volta", "Other compatible storage systems"],
-      image: "/images/solar-battery.jpg",
+      image: "/images/photos/battery-install.jpg",
       imageAlt: "Battery storage installation",
     },
     process: [
@@ -282,7 +282,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Charge on sunshine.", "At home or at work."],
       intro:
         "Top-tier EV charger installations for homes, businesses and public spaces — plus commercial charging as a service with maintenance and support included.",
-      image: "/images/stock/ev-charging.jpg",
+      image: "/images/photos/ev-charger-install.jpg",
       imageAlt: "Electric vehicle plugged into a charger",
     },
     intro: {
@@ -292,7 +292,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Residential EV charger installations are customized to your home's needs. Our trained professionals ensure a seamless installation so you can charge quickly and efficiently right from your driveway or garage — and pair it with solar to charge on clean, home-grown energy.",
       ],
       bullets: ["Level 2 home chargers", "Panel capacity checks and upgrades", "Solar + EV integrated designs", "Commercial and multi-unit charging"],
-      image: "/images/stock/modern-home.jpg",
+      image: "/images/photos/ev-garage.jpg",
       imageAlt: "Home with driveway",
     },
     features: {
@@ -332,7 +332,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Protect your investment.", "Maximize your output."],
       intro:
         "Expert solar maintenance and upgrade services that keep your system running smoothly — and up to date with the latest technology.",
-      image: "/images/stock/aerial-panels.jpg",
+      image: "/images/photos/maintenance-mop.jpg",
       imageAlt: "Aerial view of clean solar panels",
     },
     intro: {
@@ -341,7 +341,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Maintaining the efficiency and reliability of your solar energy system is essential to getting the most out of your investment. Regular inspections identify and address potential issues before they become major problems.",
         "Our certified technicians conduct thorough assessments of your panels, inverters, wiring and other components to make sure everything is functioning correctly — whoever originally installed your system.",
       ],
-      image: "/images/stock/technician-hands.jpg",
+      image: "/images/photos/maintenance-brush.jpg",
       imageAlt: "Technician inspecting solar wiring",
     },
     features: {
@@ -383,7 +383,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Production dropped?", "We'll find out why."],
       intro:
         "If your system isn't performing, our skilled technicians diagnose and fix the problem quickly — panels, inverters, wiring and monitoring, for any brand.",
-      image: "/images/stock/technician-hands.jpg",
+      image: "/images/photos/repair-panel.jpg",
       imageAlt: "Technician repairing solar panel wiring",
     },
     intro: {
@@ -393,7 +393,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Whether it's a malfunctioning inverter, a damaged panel, a wiring issue, monitoring that's gone offline or any other system issue, we provide effective repairs at a reasonable price — minimizing downtime and restoring your system to full functionality as fast as possible.",
       ],
       bullets: ["NABCEP Certified PV System Inspector", "Any brand, any installer", "Clear diagnosis before any work", "Repairs tested and verified"],
-      image: "/images/stock/array-sky.jpg",
+      image: "/images/photos/repair-drill.jpg",
       imageAlt: "Solar panels under blue sky",
     },
     features: {
@@ -437,7 +437,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       title: ["Roofing and solar.", "One team, zero headaches."],
       intro:
         "Our crews are well-versed in both roofing and solar — from repairs and leaks to removing and reinstalling your panels when you need a new roof.",
-      image: "/images/stock/roof-repair.jpg",
+      image: "/images/photos/roof-nailing.jpg",
       imageAlt: "Roofer working on a residential roof",
     },
     intro: {
@@ -447,7 +447,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Need a new roof? We remove your existing solar system and reinstall it after the new roof is installed. We coordinate with roofers and schedule removal and reinstallation as close together as possible to reduce system downtime, then test the system to make sure it's working properly.",
       ],
       bullets: ["Roof repairs and leak fixes", "Solar remove & reinstall (R&R)", "Coordination with your roofer", "Full system testing after reinstall"],
-      image: "/images/stock/installer-roof.jpg",
+      image: "/images/photos/roof-crew.jpg",
       imageAlt: "Installer on a roof handling solar panels",
     },
     features: {

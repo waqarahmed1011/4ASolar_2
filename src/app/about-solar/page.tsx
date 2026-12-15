@@ -8,13 +8,14 @@ import { PageHero, SplitSection, FeatureGrid, Process, CTABand, TrustStrip } fro
 import { Reveal } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { ARTICLES } from "@/content/articles";
+import { HowSolarWorks } from "@/components/solar/HowSolarWorks";
 
 export const metadata = pageMetadata({
   title: "About Solar — How It Works, Benefits & Myths for Illinois",
   description:
     "Everything Chicagoland homeowners and businesses should know about solar: how it works, the benefits, batteries, incentives and common myths, explained by a NABCEP-certified engineer.",
   path: "/about-solar",
-  image: "/images/stock/field-panels.jpg",
+  image: "/images/photos/brick-home-solar.jpg",
 });
 
 const MYTHS = [
@@ -36,8 +37,8 @@ export default function AboutSolarPage() {
           eyebrow="About solar"
           title={["Solar, explained", "without the jargon."]}
           intro="What solar is, how it works, what it can save you, and what to watch out for — from an engineer who has taught solar at the college level."
-          image="/images/stock/field-panels.jpg"
-          imageAlt="Solar panels in a field"
+          image="/images/photos/brick-home-solar.jpg"
+          imageAlt="Brick home with rooftop solar panels"
           crumbs={[{ name: "About Solar", href: "/about-solar" }]}
         />
         <TrustStrip />
@@ -48,11 +49,18 @@ export default function AboutSolarPage() {
             "Solar panels turn sunlight into electricity. An inverter converts it into the power your home or business uses, and any surplus flows to the grid for bill credits. With a battery, you can store that surplus for the evening or an outage.",
             "A well-designed system can cover a large share of your electricity for 25+ years — with very little maintenance.",
           ]}
-          image="/images/stock/array-sky.jpg"
-          imageAlt="Solar panels under a blue sky"
+          image="/images/photos/gable-roof-solar.jpg"
+          imageAlt="Home with solar panels on a gable roof"
         >
-          <Link href="/resources/how-solar-works" className="virya-btn-ghost" style={{ marginTop: 24 }}>Read: How solar works →</Link>
+          <Link href="/how-solar-works" className="virya-btn-ghost" style={{ marginTop: 24 }}>Interactive: How solar works →</Link>
         </SplitSection>
+        <section className="section" style={{ background: "#eee8e2" }}>
+          <div className="wrap">
+            <p className="eyebrow" style={{ marginBottom: 16 }}>Step by step</p>
+            <h2 className="h-section" style={{ marginBottom: 32 }}>Click through a <span style={{ color: "#9f908d" }}>solar-powered home.</span></h2>
+            <HowSolarWorks id="how-solar-about" />
+          </div>
+        </section>
         <FeatureGrid
           eyebrow="Why go solar"
           title={["The benefits", "add up."]}

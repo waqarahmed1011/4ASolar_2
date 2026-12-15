@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
 
-const DEFAULT_OG = "/images/stock/installer-roof.jpg";
+const DEFAULT_OG = "/images/photos/installer-sunny-roof.jpg";
 
 interface PageMetaInput {
   title: string;
@@ -42,7 +42,7 @@ export function localBusinessJsonLd() {
     telephone: "+1-773-502-1529",
     email: SITE.email,
     description:
-      "Engineer-led solar installer based in Chicago, IL. Residential, commercial and non-profit solar, battery storage, EV chargers, maintenance, solar panel repair and roof remove-and-reinstall. Serving Chicago and the Chicagoland suburbs.",
+      "Engineer-led solar installer proudly serving Chicago and surrounding areas. Residential, commercial and non-profit solar, battery storage, EV chargers, maintenance, solar panel repair and roof remove-and-reinstall. Serving Chicago and the Chicagoland suburbs.",
     address: { "@type": "PostalAddress", addressLocality: "Chicago", addressRegion: "IL", addressCountry: "US" },
     areaServed: [
       { "@type": "City", name: "Chicago" },

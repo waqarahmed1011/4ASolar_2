@@ -8,7 +8,7 @@ const panels = [
   {
     word: "Homeowners",
     desc: "Going solar at home should be straightforward. Sam sizes your system based on your actual utility bills and roof conditions — no oversizing, no pressure, and a full walkthrough of every incentive available to you.",
-    image: "/images/highlighter-landowners.jpg",
+    image: "/images/photos/tile-roof-home.jpg",
     href: "/residential",
     tags: [
       "Reduce Your Electric Bill",
@@ -20,7 +20,7 @@ const panels = [
   {
     word: "Businesses",
     desc: "Commercial solar reduces your operating costs, can qualify for the federal Investment Tax Credit (for eligible projects placed in service by the end of 2027), and signals sustainability to your customers. We handle the entire project from engineering to interconnection.",
-    image: "/images/virya-image-8.jpg",
+    image: "/images/photos/installer-commercial.jpg",
     href: "/commercial",
     tags: [
       "Lower Operating Costs",
@@ -32,7 +32,7 @@ const panels = [
   {
     word: "Non-Profits",
     desc: "Non-profit organizations have unique access to Illinois solar incentives and grant pathways that for-profit entities can't use. We help you structure the project to maximize every available dollar.",
-    image: "/images/virya-image-27.jpg",
+    image: "/images/photos/crew-three-installers.jpg",
     href: "/non-profits",
     tags: [
       "Mission-Aligned Energy",

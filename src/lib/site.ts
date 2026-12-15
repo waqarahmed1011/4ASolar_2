@@ -12,9 +12,8 @@ export const SITE = {
   city: "Chicago",
   region: "IL",
   baseLocation: "Chicago, IL",
-  areaSummary:
-    "Based in Chicago, IL. Proudly serving Chicago and the surrounding Chicagoland suburbs.",
-  areaShort: "Chicago & Chicagoland",
+  areaSummary: "Proudly serving Chicago and surrounding areas.",
+  areaShort: "Chicago & surrounding areas",
   // Primary market is Chicagoland; projects in neighboring states are occasional.
   areaFootnote: "Select projects elsewhere in Illinois and in neighboring Wisconsin, Indiana and Michigan.",
   areasServed: ["Chicago", "Chicagoland", "Cook County", "DuPage County", "Lake County", "Will County", "Kane County"],
@@ -50,33 +49,44 @@ export const SERVICE_LINKS: NavLink[] = [
   { label: "Roof Repair", href: "/roof-repair", description: "Roofing & solar remove-and-reinstall" },
 ];
 
-export const ABOUT_LINKS: NavLink[] = [
-  { label: "About Us", href: "/about", description: "Meet Sam and the 4A Solar team" },
-  { label: "About Solar", href: "/about-solar", description: "How solar works, in plain English" },
-  { label: "Testimonials", href: "/testimonials", description: "What our clients say" },
-  { label: "Projects", href: "/projects", description: "Case studies & project gallery" },
-  { label: "Service Area", href: "/service-area", description: "Chicago & the suburbs we serve" },
-];
-
-export const INCENTIVE_LINKS: NavLink[] = [
+export const GET_STARTED_LINKS: NavLink[] = [
+  { label: "Roof Check", href: "/roof-check", description: "See your roof's solar potential" },
   { label: "Solar Incentives", href: "/solar-incentives", description: "Illinois Shines, ComEd rebates & more" },
   { label: "Financing", href: "/financing", description: "Loans, leases, PPAs & cash" },
-  { label: "Roof Check", href: "/roof-check", description: "See your roof's solar potential" },
   { label: "Book a Consultation", href: "/book", description: "Pick a time that works for you" },
 ];
 
+export const RESOURCE_LINKS: NavLink[] = [
+  { label: "How Solar Works", href: "/how-solar-works", description: "Interactive step-by-step walkthrough" },
+  { label: "About Solar", href: "/about-solar", description: "Solar basics, in plain English" },
+  { label: "Solar & Sustainability", href: "/sustainability", description: "Our climate commitment & CO₂ savings" },
+  { label: "Guides & Articles", href: "/resources", description: "Net metering, incentives & more" },
+];
+
+export const COMPANY_LINKS: NavLink[] = [
+  { label: "About Us", href: "/about", description: "Meet Sam and the 4A Solar team" },
+  { label: "Projects", href: "/projects", description: "Case studies & project gallery" },
+  { label: "Testimonials", href: "/testimonials", description: "What our clients say" },
+  { label: "Jobs / Careers", href: "/careers", description: "Join our team" },
+  { label: "Service Area", href: "/service-area", description: "Where we work" },
+];
+
+/** @deprecated kept for older imports */
+export const INCENTIVE_LINKS = GET_STARTED_LINKS;
+export const ABOUT_LINKS = COMPANY_LINKS;
+
 export const NAV: NavGroup[] = [
   { label: "Services", children: SERVICE_LINKS },
-  { label: "Solar Incentives", children: INCENTIVE_LINKS },
-  { label: "Jobs / Careers", href: "/careers" },
-  { label: "About", children: ABOUT_LINKS },
+  { label: "Get Started", children: GET_STARTED_LINKS },
+  { label: "Resources", children: RESOURCE_LINKS },
+  { label: "Company", children: COMPANY_LINKS },
 ];
 
 // Review platforms. Replace the placeholder URLs once the real profile links are confirmed.
 export const REVIEW_PLATFORMS = [
-  { name: "Google", href: "#", label: "Read our Google Reviews" },
-  { name: "Yelp", href: "#", label: "Read our Yelp reviews" },
-  { name: "Facebook", href: "#", label: "Read our Facebook reviews" },
+  { name: "Google", href: "https://www.google.com/", label: "Read our Google Reviews" },
+  { name: "Yelp", href: "https://www.yelp.com/", label: "Read our Yelp reviews" },
+  { name: "Facebook", href: "https://www.facebook.com/", label: "Read our Facebook reviews" },
 ] as const;
 
 export const SOCIAL_LINKS = [

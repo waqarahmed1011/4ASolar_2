@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   description:
     "A plain-English guide to Illinois solar incentives: Illinois Shines REC payments, Illinois Solar for All, ComEd distributed generation and storage rebates, net metering, and federal tax credits.",
   path: "/solar-incentives",
-  image: "/images/stock/field-panels.jpg",
+  image: "/images/photos/brick-home-solar.jpg",
 });
 
 const PROGRAMS = [
@@ -72,7 +72,7 @@ export default function SolarIncentivesPage() {
           eyebrow="Solar incentives"
           title={["Every dollar you're owed.", "Explained simply."]}
           intro="Illinois has some of the strongest solar incentives in the Midwest. We'll walk you through every program you qualify for — and handle the paperwork."
-          image="/images/stock/field-panels.jpg"
+          image="/images/photos/brick-home-solar.jpg"
           imageAlt="Solar panels in a field under a cloudy sky"
           crumbs={[{ name: "Solar Incentives", href: "/solar-incentives" }]}
         />
@@ -128,7 +128,7 @@ export default function SolarIncentivesPage() {
               </Reveal>
             </div>
             <Reveal variant="image" className="wide-img">
-              <Image src="/images/stock/commercial-rooftop.jpg" alt="Commercial rooftop solar" fill sizes="100vw" style={{ objectFit: "cover" }} />
+              <Image src="/images/photos/commercial-crew.jpg" alt="Commercial rooftop solar" fill sizes="100vw" style={{ objectFit: "cover" }} />
             </Reveal>
           </div>
         </section>

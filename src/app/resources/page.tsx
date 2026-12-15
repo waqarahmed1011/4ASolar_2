@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   title: "Solar Resources — Guides for Chicagoland Homeowners & Businesses",
   description: "Plain-English solar guides from a NABCEP-certified engineer: how solar works, going solar in Illinois, and net metering after 2025.",
   path: "/resources",
-  image: "/images/stock/aerial-panels.jpg",
+  image: "/images/photos/aerial-home-pool.jpg",
 });
 
 export default function ResourcesPage() {
@@ -23,7 +23,7 @@ export default function ResourcesPage() {
           eyebrow="Solar resources"
           title={["Learn solar,", "the simple way."]}
           intro="Straight answers from an engineer who has taught solar at the college level and trained 200+ solar professionals."
-          image="/images/stock/aerial-panels.jpg"
+          image="/images/photos/aerial-home-pool.jpg"
           imageAlt="Aerial view of solar panels"
           crumbs={[{ name: "Resources", href: "/resources" }]}
         />

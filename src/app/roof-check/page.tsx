@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   title: "Is My Roof Good for Solar? Free Roof Solar Potential Check",
   description: "Enter your address to see your roof's solar potential, recommended system size, panel count and estimated savings — free, in seconds. Chicagoland homes and businesses.",
   path: "/roof-check",
-  image: "/images/stock/aerial-panels.jpg",
+  image: "/images/photos/aerial-home-pool.jpg",
 });
 
 const FAQS = [

@@ -15,7 +15,7 @@ export const ARTICLES: Article[] = [
     title: "How Does Solar Energy Work? A Plain-English Explanation",
     description:
       "Panels, inverters, the grid and batteries — how a home solar system turns sunlight into electricity, explained simply by a NABCEP-certified engineer.",
-    image: "/images/stock/array-sky.jpg",
+    image: "/images/photos/gable-roof-solar.jpg",
     readMins: 5,
     sections: [
       { h: "Sunlight in, electricity out", p: ["Solar panels are made of photovoltaic (PV) cells, usually silicon. When light hits a cell, it knocks electrons loose and creates a direct current (DC). Panels are wired together into an array, and the more light the array sees, the more power it makes."] },
@@ -32,7 +32,7 @@ export const ARTICLES: Article[] = [
     title: "Your Step-by-Step Guide to Going Solar in Illinois",
     description:
       "From your first call to flip-the-switch day: site assessment, design, incentives, permits, interconnection and installation, explained.",
-    image: "/images/stock/installer-roof.jpg",
+    image: "/images/photos/installer-sunny-roof.jpg",
     readMins: 6,
     sections: [
       { h: "1. Free consultation", p: ["We start with your goals and 12 months of electric bills. We'll look at your roof using satellite imagery, then visit to confirm measurements, roof condition, shading and your electrical panel."] },
@@ -56,6 +56,69 @@ export const ARTICLES: Article[] = [
       { h: "What changed on January 1, 2025", p: ["Under Illinois' Climate and Equitable Jobs Act, ComEd customers who interconnect after January 1, 2025 receive credits for the supply portion of exported electricity, not the delivery portion. Customers who interconnected before that date keep their existing arrangement."] },
       { h: "The distributed generation rebate", p: ["To offset that change, new systems can qualify for ComEd's distributed generation rebate, an upfront payment based on system size (up to $300 per kW under current program rules)."] },
       { h: "What this means for you", p: ["Using your solar power directly is now worth more than exporting it. That makes accurate sizing, smart timing of big loads, and battery storage more valuable. It's exactly why we design from your real usage."] },
+    ],
+  },
+  {
+    slug: "solar-and-climate-change",
+    tag: "Sustainability",
+    title: "How Much Carbon Does Home Solar Really Save?",
+    description:
+      "A typical Chicagoland solar system keeps several tons of CO₂ out of the air every year. Here's how the math works, and why rooftop solar is one of the most effective climate actions a household can take.",
+    image: "/images/photos/aerial-home-pool.jpg",
+    readMins: 4,
+    sections: [
+      { h: "Electricity is a big slice of your footprint", p: ["For most homes and small businesses, electricity is one of the largest sources of carbon emissions they control. Much of the power on the Midwest grid still comes from burning coal and natural gas, so every kilowatt-hour you make from sunlight is one that doesn't have to be generated that way."] },
+      { h: "The math for a typical system", p: ["An 8 kW system in Chicagoland produces roughly 9,600 kWh a year. The EPA's Greenhouse Gas Equivalencies Calculator uses an average of about 0.7 metric tons of CO₂ per megawatt-hour of grid electricity, so that system avoids around 6.7 tons of CO₂ every year, and well over 150 tons across a 25-year life."], list: ["8 kW × ~1,200 kWh per kW = ~9,600 kWh a year", "9.6 MWh × ~0.7 t CO₂ per MWh = ~6.7 t CO₂ a year", "Over 25 years: ~165 t CO₂"] },
+      { h: "It keeps working for decades", p: ["Unlike most climate actions, solar is a one-time decision that keeps paying off. Panels have no moving parts and typically carry 25-year performance warranties, so a well-built system keeps cutting emissions every sunny day for a generation."] },
+      { h: "Go further: electrify the rest", p: ["Once your electricity is clean, everything that runs on it gets cleaner too. Charging an EV from your own panels, adding a battery to use more of your solar at night, and switching to efficient electric heating can take a household very close to net-zero."] },
+    ],
+  },
+  {
+    slug: "solar-panel-lifecycle-recycling",
+    tag: "Sustainability",
+    title: "Are Solar Panels Really Green? Manufacturing, Lifespan & Recycling",
+    description:
+      "Making panels takes energy, but solar pays that back quickly and then runs clean for 25+ years. Here's what lifecycle research says, and what happens to panels at the end of their life.",
+    image: "/images/photos/crew-lifting-panel.jpg",
+    readMins: 5,
+    sections: [
+      { h: "Counting the whole lifecycle", p: ["A fair comparison counts everything: mining, manufacturing, shipping, installation, operation and disposal. The National Renewable Energy Laboratory (NREL) reviewed hundreds of lifecycle studies and found median emissions of roughly 40 grams of CO₂ per kWh for solar, compared with about 490 grams for natural gas and about 1,000 grams for coal."] },
+      { h: "Energy payback in a few years", p: ["The energy used to make a panel is typically recovered within its first few years on a roof. After that, everything it produces for the rest of its 25-to-30-year life is a clean-energy surplus."] },
+      { h: "What panels are made of", p: ["By weight, a panel is mostly glass and an aluminum frame, with copper wiring, a thin layer of silicon cells and a plastic backsheet. Most of that material can be recovered and reused."] },
+      { h: "Recycling and reuse", p: ["Dedicated solar recycling programs are growing quickly across the US, and panels removed in good condition can often be reused. Repair also matters: fixing a faulty connector or inverter keeps a working array on the roof instead of in the waste stream, which is why we service systems of any brand."] },
+      { h: "Building it to last", p: ["The greenest panel is the one that keeps working. Proper flashing, correct wiring and code-compliant installs avoid early failures, so your system delivers its full lifetime of clean power."] },
+    ],
+  },
+  {
+    slug: "illinois-clean-energy-goals",
+    tag: "Sustainability",
+    title: "Illinois' Path to 100% Clean Energy, and Where Your Roof Fits In",
+    description:
+      "Illinois has committed to 100% clean energy by 2050. Here's what that means, the programs funding it, and how rooftop solar in Chicagoland helps get there.",
+    image: "/images/photos/installer-sunny-roof.jpg",
+    readMins: 4,
+    sections: [
+      { h: "The goal", p: ["Under the Climate and Equitable Jobs Act (CEJA), signed in 2021, Illinois set a path to 100% clean energy by 2050, with major milestones for renewable energy along the way. It is one of the most ambitious state climate laws in the country."] },
+      { h: "How the state is paying for it", p: ["Programs like Illinois Shines pay solar owners for the renewable energy credits their systems create, which lowers the cost of going solar. Illinois Solar for All extends those savings to income-eligible households, non-profits and public facilities. 4A Solar is a participating Illinois Shines contractor."] },
+      { h: "Why rooftops matter", p: ["Rooftop and community solar produce clean power right where it's used, ease strain on the grid, and keep energy dollars in local communities. Every system in Chicagoland moves the state closer to its target."] },
+      { h: "Jobs and equity", p: ["CEJA also invests in clean-energy workforce training, including pathways for returning citizens and people from communities hit hardest by pollution. That's part of why we offer a Second Chance installer trainee position."] },
+    ],
+  },
+  {
+    slug: "fossil-fuels-fracking-and-climate",
+    tag: "Sustainability",
+    title: "Fossil Fuels, Fracking & CO₂: What Your Electricity Really Costs the Planet",
+    description:
+      "Coal, natural gas and fracking explained in plain English: how they drive climate change through CO₂ and methane, their local impacts, and how rooftop solar takes you off that fuel cycle.",
+    image: "/images/photos/commercial-crew.jpg",
+    readMins: 6,
+    sections: [
+      { h: "Why fossil fuels warm the planet", p: ["Coal, oil and natural gas are carbon stored underground for millions of years. Burning them releases that carbon as carbon dioxide (CO₂), which traps heat in the atmosphere. Atmospheric CO₂ is now above 420 parts per million, compared with about 280 before the industrial era, according to NOAA, and the Intergovernmental Panel on Climate Change (IPCC) identifies fossil fuel burning as the main cause of today's warming."] },
+      { h: "Coal: the dirtiest electricity", p: ["Coal produces roughly 1,000 grams of CO₂ for every kilowatt-hour of electricity over its lifecycle, about 25 times more than solar. Coal plants also emit mercury, sulfur dioxide, nitrogen oxides and fine particulates that affect air quality and health, and leave behind large volumes of coal ash."] },
+      { h: "Natural gas isn't as clean as it sounds", p: ["Gas plants emit about half the CO₂ of coal when they burn fuel, but natural gas is mostly methane. Methane that escapes before it's burned (from wells, pipelines, compressors and storage) traps more than 80 times as much heat as CO₂ over a 20-year period, according to the IPCC. Even small leak rates erase much of gas's advantage over coal."] },
+      { h: "What fracking is", p: ["Much of America's natural gas comes from hydraulic fracturing, or fracking: drilling into shale rock and pumping in water, sand and chemicals at high pressure to crack the rock and release gas."], list: ["Large water use: a single well can require millions of gallons", "Wastewater: fluid that returns to the surface contains salts, chemicals and naturally occurring radioactive material, and must be disposed of", "Earthquakes: the U.S. Geological Survey links injecting this wastewater deep underground to increased earthquakes in some regions", "Methane leaks and local air pollution around well sites"] },
+      { h: "The fuel cycle never ends", p: ["Fossil-fuel power plants have to keep mining, drilling and burning for as long as they run, and their fuel costs swing with global markets. Your electric bill carries that volatility."] },
+      { h: "Stepping off it with solar", p: ["Solar panels burn nothing. Once they're on your roof they produce electricity with no fuel, no combustion, no water and no emissions for 25 years or more. A typical 8 kW Chicagoland system avoids roughly 6.7 tons of CO₂ a year, and pairing it with a battery and an EV shifts even more of your life away from fossil fuels."] },
     ],
   },
 ];

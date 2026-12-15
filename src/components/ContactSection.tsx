@@ -255,9 +255,10 @@ export function ContactSection() {
                 {[
                   { src: "/images/nabcep-installation.png", alt: "NABCEP Board Certified PV Installation Professional" },
                   { src: "/images/nabcep-inspector.png", alt: "NABCEP Board Certified PV System Inspector" },
+                  { src: "/images/nabcep-logo.jpg", alt: "North American Board of Certified Energy Practitioners", wide: true },
                 ].map((b) => (
-                  <div key={b.src} style={{ background: "#fff", borderRadius: 12, padding: 8 }}>
-                    <Image src={b.src} alt={b.alt} width={64} height={64} style={{ width: 64, height: "auto" }} />
+                  <div key={b.src} style={{ background: "#fff", borderRadius: 12, padding: 8, display: "flex", alignItems: "center" }}>
+                    <Image src={b.src} alt={b.alt} width={b.wide ? 300 : 128} height={b.wide ? 114 : 128} style={{ width: b.wide ? 150 : 64, height: "auto" }} />
                   </div>
                 ))}
               </div>

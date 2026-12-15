@@ -6,6 +6,7 @@ import { JsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MobileCTA } from "@/components/MobileCTA";
 import { Analytics } from "@/components/Analytics";
+import { BadgeLightbox } from "@/components/BadgeLightbox";
 
 const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
@@ -16,7 +17,7 @@ const sourceSans = Source_Sans_3({
 });
 
 const description =
-  "Engineer-led solar installer based in Chicago. Residential, commercial & non-profit solar, batteries, EV chargers, repairs and roof remove-and-reinstall. NABCEP certified · Illinois Shines participating contractor. Free quotes.";
+  "Cut your energy bills with engineer-led solar, proudly serving Chicago and surrounding areas. Residential, commercial & non-profit solar, batteries, EV chargers, repairs and roof remove-and-reinstall. NABCEP certified · Illinois Shines participating contractor. Free quotes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/images/stock/installer-roof.jpg", width: 2000, height: 1500, alt: "4A Solar installer on a residential roof" }],
+    images: [{ url: "/images/photos/installer-sunny-roof.jpg", width: 2000, height: 1500, alt: "4A Solar installer on a residential roof" }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
@@ -74,6 +75,7 @@ export default function RootLayout({
         {children}
         <MobileCTA />
         <Analytics />
+        <BadgeLightbox />
       </body>
     </html>
   );

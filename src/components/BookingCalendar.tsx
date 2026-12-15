@@ -48,7 +48,8 @@ export function BookingCalendar() {
   const [day, setDay] = useState<Date | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [f, setF] = useState({ name: "", email: "", phone: "", service: SERVICE_OPTIONS[0], city: "", notes: "", bot: "" });
+  const [f, setF] = useState({ name: "", email: "", phone: "", service: SERVICE_OPTIONS[0], street: "", city: "", state: "IL", zip: "", notes: "", bot: "" });
+  const isVisit = type === "In-person site visit";
   const [err, setErr] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
 
@@ -68,8 +69,8 @@ export function BookingCalendar() {
       setErr("Please add your name, a valid email and a 10-digit phone number.");
       return;
     }
-    if (type === "In-person site visit" && !f.city.trim()) {
-      setErr("Please add your city so we can plan the site visit.");
+    if (isVisit && (f.street.trim().length < 3 || !f.city.trim() || !/^\d{5}$/.test(f.zip))) {
+      setErr("Please add the full site address (street, city and 5-digit ZIP) so we can plan the visit.");
       return;
     }
     setErr(null);
@@ -82,7 +83,10 @@ export function BookingCalendar() {
     d.set("date", day ? fmt(day) + ` ${day.getFullYear()}` : "");
     d.set("time", time ?? "");
     d.set("service", f.service);
+    d.set("street", f.street);
     d.set("city", f.city);
+    d.set("state", f.state);
+    d.set("zip", f.zip);
     d.set("notes", f.notes);
     try {
       const ok = await submitNetlifyForm("booking", d);
@@ -182,7 +186,17 @@ export function BookingCalendar() {
           </div>
           <div className="book-2">
             <input className="field" name="email" type="email" placeholder="Email" autoComplete="email" value={f.email} onChange={set} aria-label="Email" />
-            <input className="field" name="city" placeholder={type === "In-person site visit" ? "City (required for site visits)" : "City"} autoComplete="address-level2" value={f.city} onChange={set} aria-label="City" />
+            <input className="field" name="street" placeholder={isVisit ? "Site street address (required)" : "Street address (optional)"} autoComplete="address-line1" required={isVisit} value={f.street} onChange={set} aria-label="Street address" />
+          </div>
+          <div className="book-3">
+            <input className="field" name="city" placeholder={isVisit ? "City (required)" : "City"} autoComplete="address-level2" required={isVisit} value={f.city} onChange={set} aria-label="City" />
+            <select className="field" name="state" value={f.state} onChange={set} aria-label="State" autoComplete="address-level1">
+              <option value="IL">IL</option>
+              <option value="WI">WI</option>
+              <option value="IN">IN</option>
+              <option value="MI">MI</option>
+            </select>
+            <input className="field" name="zip" placeholder={isVisit ? "ZIP (required)" : "ZIP"} inputMode="numeric" maxLength={5} autoComplete="postal-code" required={isVisit} value={f.zip} onChange={set} aria-label="ZIP code" />
           </div>
           <select className="field" name="service" value={f.service} onChange={set} aria-label="What can we help with?">
             {SERVICE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
@@ -222,12 +236,13 @@ export function BookingCalendar() {
         .book-time.is-on { background: #FF5938; border-color: #FF5938; color: #fff; }
         .book-form { display: grid; gap: 12px; }
         .book-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .book-3 { display: grid; grid-template-columns: 1.6fr 0.6fr 0.8fr; gap: 12px; }
         .book-summary { background: #f5f1ec; border-radius: 14px; padding: 14px 18px; font-size: 15px; color: #4a4645; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         .book-summary strong { color: #1f1e1e; font-weight: 400; }
         .book-change { margin-left: auto; background: none; border: 0; color: #FF5938; cursor: pointer; font-size: 14px; }
         .book-check { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,89,56,0.12); color: #FF5938; display: grid; place-items: center; font-size: 28px; margin: 0 auto 22px; }
         @media (max-width: 900px) { .book-days { grid-template-columns: repeat(6, 1fr); } .book-times { grid-template-columns: repeat(4, 1fr); } }
-        @media (max-width: 600px) { .book-types { grid-template-columns: 1fr; } .book-days { grid-template-columns: repeat(4, 1fr); } .book-times { grid-template-columns: repeat(3, 1fr); } .book-2 { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .book-types { grid-template-columns: 1fr; } .book-days { grid-template-columns: repeat(4, 1fr); } .book-times { grid-template-columns: repeat(3, 1fr); } .book-2 { grid-template-columns: 1fr; } .book-3 { grid-template-columns: 1fr 1fr; } .book-3 > :first-child { grid-column: 1 / -1; } }
       `}</style>
     </div>
   );

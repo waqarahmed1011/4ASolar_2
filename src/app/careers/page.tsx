@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   description:
     "Join 4A Solar. Paid, hands-on solar installer training in Chicagoland — including Second Chance positions for returning citizens. Learn from a NABCEP instructor who has trained 200+ solar professionals.",
   path: "/careers",
-  image: "/images/stock/crew-site.jpg",
+  image: "/images/photos/crew-three-installers.jpg",
 });
 
 interface Job {
@@ -108,7 +108,7 @@ export default function CareersPage() {
           eyebrow="Jobs / Careers"
           title={["Build a career", "in clean energy."]}
           intro="Join a team led by a NABCEP instructor who has trained 200+ solar professionals. Paid training, real skills, and a second chance for people ready to build something new."
-          image="/images/stock/crew-site.jpg"
+          image="/images/photos/crew-three-installers.jpg"
           imageAlt="Crew working on a construction site"
           crumbs={[{ name: "Careers", href: "/careers" }]}
           primaryCta={{ label: "See open positions", href: "#positions" }}

@@ -16,14 +16,6 @@ export const metadata = pageMetadata({
   image: "/images/stock/chicago-skyline.jpg",
 });
 
-const TIMELINE = [
-  { year: "2000–2010", title: "Senior Electrical Engineer, Motorola", body: "A decade designing secure cryptographic hardware in Schaumburg, IL — supervising engineering teams in Malaysia and manufacturing teams in Mexico." },
-  { year: "2010", title: "Founded a solar company in San Diego", body: "Designing, engineering and installing residential, commercial, off-grid and battery-based solar systems — and solar water pumping." },
-  { year: "2012–2018", title: "Adjunct Faculty of Photovoltaics", body: "Taught PV system sizing, design, installation, testing and commissioning at Cuyamaca College and MiraCosta College." },
-  { year: "2012–present", title: "Volunteer installer, GRID Alternatives", body: "Free technical and installation services helping low-income families own solar." },
-  { year: "2015–present", title: "Education Committee, Solar Power International", body: "Developing training material and reviewing abstracts for the national solar conference." },
-  { year: "Today", title: "4A Solar, Chicago", body: "Bringing 15+ years of engineering-first solar home to Chicago and the Chicagoland suburbs." },
-];
 
 const CREDENTIALS = [
   "NABCEP Certified PV Installation Professional",
@@ -74,7 +66,7 @@ export default function AboutPage() {
             "With a vision to make clean energy accessible to everyone, we provide tailored solutions that help individuals and businesses reduce their electricity bills and achieve energy independence. We also provide complete consultation services and solar designs — including solar plan sets for permitting.",
           ]}
           bullets={["Attention to detail", "Quality workmanship", "Dedication to customer satisfaction"]}
-          image="/images/stock/installer-roof.jpg"
+          image="/images/photos/installer-sunny-roof.jpg"
           imageAlt="4A Solar installer on a roof"
         />
 
@@ -132,23 +124,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="section" style={{ background: "#1f1e1e" }}>
-          <div className="wrap">
-            <p className="eyebrow" style={{ marginBottom: 16 }}>Our story</p>
-            <h2 className="h-section" style={{ color: "#fff", marginBottom: 48 }}>From Motorola to Midwest solar.</h2>
-            <ol className="timeline">
-              {TIMELINE.map((t, i) => (
-                <Reveal as="li" key={t.title} delay={i * 0.06} className="timeline-item">
-                  <span className="timeline-year">{t.year}</span>
-                  <div>
-                    <h3 style={{ fontSize: 22, fontWeight: 400, color: "#fff" }}>{t.title}</h3>
-                    <p style={{ color: "rgba(255,255,255,0.65)", lineHeight: 1.6, marginTop: 6 }}>{t.body}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </section>
 
         <FeatureGrid
           eyebrow="What we stand for"

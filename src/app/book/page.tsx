@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   title: "Book a Free Solar Consultation",
   description: "Pick a time for a free, no-pressure solar consultation with a NABCEP-certified engineer — by phone, video or an in-person site visit anywhere in Chicagoland.",
   path: "/book",
-  image: "/images/stock/consultation.jpg",
+  image: "/images/photos/crew-lifting-panel.jpg",
 });
 
 const WHAT = [

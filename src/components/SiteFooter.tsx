@@ -5,6 +5,8 @@ import { SITE, SERVICE_LINKS, SOCIAL_LINKS } from "@/lib/site";
 import { Reveal } from "@/components/motion/Reveal";
 
 const LEARN = [
+  { label: "How Solar Works", href: "/how-solar-works" },
+  { label: "Our Climate Commitment", href: "/sustainability" },
   { label: "Solar Incentives", href: "/solar-incentives" },
   { label: "About Solar", href: "/about-solar" },
   { label: "Solar Resources", href: "/resources" },
@@ -84,7 +86,7 @@ export function SiteFooter() {
               <Image src="/images/4asolar-logo.png" width={880} height={283} alt="4A Solar — Keep It Simple" className="logo-white" style={{ width: 210, height: "auto" }} />
             </Link>
             <p style={{ color: "rgba(255,255,255,0.6)", fontSize: 15, lineHeight: 1.6, marginTop: 20, maxWidth: 340 }}>
-              Engineer-led solar, battery storage, EV charging and solar service. {SITE.areaSummary}
+              Engineer-led solar, battery storage, EV charging and solar service: clean power for a carbon-neutral future. {SITE.areaSummary}
             </p>
             <div style={{ display: "flex", gap: 14, marginTop: 22 }}>
               {SOCIAL_LINKS.map(({ name, href }) => {
@@ -152,9 +154,17 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-bottom">
-          <span>Copyright © {new Date().getFullYear()} {SITE.copyright}. All rights reserved.</span>
+          <span>
+            Copyright © {new Date().getFullYear()}{" "}
+            <a href="https://jbwtech.co/" target="_blank" rel="noopener noreferrer" className="footer-legal">{SITE.copyright}</a>
+            . All rights reserved.
+          </span>
           <span>4A Solar · Electrical License #{SITE.license}</span>
-          <span>Privacy Policy · Cookie Policy</span>
+          <span>
+            <Link href="/privacy-policy" className="footer-legal">Privacy Policy</Link>
+            {" · "}
+            <Link href="/cookie-policy" className="footer-legal">Cookie Policy</Link>
+          </span>
         </div>
       </div>
 
@@ -175,6 +185,8 @@ export function SiteFooter() {
         .footer-badge { background: #fff; border-radius: 12px; padding: 10px 14px; display: inline-flex; align-items: center; transition: transform .25s ease; }
         a.footer-badge:hover { transform: translateY(-2px); }
         .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: rgba(255,255,255,0.45); }
+        .footer-legal { color: rgba(255,255,255,0.7); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.25); transition: color .2s; }
+        .footer-legal:hover { color: #FF5938; }
         @media (max-width: 1024px) { .footer-top { grid-template-columns: 1fr; } }
         @media (max-width: 768px) { .footer-nav-grid { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 420px) { .footer-nav-grid { grid-template-columns: 1fr; } }

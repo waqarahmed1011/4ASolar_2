@@ -80,7 +80,7 @@ export function CareersForm({ positions }: CareersFormProps) {
         files={files}
         onChange={setFiles}
         maxFiles={2}
-        label="Résumé or certificates (optional)"
+        label="Résumé or certificates"
         hint="No résumé? No problem — just tell us about yourself above. PDF, Word or photos, up to 8 MB."
       />
       {err && <p style={{ color: "#FF5938", fontSize: 14 }}>{err}</p>}

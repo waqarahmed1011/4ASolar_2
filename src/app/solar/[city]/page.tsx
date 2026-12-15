@@ -100,7 +100,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             `Every ${c.name} system is sized by Sam Syed — a former Motorola Senior Electrical Engineer and NABCEP-certified installer, inspector and instructor — from your actual usage, so you never pay for panels you don't need.`,
           ]}
           bullets={c.local}
-          image="/images/stock/installer-roof.jpg"
+          image="/images/photos/installer-sunny-roof.jpg"
           imageAlt="Installer mounting solar panels"
         >
           {c.neighborhoods && (

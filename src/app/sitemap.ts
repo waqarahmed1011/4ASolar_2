@@ -7,6 +7,7 @@ const PATHS = [
   "", "/residential", "/commercial", "/non-profits", "/batteries", "/ev-chargers", "/maintenance",
   "/solar-panel-repair", "/roof-repair", "/solar-incentives", "/careers", "/about", "/about-solar",
   "/testimonials", "/resources", "/projects", "/financing", "/roof-check", "/book", "/service-area",
+  "/how-solar-works", "/sustainability", "/privacy-policy", "/cookie-policy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

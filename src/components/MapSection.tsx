@@ -25,12 +25,12 @@ export function MapSection() {
           <SplitHeading
             className="h-section"
             lines={[
-              <span key="a" style={{ color: "#1f1e1e" }}>Based in Chicago.</span>,
-              <span key="b" style={{ color: "#9f908d" }}>Serving Chicagoland.</span>,
+              <span key="a" style={{ color: "#1f1e1e" }}>Proudly serving Chicago</span>,
+              <span key="b" style={{ color: "#9f908d" }}>and surrounding areas.</span>,
             ]}
           />
           <p id="area-heading" className="lead" style={{ margin: "20px 0 32px", maxWidth: 460 }}>
-            We&apos;re based in Chicago and focus on the city and its surrounding suburbs — so we&apos;re close by for
+            We focus on Chicago and the surrounding suburbs — so we&apos;re close by for
             your consultation, installation and every service call after.
           </p>
 
@@ -67,10 +67,6 @@ export function MapSection() {
               sizes="(max-width: 900px) 100vw, 60vw"
               style={{ objectFit: "cover" }}
             />
-            <div className="area-pin" style={{ left: "46%", top: "38%" }}>
-              <span className="area-pin-pulse" />
-              <span className="area-pin-label">4A Solar · Chicago, IL</span>
-            </div>
           </div>
           <div style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap" }}>
             {CITIES.slice(0, 12).map((c) => (

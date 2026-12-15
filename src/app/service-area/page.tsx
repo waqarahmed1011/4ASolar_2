@@ -6,13 +6,13 @@ import { ContactSection } from "@/components/ContactSection";
 import { PageHero, CTABand } from "@/components/page/blocks";
 import { Reveal } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
-import { CITIES, REGIONS } from "@/content/cities";
+import { CITIES, REGIONS, OTHER_AREAS } from "@/content/cities";
 import { SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Service Area — Solar Installers for Chicago & Chicagoland Suburbs",
   description:
-    "4A Solar is based in Chicago and serves the surrounding Chicagoland suburbs: Evanston, Skokie, Oak Park, Naperville, Schaumburg, Arlington Heights, Glenview and more.",
+    "4A Solar proudly serves Chicago and surrounding areas: Evanston, Skokie, Oak Park, Naperville, Schaumburg, Arlington Heights, Glenview and more.",
   path: "/service-area",
   image: "/images/stock/chicago-skyline.jpg",
 });
@@ -25,7 +25,7 @@ export default function ServiceAreaPage() {
       <main id="main">
         <PageHero
           eyebrow="Service area"
-          title={["Based in Chicago.", "Rooted in Chicagoland."]}
+          title={["Proudly serving Chicago", "and surrounding areas."]}
           intro="We focus on Chicago and its surrounding suburbs, so we're always close by — for your consultation, your install and every service call after."
           image="/images/stock/chicago-skyline.jpg"
           imageAlt="Chicago skyline"
@@ -57,11 +57,22 @@ export default function ServiceAreaPage() {
                 </div>
               );
             })}
-            <div className="card-soft" style={{ padding: 28, background: "#eee8e2", maxWidth: 760 }}>
-              <p style={{ fontSize: 18, color: "#1f1e1e" }}>Outside Chicagoland?</p>
-              <p className="feature-body" style={{ marginTop: 8 }}>
-                {SITE.areaFootnote} Call <a href={SITE.phoneHref} style={{ color: "#FF5938" }}>{SITE.phone}</a> to see if your project is a fit.
+            <div className="card-soft other-areas">
+              <p style={{ fontSize: 20, color: "#1f1e1e" }}>Beyond Chicagoland</p>
+              <p className="feature-body" style={{ marginTop: 8, maxWidth: 640 }}>
+                Most of our work is in Chicago and the surrounding suburbs. We also take on select projects farther afield — call{" "}
+                <a href={SITE.phoneHref} style={{ color: "#FF5938" }}>{SITE.phone}</a> to see if yours is a fit.
               </p>
+              <div className="other-grid">
+                {OTHER_AREAS.map((g) => (
+                  <div key={g.label}>
+                    <p className="other-label">{g.label}</p>
+                    <ul>
+                      {g.cities.map((c) => <li key={c}>{c}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -70,6 +81,11 @@ export default function ServiceAreaPage() {
       </main>
       <SiteFooter />
       <style>{`
+        .other-areas { padding: clamp(24px, 3vw, 36px); background: #eee8e2; }
+        .other-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; }
+        .other-label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #9f908d; margin-bottom: 10px; }
+        .other-grid li { font-size: 15.5px; color: #1f1e1e; padding: 4px 0; }
+        @media (max-width: 800px) { .other-grid { grid-template-columns: 1fr 1fr; } }
         .city-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
         .city-card { display: block; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid rgba(31,30,30,0.08); text-decoration: none; transition: transform .4s var(--ease-out), box-shadow .4s ease; }
         .city-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(15,20,30,0.12); }

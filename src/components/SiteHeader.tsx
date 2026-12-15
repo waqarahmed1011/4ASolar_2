@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon, CloseIcon, ChevronDownIcon } from "@/components/icons";
 import { NAV, SITE } from "@/lib/site";
+import { HERO_EVENT } from "@/lib/hero";
 
 interface SiteHeaderProps {
   alwaysScrolled?: boolean;
@@ -18,6 +19,15 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
   const [mobileGroup, setMobileGroup] = useState<string | null>("Services");
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
+  const [heroVariant, setHeroVariant] = useState<string | null>(null);
+
+  useEffect(() => {
+    const read = () => setHeroVariant(document.documentElement.dataset.hero ?? null);
+    read();
+    const onVariant = (e: Event) => setHeroVariant((e as CustomEvent<string | null>).detail);
+    window.addEventListener(HERO_EVENT, onVariant);
+    return () => window.removeEventListener(HERO_EVENT, onVariant);
+  }, [pathname]);
 
   useEffect(() => {
     if (alwaysScrolled) return;
@@ -55,11 +65,13 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
 
   const isActive = (href?: string) => !!href && pathname === href;
   const isHome = pathname === "/";
-  // Header sits on a light surface everywhere; on the home banner the big logo is
-  // already in view, so the header logo only appears once the visitor scrolls.
-  const solid = scrolled || !isHome;
-  const showLogo = !isHome || scrolled;
-  const light = false;
+  // Banner A (full-screen photo, centered logo): transparent header with white links,
+  // header logo hidden until scroll. Banner B: light surface, logo hidden until scroll.
+  // Banner C and every other page: solid light header with the logo.
+  const onPhotoBanner = isHome && heroVariant === "a" && !scrolled;
+  const solid = scrolled || !isHome || heroVariant === "c";
+  const showLogo = !isHome || scrolled || heroVariant === "c";
+  const light = onPhotoBanner;
 
   return (
     <>
@@ -70,7 +82,7 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
       >
         <div className="virya-wrapper flex items-center justify-between gap-4 h-full">
           <span className="hidden sm:inline">{SITE.areaSummary}</span>
-          <span className="sm:hidden">Chicago & Chicagoland</span>
+          <span className="sm:hidden">{SITE.areaShort}</span>
           <div className="flex items-center gap-5">
             <a href={SITE.emailHref} className="hidden md:inline hover:text-white transition-colors">
               {SITE.email}
@@ -165,8 +177,8 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
           </nav>
 
           <div className="hidden xl:flex items-center gap-3 shrink-0">
-            <a href={SITE.phoneHref} className={`nav-phone ${light ? "is-light" : ""}`}>
-              {SITE.phone}
+            <a href={SITE.phoneHref} className="btn-black btn-sm" aria-label={`Call us at ${SITE.phone}`}>
+              Call Us
             </a>
             <Link href="/#contact" className="virya-btn-primary btn-sm">
               Get a Free Quote
@@ -256,8 +268,8 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
           >
             Get a Free Quote
           </Link>
-          <a href={SITE.phoneHref} className="virya-btn-ghost justify-center">
-            Call {SITE.phone}
+          <a href={SITE.phoneHref} className="btn-black justify-center">
+            Call Us · {SITE.phone}
           </a>
         </div>
       </div>

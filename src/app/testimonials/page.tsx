@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   description:
     "Read what homeowners, businesses, former students and fellow engineers say about 4A Solar founder Sam Syed: 100+ systems installed, five stars from every customer.",
   path: "/testimonials",
-  image: "/images/stock/array-sky.jpg",
+  image: "/images/photos/gable-roof-solar.jpg",
 });
 
 const GROUPS: ReviewGroup[] = ["customer", "industry", "engineering"];
@@ -37,7 +37,7 @@ export default function TestimonialsPage() {
           eyebrow="Testimonials"
           title={["Five stars from", "every customer."]}
           intro="For 15+ years, homeowners, businesses, students and fellow engineers have trusted Sam Syed. Here's what they say — in their own words."
-          image="/images/stock/array-sky.jpg"
+          image="/images/photos/gable-roof-solar.jpg"
           imageAlt="Solar panels under a blue sky"
           crumbs={[{ name: "Testimonials", href: "/testimonials" }]}
         />

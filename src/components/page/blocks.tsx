@@ -271,7 +271,7 @@ export function CTABand({ title, body }: { title: string; body: string }) {
     <section style={{ background: "#ffffff", padding: "0 0 96px" }}>
       <div className="wrap">
         <Reveal className="cta-band">
-          <Image src="/images/stock/array-sky.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
+          <Image src="/images/photos/gable-roof-solar.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
           <div className="cta-band-inner">
             <h2 className="h-section" style={{ color: "#fff", maxWidth: 680 }}>{title}</h2>
             <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 18, marginTop: 14, maxWidth: 560, lineHeight: 1.55 }}>{body}</p>

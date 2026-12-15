@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { submitNetlifyForm } from "@/lib/netlifyForms";
 import { track } from "@/lib/analytics";
 import { SITE } from "@/lib/site";
+import { ROOF_PREFILL_KEY } from "@/lib/hero";
 
 interface RoofResult {
   source: "google-solar" | "nrel-pvwatts";
   address: string;
+  approximate?: boolean;
   roofSpecific: boolean;
   maxPanels?: number;
   maxKw?: number;
@@ -32,7 +34,23 @@ function verdict(r: RoofResult, fits: boolean) {
 }
 
 export function RoofCheck() {
-  const [address, setAddress] = useState("");
+  const [addr, setAddr] = useState({ street: "", city: "", state: "IL", zip: "" });
+  const setPart = (k: keyof typeof addr) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+    setAddr((a) => ({ ...a, [k]: k === "zip" ? e.target.value.replace(/\D/g, "").slice(0, 5) : e.target.value }));
+
+  // Address typed into the homepage banner (version C) arrives via sessionStorage, never the URL.
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(ROOF_PREFILL_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(ROOF_PREFILL_KEY);
+      const p = JSON.parse(raw) as { street?: string; zip?: string };
+      const t = setTimeout(() => setAddr((a) => ({ ...a, street: p.street ?? "", zip: (p.zip ?? "").replace(/\D/g, "").slice(0, 5) })), 0);
+      return () => clearTimeout(t);
+    } catch {
+      /* ignore */
+    }
+  }, []);
   const [bill, setBill] = useState(160);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -46,7 +64,7 @@ export function RoofCheck() {
     setR(null);
     setLoading(true);
     try {
-      const res = await fetch("/api/roof-check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ address }) });
+      const res = await fetch("/api/roof-check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(addr) });
       const j = await res.json();
       if (!res.ok) setErr(j.error || "Something went wrong.");
       else {
@@ -102,15 +120,27 @@ export function RoofCheck() {
   return (
     <div className="rc">
       <form className="rc-search" onSubmit={lookup}>
-        <label htmlFor="rc-address" className="sr-only">Street address</label>
-        <input
-          id="rc-address"
-          className="rc-input"
-          placeholder="Enter your street address, city and ZIP"
-          autoComplete="street-address"
-          value={address}
-          onChange={(e) => setAddress(e.target.value)}
-        />
+        <div className="rc-field rc-f-street">
+          <label htmlFor="rc-street">Street address</label>
+          <input id="rc-street" className="rc-input" placeholder="e.g. 30W171 Whitney Rd" autoComplete="address-line1" required value={addr.street} onChange={setPart("street")} />
+        </div>
+        <div className="rc-field rc-f-city">
+          <label htmlFor="rc-city">City</label>
+          <input id="rc-city" className="rc-input" placeholder="City" autoComplete="address-level2" value={addr.city} onChange={setPart("city")} />
+        </div>
+        <div className="rc-field rc-f-state">
+          <label htmlFor="rc-state">State</label>
+          <select id="rc-state" className="rc-input" autoComplete="address-level1" value={addr.state} onChange={setPart("state")}>
+            <option value="IL">IL</option>
+            <option value="WI">WI</option>
+            <option value="IN">IN</option>
+            <option value="MI">MI</option>
+          </select>
+        </div>
+        <div className="rc-field rc-f-zip">
+          <label htmlFor="rc-zip">ZIP</label>
+          <input id="rc-zip" className="rc-input" placeholder="ZIP" inputMode="numeric" autoComplete="postal-code" value={addr.zip} onChange={setPart("zip")} />
+        </div>
         <button type="submit" className="virya-btn-primary rc-go" disabled={loading}>
           {loading ? "Checking…" : "Check my roof →"}
         </button>
@@ -131,6 +161,9 @@ export function RoofCheck() {
             <div>
               <span className="rc-verdict" style={{ background: v.tone }}>{v.label}</span>
               <p className="rc-addr">{r.address}</p>
+              {r.approximate && (
+                <p className="rc-approx">We matched your street and ZIP rather than the exact house. The sunlight figures are local and still accurate; we&apos;ll confirm your roof during the free consultation.</p>
+              )}
               <p className="rc-vtext">{v.text}</p>
             </div>
             {r.imagery && (
@@ -184,9 +217,16 @@ export function RoofCheck() {
       )}
 
       <style>{`
-        .rc-search { display: flex; gap: 10px; background: #fff; padding: 8px; border-radius: 999px; box-shadow: 0 20px 60px -20px rgba(15,20,30,0.25); border: 1px solid rgba(31,30,30,0.08); }
-        .rc-input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 17px; padding: 0 20px; color: #1f1e1e; }
-        .rc-go { flex-shrink: 0; }
+        .rc-search { display: grid; grid-template-columns: 2.2fr 1.3fr 0.7fr 0.9fr auto; gap: 6px; align-items: stretch; background: #fff; padding: 8px; border-radius: 24px; box-shadow: 0 20px 60px -20px rgba(15,20,30,0.25); border: 1px solid rgba(31,30,30,0.08); }
+        .rc-field { display: flex; flex-direction: column; justify-content: center; padding: 8px 16px; border-radius: 16px; transition: background .2s; min-width: 0; }
+        .rc-field + .rc-field { border-left: 1px solid rgba(31,30,30,0.08); }
+        .rc-field:focus-within { background: #f6f3f0; }
+        .rc-field label { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #9f908d; }
+        .rc-input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; font-size: 16.5px; padding: 2px 0 0; color: #1f1e1e; font-family: inherit; }
+        select.rc-input { cursor: pointer; }
+        .rc-go { flex-shrink: 0; align-self: center; }
+        .rc-approx { margin-top: 8px; font-size: 13.5px; color: #6b6361; max-width: 520px; line-height: 1.5; }
+        @media (max-width: 900px) { .rc-search { grid-template-columns: 1fr 1fr; border-radius: 22px; } .rc-f-street { grid-column: 1 / -1; } .rc-field + .rc-field { border-left: 0; } .rc-field { background: #faf8f6; } .rc-go { grid-column: 1 / -1; justify-content: center; width: 100%; } }
         .rc-bill { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; margin-top: 22px; font-size: 15px; color: #4a4645; }
         .rc-bill-v { font-size: 18px; color: #1f1e1e; min-width: 60px; text-align: right; }
         .rc-note { font-size: 13px; color: #9f908d; margin-top: 12px; }
@@ -208,7 +248,7 @@ export function RoofCheck() {
         .rc-lead-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; margin-top: 14px; }
         .rc-fine { font-size: 12.5px; color: #9f908d; margin-top: 16px; line-height: 1.5; }
         @media (max-width: 900px) { .rc-lead-row { grid-template-columns: 1fr; } .rc-stats { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 560px) { .rc-search { flex-direction: column; border-radius: 22px; } .rc-input { padding: 14px 14px; } .rc-bill { grid-template-columns: 1fr auto; } .rc-bill label { grid-column: 1 / -1; } }
+        @media (max-width: 560px) { .rc-bill { grid-template-columns: 1fr auto; } .rc-bill label { grid-column: 1 / -1; } }
       `}</style>
     </div>
   );

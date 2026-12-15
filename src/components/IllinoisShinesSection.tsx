@@ -77,7 +77,7 @@ export function IllinoisShinesSection() {
             </a>
             <div className="shines-photo">
               <Image
-                src="/images/stock/installer-roof.jpg"
+                src="/images/photos/installer-sunny-roof.jpg"
                 alt="Solar installer mounting panels on an Illinois home"
                 fill
                 sizes="(max-width: 900px) 100vw, 40vw"

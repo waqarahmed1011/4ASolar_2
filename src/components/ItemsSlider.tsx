@@ -9,7 +9,7 @@ const slides = [
   {
     href: "/residential",
     icon: "/icons/solar.svg",
-    image: "/images/solar-residential.jpg",
+    image: "/images/photos/blue-house-solar.jpg",
     titleDark: "Residential ",
     titleMuted: "solar",
     titleRest: " design and installation.",
@@ -18,7 +18,7 @@ const slides = [
   {
     href: "/commercial",
     icon: "/icons/solar.svg",
-    image: "/images/solar-commercial.jpg",
+    image: "/images/photos/commercial-crew.jpg",
     titleDark: "Commercial ",
     titleMuted: "solar",
     titleRest: " for businesses of all sizes.",
@@ -27,7 +27,7 @@ const slides = [
   {
     href: "/non-profits",
     icon: "/icons/solar.svg",
-    image: "/images/solar-nonprofit.jpg",
+    image: "/images/photos/brick-home-solar.jpg",
     titleDark: "Solar for ",
     titleMuted: "non-profits",
     titleRest: " — mission-aligned energy.",
@@ -36,7 +36,7 @@ const slides = [
   {
     href: "/batteries",
     icon: "/icons/solar.svg",
-    image: "/images/solar-battery.jpg",
+    image: "/images/photos/battery-wall.jpg",
     titleDark: "Battery ",
     titleMuted: "storage",
     titleRest: " systems for energy independence.",
@@ -45,7 +45,7 @@ const slides = [
   {
     href: "/ev-chargers",
     icon: "/icons/solar.svg",
-    image: "/images/solar-ev.jpg",
+    image: "/images/photos/ev-garage.jpg",
     titleDark: "EV charger ",
     titleMuted: "installation",
     titleRest: " for home and business.",
@@ -54,7 +54,7 @@ const slides = [
   {
     href: "/maintenance",
     icon: "/icons/solar.svg",
-    image: "/images/solar-repairs.jpg",
+    image: "/images/photos/repair-technicians.jpg",
     titleDark: "Service and ",
     titleMuted: "repairs",
     titleRest: " for existing solar systems.",
@@ -63,7 +63,7 @@ const slides = [
   {
     href: "/solar-incentives",
     icon: "/icons/solar.svg",
-    image: "/images/solar-incentives.jpg",
+    image: "/images/photos/aerial-home-pool.jpg",
     titleDark: "Solar incentives ",
     titleMuted: "consulting",
     titleRest: " — Illinois and federal.",

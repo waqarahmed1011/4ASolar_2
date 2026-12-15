@@ -14,6 +14,9 @@ import { ProjectsSlider } from "@/components/ProjectsSlider";
 import { HomeFAQ } from "@/components/HomeFAQ";
 import { LatestNews } from "@/components/LatestNews";
 import { SiteFooter } from "@/components/SiteFooter";
+import { HowSolarSection } from "@/components/HowSolarSection";
+import { ClimateSection } from "@/components/ClimateSection";
+import { SavingsBand } from "@/components/SavingsBand";
 
 export default function HomePage() {
   return (
@@ -24,10 +27,13 @@ export default function HomePage() {
         <NABCEPBar />
         <ContactSection />
         <ItemsSlider />
+        <SavingsBand />
         <StatisticsSection />
         <SavingsCalculator />
+        <HowSolarSection />
         <IllinoisShinesSection />
         <ILSFASection />
+        <ClimateSection />
         <BrandPromiseSection />
         <HighlighterServices />
         <ProjectsSlider />

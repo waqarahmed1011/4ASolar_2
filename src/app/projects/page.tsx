@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   title: "Solar Projects & Case Studies",
   description: "Residential, commercial, off-grid and utility-scale solar projects designed and installed by 4A Solar founder Sam Syed — with the challenge, solution and result for each.",
   path: "/projects",
-  image: "/images/stock/aerial-panels.jpg",
+  image: "/images/photos/aerial-home-pool.jpg",
 });
 
 export default function ProjectsPage() {
@@ -22,7 +22,7 @@ export default function ProjectsPage() {
           eyebrow="Projects"
           title={["Real projects.", "Real results."]}
           intro="From single-family homes to 1.2 MW utility-scale work, here's how our engineering-first approach plays out in the field."
-          image="/images/stock/aerial-panels.jpg"
+          image="/images/photos/aerial-home-pool.jpg"
           imageAlt="Aerial view of a large solar array"
           crumbs={[{ name: "Projects", href: "/projects" }]}
         />

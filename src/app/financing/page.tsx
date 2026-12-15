@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
   title: "Solar Financing in Chicago — Loans, Leases, PPAs & Cash",
   description: "Compare ways to pay for solar in Illinois: cash, solar loans, leases and PPAs, commercial C-PACE and Illinois Solar for All. Use our payment calculator and get clear, honest guidance.",
   path: "/financing",
-  image: "/images/stock/consultation.jpg",
+  image: "/images/photos/brick-home-solar.jpg",
 });
 
 const OPTIONS = [
@@ -68,7 +68,7 @@ export default function FinancingPage() {
           eyebrow="Financing"
           title={["Go solar your way.", "Pay the simple way."]}
           intro="Cash, loan, lease or PPA — we'll lay out every option honestly, so you can choose what's best for your home or business."
-          image="/images/stock/consultation.jpg"
+          image="/images/photos/brick-home-solar.jpg"
           imageAlt="Homeowners reviewing a solar proposal"
           crumbs={[{ name: "Financing", href: "/financing" }]}
           primaryCta={{ label: "Book a consultation", href: "/book" }}

@@ -1,11 +1,11 @@
 export const HOME_FAQS = [
   {
     q: "Who is 4A Solar?",
-    a: "4A Solar is an engineer-led solar company based in Chicago, IL, founded by Muqheet \"Sam\" Syed — a former Motorola Senior Electrical Engineer with 15+ years of solar experience, 100+ systems installed and 200+ solar professionals trained. We design and install solar, battery storage and EV chargers, and provide maintenance, solar panel repair and roof remove-and-reinstall services.",
+    a: "4A Solar is an engineer-led solar company proudly serving Chicago and surrounding areas, founded by Muqheet \"Sam\" Syed — a former Motorola Senior Electrical Engineer with 15+ years of solar experience, 100+ systems installed and 200+ solar professionals trained. We design and install solar, battery storage and EV chargers, and provide maintenance, solar panel repair and roof remove-and-reinstall services.",
   },
   {
     q: "What areas does 4A Solar serve?",
-    a: "We're based in Chicago and focus on Chicago and the surrounding Chicagoland suburbs — Cook, DuPage, Lake, Will and Kane counties. We occasionally take on projects elsewhere in Illinois and in neighboring Wisconsin, Indiana and Michigan; just ask.",
+    a: "We proudly serve Chicago and the surrounding Chicagoland suburbs — Cook, DuPage, Lake, Will and Kane counties. We occasionally take on projects elsewhere in Illinois and in neighboring Wisconsin, Indiana and Michigan; just ask.",
   },
   {
     q: "Is 4A Solar part of Illinois Shines?",

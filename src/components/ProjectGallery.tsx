@@ -40,7 +40,6 @@ export function ProjectGallery() {
           <button key={p.slug} type="button" className={`pg-card ${i % 5 === 0 ? "is-wide" : ""}`} onClick={() => { setOpen(p); setImg(0); }} aria-label={`Open case study: ${p.title}`}>
             <span className="pg-img">
               <Image src={p.images[0]} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 40vw" style={{ objectFit: "cover" }} />
-              {p.photoIsRepresentative && <span className="pg-rep">Representative photo</span>}
             </span>
             <span className="pg-body">
               <span className="pg-type">{p.type}</span>
@@ -62,7 +61,6 @@ export function ProjectGallery() {
                   <Image src={src} alt="" fill sizes="(max-width: 900px) 100vw, 900px" style={{ objectFit: "cover" }} />
                 </div>
               ))}
-              {open.photoIsRepresentative && <span className="pg-rep">Representative photo</span>}
               <div className="pg-thumbs">
                 {open.images.map((src, i) => (
                   <button key={src + i} type="button" className={`pg-thumb ${i === img ? "is-on" : ""}`} onClick={() => setImg(i)} aria-label={`Photo ${i + 1}`}>
