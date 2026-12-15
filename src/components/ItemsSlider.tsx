@@ -82,15 +82,16 @@ export function ItemsSlider() {
   useEffect(() => {
     const update = () => {
       const mobile = window.innerWidth < 640;
-      setIsMobile(mobile);
+      setIsMobile((prev) => {
+        if (prev !== mobile) setOffset(0);
+        return mobile;
+      });
       setCardWidth(mobile ? window.innerWidth - 48 : 416);
     };
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
-
-  useEffect(() => { setOffset(0); }, [isMobile]);
 
   const maxOffset = isMobile
     ? (slides.length - 1) * (cardWidth + CARD_GAP)

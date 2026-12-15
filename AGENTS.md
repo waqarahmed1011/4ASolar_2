@@ -79,13 +79,13 @@ This section contains everything an agent needs to work on this project without 
 **Business:** 4A Solar
 **Tagline:** Keep It Simple
 **Phone:** 773-502-1529
-**Email:** contact@4asolar.com
-**Address:** 5912 Crain St, Morton Grove, Illinois 60053
+**Email:** info@4asolar.com
+**Address:** Not published — never display a street address anywhere on the site.
 **Electrical License:** 24-35956
 **Domain:** 4asolar.com
 **Founded:** 2026 (Chicago operations; owner has 15+ years of solar experience dating back to 2010)
 **Hosting:** Netlify
-**Service Area:** All of Illinois
+**Service Area:** Based in Chicago, IL. Serving the greater Chicagoland area, Wisconsin, Indiana and Michigan (never Iowa). Say "serving" — do not claim licensure outside Illinois.
 
 **Owner:** Muqheet "Sam" Syed
 
@@ -162,7 +162,7 @@ If the approved component mapping calls for fewer or more than five testimonials
 
 ### Service Area Detail
 
-Based in Morton Grove. Also serving: Skokie, Evanston, Niles, Glenview, Park Ridge, Des Plaines, Schaumburg, and the rest of Illinois.
+Based in Chicago, IL. Serving the greater Chicagoland area, Wisconsin, Indiana and Michigan.
 
 **Hours:** Mon-Fri 8am-6pm, Sat 9am-3pm
 
@@ -563,6 +563,18 @@ These items are flagged — do not invent or use placeholder text for them; wait
 
 ---
 
+## Current Site State (Dec 2026 — supersedes the Section Mapping above where they conflict)
+
+- **Navigation (grouped, in this order):** Services ▾ (Residential, Commercial, Non-Profits, Batteries, EV Chargers, Maintenance Service, Solar Panel Repair, Roof Repair) · Solar Incentives · Jobs / Careers · About ▾ (About Us, About Solar, Testimonials). Source of truth: `src/lib/site.ts`.
+- **Contact data:** always import from `SITE` in `src/lib/site.ts`; never hardcode phone/email.
+- **Hero:** stock-photo crossfade slideshow (no wind/turbine video — 4A Solar has no connection to wind). Logo sits on a white card.
+- **Illinois Shines:** 4A Solar is an active participating contractor; the Illinois Shines section sits above Illinois Solar for All on the homepage and links to https://illinoisshines.com/.
+- **Forms:** Netlify Forms, posted to `/__forms.html` (`src/lib/netlifyForms.ts`). Forms: `contact` (with up to 5 file uploads) and `careers` (résumé upload). Notification emails are configured in the Netlify dashboard.
+- **Careers:** includes a Second Chance (returning citizens) Installer Trainee posting tied to the Illinois Shines Equity Accountability System.
+- **Service pages** are data-driven from `src/content/services.ts` via `src/components/page/ServicePage.tsx`.
+- **Copyright:** "Copyright © {year} JBW Tech Co".
+- **Live colors in use:** navy `#08426E` (footer/stat band) alongside the Virya orange/beige/dark/muted tokens.
+
 ## Hard Rules
 
 These rules apply to every task in this project, without exception:
@@ -572,5 +584,5 @@ These rules apply to every task in this project, without exception:
 3. **Never modify a component's existing styling, spacing, or animation when the task is only to change its content.** If a task says "update the text", change the text only — do not touch padding, font sizes, colors, transitions, or layout.
 4. **Always confirm `docs/design-system.md` before making any visual decision.** Do not guess colors or fonts.
 5. **The NABCEP badges must remain real image assets, not text-only references.** Never substitute badge images with text like "NABCEP Certified".
-6. **Pricing is never displayed.** The site is consultation-only — no cost estimates, no price ranges.
+6. **No company price quotes.** Do not display 4A Solar's own system prices. Savings calculators and incentive figures (e.g. ComEd $/kW rebates) are allowed.
 7. **The Virya-derived design palette is permanent.** Do not revert to any prior navy/orange palette. The canonical colors are `#ff5938` (orange), `#eee8e2` (beige), `#1f1e1e` (dark), `#9f908d` (muted), `#185649` / `#0f4338` (greens).

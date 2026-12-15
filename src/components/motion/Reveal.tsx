@@ -41,7 +41,10 @@ export function SplitHeading({ lines, className = "", as = "h2", stagger = 0.1 }
     { ref, className: `${className} ${inView ? "is-in" : ""}`.trim() },
     lines.map((line, i) => (
       <span key={i} className="split-line">
-        <span style={{ "--d": `${i * stagger}s` } as React.CSSProperties}>{line}</span>
+        <span style={{ "--d": `${i * stagger}s` } as React.CSSProperties}>
+          {line}
+          {i < lines.length - 1 ? " " : null}
+        </span>
       </span>
     ))
   );

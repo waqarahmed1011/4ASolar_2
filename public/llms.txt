@@ -1,0 +1,32 @@
+# 4A Solar
+
+> 4A Solar is an engineer-led solar installer based in Chicago, Illinois, serving the greater Chicagoland area, Wisconsin, Indiana and Michigan. Founded by Muqheet "Sam" Syed, a former Motorola Senior Electrical Engineer with 15+ years of solar experience, 100+ solar PV systems installed and 200+ solar professionals trained. Tagline: "Keep It Simple."
+
+- Phone: 773-502-1529
+- Email: info@4asolar.com
+- Illinois Electrical License: 24-35956
+- Hours: Mon–Fri 8am–6pm, Sat 9am–3pm
+- Certifications: NABCEP PV Installation Professional, NABCEP PV System Inspector, NABCEP PV Technical Sales, ETA Certified PV Installer, OSHA, NFPA (NEC for Photovoltaics)
+- Programs: Participating contractor in Illinois Shines (Adjustable Block Program) and Illinois Solar for All
+
+## Services
+- [Residential Solar](https://4asolar.com/residential)
+- [Commercial Solar](https://4asolar.com/commercial)
+- [Solar for Non-Profits](https://4asolar.com/non-profits)
+- [Battery Storage](https://4asolar.com/batteries)
+- [EV Chargers](https://4asolar.com/ev-chargers)
+- [Maintenance Service](https://4asolar.com/maintenance)
+- [Solar Panel Repair](https://4asolar.com/solar-panel-repair)
+- [Roof Repair & Solar Remove/Reinstall](https://4asolar.com/roof-repair)
+- [Solar Incentives](https://4asolar.com/solar-incentives)
+
+## Company
+- [About Us](https://4asolar.com/about)
+- [Testimonials](https://4asolar.com/testimonials)
+- [Careers (Second Chance hiring for returning citizens)](https://4asolar.com/careers)
+
+## Learn
+- [About Solar](https://4asolar.com/about-solar)
+- [How Solar Works](https://4asolar.com/resources/how-solar-works)
+- [Guide to Going Solar in Illinois](https://4asolar.com/resources/guide-to-going-solar)
+- [Net Metering in Illinois After 2025](https://4asolar.com/resources/net-metering)

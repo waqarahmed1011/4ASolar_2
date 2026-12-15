@@ -41,7 +41,7 @@ export function PageHero({ eyebrow, title, intro, image, imageAlt, crumbs = [], 
           className="h-display page-hero-title"
           lines={[
             <span key="a">{title[0]}</span>,
-            <span key="b" style={{ color: "rgba(255,255,255,0.62)" }}>{title[1]}</span>,
+            ...(title[1] ? [<span key="b" style={{ color: "rgba(255,255,255,0.62)" }}>{title[1]}</span>] : []),
           ]}
         />
         <Reveal delay={0.25}>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useInView, fadeUp } from "@/hooks/useInView";
 
 const articles = [
@@ -130,7 +132,7 @@ export function LatestNews() {
         </div>
 
         <div style={{ textAlign: "center", marginTop: 48 }}>
-          <a
+          <Link
             href="/resources"
             style={{
               background: "transparent",
@@ -145,7 +147,7 @@ export function LatestNews() {
             }}
           >
             See all resources
-          </a>
+          </Link>
         </div>
       </div>
 

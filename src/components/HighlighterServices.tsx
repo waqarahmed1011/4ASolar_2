@@ -84,8 +84,10 @@ export function HighlighterServices() {
           setDisplayedWord((d) => d.slice(0, -1));
         }, 50);
       } else {
-        setPanelIndex((i) => (i + 1) % panels.length);
-        setIsTyping(true);
+        timeout = setTimeout(() => {
+          setPanelIndex((i) => (i + 1) % panels.length);
+          setIsTyping(true);
+        }, 0);
       }
     }
     return () => clearTimeout(timeout);
