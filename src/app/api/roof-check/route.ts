@@ -3,7 +3,11 @@
 // 2. Without it: US Census geocoder + NREL PVWatts (location-based sunlight estimate). NREL_API_KEY
 //    is recommended; the public DEMO_KEY works for light traffic only.
 
+import { inServiceArea, rateLimited, round5, signCoords } from "@/lib/roofGuard";
+
 const GOOGLE_KEY = process.env.GOOGLE_MAPS_API_KEY;
+const cache = new Map<string, { at: number; body: unknown }>();
+const CACHE_MS = 24 * 60 * 60 * 1000;
 const NREL_KEY = process.env.NREL_API_KEY || "DEMO_KEY";
 const PANEL_WATTS = 400;
 const DC_TO_AC = 0.86;
@@ -66,6 +70,9 @@ async function googleSolar(lat: number, lng: number) {
 }
 
 export async function POST(request: Request) {
+  if (rateLimited(request, 8, 60 * 60 * 1000)) {
+    return Response.json({ error: "You've run several checks already. Please try again later, or call us for a free review." }, { status: 429 });
+  }
   let address = "";
   try {
     const body = await request.json();
@@ -75,9 +82,19 @@ export async function POST(request: Request) {
   }
   if (address.length < 8) return Response.json({ error: "Please enter a full street address, city and ZIP." }, { status: 400 });
 
+  const key = address.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < CACHE_MS) return Response.json(hit.body);
+  if (cache.size > 2000) cache.clear();
+
   try {
     const geo = GOOGLE_KEY ? await geocodeGoogle(address) : await geocodeCensus(address);
     if (!geo) return Response.json({ error: "We couldn't find that address. Try including the city and ZIP code." }, { status: 404 });
+    geo.lat = round5(geo.lat);
+    geo.lng = round5(geo.lng);
+    if (!inServiceArea(geo.lat, geo.lng)) {
+      return Response.json({ error: "That address is outside our service area. We serve Chicago and the Chicagoland suburbs — call us if you're nearby." }, { status: 422 });
+    }
 
     if (GOOGLE_KEY) {
       const b = await googleSolar(geo.lat, geo.lng);
@@ -101,14 +118,19 @@ export async function POST(request: Request) {
           segments: sp.roofSegmentStats?.length,
           kwhPerKw: Math.round(maxAnnualKwh / maxKw),
           maxAnnualKwh,
-          imagery: `/api/roof-map?lat=${geo.lat}&lng=${geo.lng}`,
+          imagery: (() => {
+            const exp = Date.now() + 25 * 60 * 60 * 1000; // outlives the 24h result cache
+            return `/api/roof-map?lat=${geo.lat}&lng=${geo.lng}&exp=${exp}&sig=${signCoords(geo.lat, geo.lng, exp)}`;
+          })(),
         };
+        cache.set(key, { at: Date.now(), body: result });
         return Response.json(result);
       }
     }
 
     const kwhPerKw = await pvwattsYield(geo.lat, geo.lng);
     const result: Result = { source: "nrel-pvwatts", address: geo.label, lat: geo.lat, lng: geo.lng, roofSpecific: false, kwhPerKw };
+    cache.set(key, { at: Date.now(), body: result });
     return Response.json(result);
   } catch {
     return Response.json({ error: "Our roof lookup is busy right now. Please try again, or call us." }, { status: 502 });
