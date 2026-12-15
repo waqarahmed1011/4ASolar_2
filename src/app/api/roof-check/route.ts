@@ -3,7 +3,7 @@
 // 2. Without it: US Census geocoder + NREL PVWatts (location-based sunlight estimate). NREL_API_KEY
 //    is recommended; the public DEMO_KEY works for light traffic only.
 
-import { inServiceArea, rateLimited, round5, signCoords } from "@/lib/roofGuard";
+import { inServiceArea, rateLimited, round5, signCoords, takeGoogleBudget } from "@/lib/roofGuard";
 
 const GOOGLE_KEY = process.env.GOOGLE_MAPS_API_KEY;
 const cache = new Map<string, { at: number; body: unknown }>();
@@ -88,7 +88,9 @@ export async function POST(request: Request) {
   if (cache.size > 2000) cache.clear();
 
   try {
-    const geo = GOOGLE_KEY ? await geocodeGoogle(address) : await geocodeCensus(address);
+    // Google geocode + up to 2 Solar calls; fall back to the free Census/NREL path when the budget is spent.
+    const useGoogle = Boolean(GOOGLE_KEY) && takeGoogleBudget(3);
+    const geo = useGoogle ? await geocodeGoogle(address) : await geocodeCensus(address);
     if (!geo) return Response.json({ error: "We couldn't find that address. Try including the city and ZIP code." }, { status: 404 });
     geo.lat = round5(geo.lat);
     geo.lng = round5(geo.lng);
@@ -96,7 +98,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "That address is outside our service area. We serve Chicago and the Chicagoland suburbs — call us if you're nearby." }, { status: 422 });
     }
 
-    if (GOOGLE_KEY) {
+    if (useGoogle) {
       const b = await googleSolar(geo.lat, geo.lng);
       const sp = b?.solarPotential;
       if (sp?.maxArrayPanelsCount) {

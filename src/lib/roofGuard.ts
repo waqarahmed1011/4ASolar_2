@@ -11,15 +11,39 @@ export function inServiceArea(lat: number, lng: number) {
 export const round5 = (n: number) => Math.round(n * 1e5) / 1e5;
 
 // Best-effort per-IP rate limit (per server instance). Pair with Google Cloud quotas on the key.
+// Only Netlify's own client-IP header is trusted (Netlify sets and overwrites it); otherwise the
+// right-most X-Forwarded-For hop, which is the one added by the nearest proxy, not the client.
+const MAX_TRACKED = 5000;
 const hits = new Map<string, number[]>();
+
+function clientIp(request: Request): string {
+  const nf = request.headers.get("x-nf-client-connection-ip");
+  if (nf) return nf.trim();
+  const xff = request.headers.get("x-forwarded-for");
+  if (xff) return xff.split(",").pop()!.trim();
+  return "unknown";
+}
+
 export function rateLimited(request: Request, limit: number, windowMs: number): boolean {
-  const ip = (request.headers.get("x-nf-client-connection-ip") || request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+  const ip = clientIp(request);
   const now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < windowMs);
   list.push(now);
+  hits.delete(ip); // re-insert so Map order = least recently seen first
   hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
+  while (hits.size > MAX_TRACKED) hits.delete(hits.keys().next().value as string); // evict oldest, never clear all
   return list.length > limit;
+}
+
+// Global budget on outbound paid Google calls per server instance, regardless of client IP.
+const GOOGLE_BUDGET_PER_HOUR = Number(process.env.ROOF_GOOGLE_BUDGET_PER_HOUR || 60);
+let googleCalls: number[] = [];
+export function takeGoogleBudget(cost = 1): boolean {
+  const now = Date.now();
+  googleCalls = googleCalls.filter((t) => now - t < 60 * 60 * 1000);
+  if (googleCalls.length + cost > GOOGLE_BUDGET_PER_HOUR) return false;
+  for (let i = 0; i < cost; i++) googleCalls.push(now);
+  return true;
 }
 
 // Signed coordinates: /api/roof-map only serves imagery for coordinates /api/roof-check produced.
