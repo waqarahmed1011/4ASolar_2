@@ -26,6 +26,16 @@ async function save(r: RequestRecord): Promise<Row> {
   return again;
 }
 
+const recent = new Map<string, number[]>();
+/** Backup count for this server, used as well as the shared one. */
+function tooManyHere(email: string) {
+  const day = 24 * 60 * 60 * 1000;
+  const times = (recent.get(email) ?? []).filter((t) => Date.now() - t < day);
+  if (recent.size > 2000) recent.clear();
+  recent.set(email, [...times, Date.now()]);
+  return times.length >= COPIES_A_DAY;
+}
+
 async function tooManyCopies(email: string) {
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const sent = await db<{ id: string }[]>(`submissions?email=eq.${encodeURIComponent(email)}&customer_email=eq.sent&created_at=gte.${encodeURIComponent(since)}&select=id&limit=${COPIES_A_DAY}`);
@@ -53,7 +63,8 @@ export async function handleRequest(s: Submission) {
   const customer = async (): Promise<MailState> => {
     if (row && row.customer_email !== "pending") return row.customer_email;
     if (!mailReady() || !EMAIL.test(r.email)) return "skipped";
-    if (dbReady() && (await tooManyCopies(r.email).catch(() => false))) return "skipped";
+    // If the count can't be read, no copy goes out.
+    if (tooManyHere(r.email) || (dbReady() && (await tooManyCopies(r.email).catch(() => true)))) return "skipped";
     const m = customerEmail(r);
     return (await sendMail({ to: [r.email], ...m, replyTo: process.env.EMAIL_REPLY_TO || undefined, key: `copy-${key}` })) ? "sent" : "failed";
   };

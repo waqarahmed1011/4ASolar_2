@@ -69,8 +69,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const words = (k: string) => k.replace(/[-_]+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
 const one = (s: string, n = 200) => s.replace(/\s+/g, " ").trim().slice(0, n);
 
+/** Only a file Netlify stored arrives as an object. Text typed into a file field is never turned into a link. */
 function upload(v: unknown): string | null {
-  const url = typeof v === "object" && v && "url" in v ? String((v as { url: unknown }).url) : typeof v === "string" ? v : "";
+  const url = typeof v === "object" && v && "url" in v ? String((v as { url: unknown }).url) : "";
   return /^https:\/\/\S+$/.test(url) ? url : null;
 }
 
@@ -103,8 +104,8 @@ export function toRequest(s: Submission): RequestRecord {
 
   const uploads: Upload[] = [];
   for (const [k, v] of Object.entries(d)) {
-    const url = files.has(k) || typeof v === "object" ? upload(v) : null;
-    if (files.has(k) || url) shown.add(k);
+    const url = upload(v);
+    if (url) shown.add(k);
     if (url) uploads.push({ name: files.get(k) ?? words(k), url });
   }
   const answers = groups
