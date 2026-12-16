@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Camera, Check, CheckCircle2, Loader2, Pencil, Trash2, TriangleAlert, Upload } from "lucide-react";
 import { FORMS, type Field, type FormDef, type FormKey, type When } from "@/content/forms";
-import { MAX_UPLOAD_BYTES, formatBytes, notSent, submitNetlifyForm } from "@/lib/netlifyForms";
+import { MAX_UPLOAD_BYTES, formatBytes, makeRef, notSent, submitNetlifyForm } from "@/lib/netlifyForms";
 import { shrinkImage } from "@/lib/shrinkImage";
 import { track } from "@/lib/analytics";
 import { SITE } from "@/lib/site";
@@ -19,7 +19,7 @@ const DRAFT_DAYS = 7;
 const RAW_LIMIT = 100 * 1024 * 1024;
 const OTHER = "__other";
 
-const draftKey = (name: string) => `4a-form-${name}`;
+export const draftKey = (name: string) => `4a-form-${name}`;
 
 function readDraft(name: string): { v: Values; step: number } | null {
   try {
@@ -67,11 +67,6 @@ function check(f: Field, v: Values): string | null {
   }
   return null;
 }
-
-const makeRef = () => {
-  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  return "4A-" + Array.from(crypto.getRandomValues(new Uint8Array(5)), (n) => abc[n % abc.length]).join("");
-};
 
 export function StepForm({ form }: { form: FormKey }) {
   const def: FormDef = FORMS[form];
@@ -502,7 +497,7 @@ function PhotoSlot({ label, hint, file, error, onPick }: { label: string; hint: 
   );
 }
 
-function Style() {
+export function Style() {
   return (
     <style>{`
       .sf { background: #fff; color: #1f1e1e; border-radius: 24px; padding: clamp(22px, 3.2vw, 40px); border: 1px solid rgba(31,30,30,0.08); box-shadow: 0 30px 80px -40px rgba(15,20,30,0.25); text-align: left; }

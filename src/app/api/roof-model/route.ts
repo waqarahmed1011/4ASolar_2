@@ -3,7 +3,8 @@
 // browser draws an example house instead.
 import { pvwattsYield } from "@/lib/geocode";
 import { buildingInsights, googleRoofModel } from "@/lib/googleRoof";
-import { inServiceArea, rateLimited, takeGoogleBudget, takeMonthlyModel, verifyCoords } from "@/lib/roofGuard";
+import { takeGoogle } from "@/lib/googleUsage";
+import { inServiceArea, rateLimited, verifyCoords } from "@/lib/roofGuard";
 import type { RoofModel } from "@/lib/roofModel";
 
 export const maxDuration = 30;
@@ -35,11 +36,11 @@ export async function POST(request: Request) {
   }
 
   let body: RoofData | null = null;
-  if (KEY && takeGoogleBudget(2)) {
+  if (KEY && (await takeGoogle("insights"))) {
     try {
       const info = await buildingInsights(lat, lng);
       const sp = info?.solarPotential;
-      if (info && sp?.solarPanels?.length && (await takeMonthlyModel())) {
+      if (info && sp?.solarPanels?.length && (await takeGoogle("model"))) {
         const model = await googleRoofModel(info);
         if (model) {
           const kw = (model.panels.length * model.panelWatts) / 1000;

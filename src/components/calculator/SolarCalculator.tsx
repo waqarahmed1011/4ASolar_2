@@ -243,7 +243,7 @@ function AddressStep({ initial, kind, onKind, onFound }: { initial: Place | null
       </div>
       {err && <p id="sc-err" className="sc-error" role="alert">{err.text}</p>}
       <button type="submit" className="virya-btn-primary sc-wide" disabled={busy}>{busy ? "Finding your roof…" : "Check my roof →"}</button>
-      <p className="sc-fine">We use your address only to look up your roof and sunlight. It isn&apos;t sent to us unless you ask to be contacted.</p>
+      <p className="sc-fine">We use your address only to look up your roof and sunlight. We don&apos;t save it unless you ask to be contacted.</p>
     </form>
   );
 }

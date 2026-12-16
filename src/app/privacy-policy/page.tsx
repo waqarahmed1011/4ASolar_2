@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 15, 2026">
+    <LegalPage title="Privacy Policy" updated="December 16, 2026">
       <p>
         This policy explains what information 4A Solar (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects when you use {SITE.url.replace("https://", "")},
         how we use it, and the choices you have. We keep it simple: we collect what we need to answer your request and
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
         <li><strong>Quote, service, EV charging and removal requests:</strong> your name, email, phone number, address, details about your project or system, your message, and any files you upload (for example utility bills, photos or roof plans).</li>
         <li><strong>Referrals:</strong> your contact details, and the name, contact details and address of the person you refer. We use theirs only to contact them about solar, and to send your reward.</li>
         <li><strong>Consultation bookings:</strong> your contact details, preferred date and time, and for site visits the site address.</li>
-        <li><strong>Roof check:</strong> the address you enter, and your bill, utility and goal. We use the address to look up sunlight and roof data. Your answers are only sent to us if you ask us to review your estimate. If you choose to save an estimate, it stays on your device.</li>
+        <li><strong>Roof check:</strong> the address you enter, and your bill, utility and goal. We use the address to look up sunlight and roof data. We count each estimate with its town, ZIP code and system size, but not your street address or name. The rest is only sent to us if you ask us to review your estimate, and then we match the two. If you choose to save an estimate, it stays on your device.</li>
         <li><strong>Job applications:</strong> your contact details, experience, and the résumé or certificates you upload.</li>
       </ul>
 
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
       <h2>Who we share it with</h2>
       <p>We share information only as needed to do the work you asked for, with:</p>
       <ul>
-        <li><strong>Service providers</strong> that run our website and forms (Netlify), payments (Stripe), the chat assistant (OpenRouter and its AI model providers) and analytics (Google Analytics, if enabled)</li>
+        <li><strong>Service providers</strong> that run our website and forms (Netlify), store your requests (Supabase), send our emails (Resend), payments (Stripe), the chat assistant (OpenRouter and its AI model providers) and analytics (Google Analytics, if enabled)</li>
         <li><strong>Address and solar data services</strong> used by the roof check: the U.S. Census Bureau geocoder, OpenStreetMap Nominatim, the U.S. Geological Survey (aerial photos), the National Renewable Energy Laboratory (NREL), and Google Maps Platform when enabled. They receive the address or map coordinates only.</li>
         <li><strong>Utilities, permitting offices, incentive programs and financing partners</strong>, when your project requires it and you&apos;ve asked us to proceed</li>
         <li><strong>Authorities</strong>, when the law requires it</li>
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>How long we keep it</h2>
       <p>
-        We keep inquiry and project records for as long as needed to serve you, support your system&apos;s warranties and meet
+        Requests you send are kept in our company records, with your answers, files, how you found us and our notes about your project. We keep inquiry and project records for as long as needed to serve you, support your system&apos;s warranties and meet
         legal requirements. Job applications are kept for up to two years unless you ask us to delete them sooner.
       </p>
 

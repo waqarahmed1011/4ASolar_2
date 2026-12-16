@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useInView, fadeUp } from "@/hooks/useInView";
 import { StepForm } from "@/components/forms/StepForm";
+import { RequestChooser, REQUESTS } from "@/components/forms/RequestChooser";
 import { FORMS, type FormKey } from "@/content/forms";
 import { SITE } from "@/lib/site";
 
@@ -14,8 +16,23 @@ const COPY: Record<FormKey, { eyebrow: string; title: string }> = {
   referral: { eyebrow: "Referral program", title: "Make a Referral" },
 };
 
-export function ContactSection({ form = "quote" }: { form?: FormKey }) {
+const CHOOSE = {
+  eyebrow: "Free consultation",
+  title: "Get a Free Quote",
+  blurb: "Tell us what you need and we'll ask only the questions that matter. An engineer reviews every request.",
+};
+
+/** Contact block. General pages ask what the visitor needs first; service pages pass their own `form`. */
+export function ContactSection({ form }: { form?: FormKey }) {
   const { ref, inView } = useInView();
+  const [picked, setPicked] = useState<FormKey | null>(form ?? null);
+  // Set once the visitor uses the chooser, so focus only moves when they asked for a change.
+  const [moved, setMoved] = useState(false);
+  const pick = (f: FormKey | null) => {
+    setMoved(true);
+    setPicked(f);
+  };
+  const copy = picked ? { ...COPY[picked], blurb: FORMS[picked].blurb } : CHOOSE;
 
   const label: React.CSSProperties = {
     fontSize: 12,
@@ -29,7 +46,7 @@ export function ContactSection({ form = "quote" }: { form?: FormKey }) {
     <section id="contact" style={{ background: "#1f1e1e", padding: "96px 0" }} aria-labelledby="contact-heading">
       <div className="wrap">
         <div style={{ maxWidth: 760, ...fadeUp(inView) }}>
-          <p className="eyebrow" style={{ marginBottom: 14 }}>{COPY[form].eyebrow}</p>
+          <p className="eyebrow" style={{ marginBottom: 14 }}>{copy.eyebrow}</p>
           <h2
             id="contact-heading"
             style={{
@@ -41,16 +58,26 @@ export function ContactSection({ form = "quote" }: { form?: FormKey }) {
               marginBottom: 10,
             }}
           >
-            {COPY[form].title}
+            {copy.title}
           </h2>
           <p style={{ fontSize: 16, color: "rgba(255,255,255,0.6)", marginBottom: 28, lineHeight: 1.55 }}>
-            {FORMS[form].blurb}
+            {copy.blurb}
           </p>
         </div>
         <div ref={ref} className="contact-grid">
           {/* Form */}
           <div style={fadeUp(inView)}>
-            <StepForm form={form} />
+            {picked ? (
+              <>
+                <p className="contact-pick" role="status">
+                  <span>{REQUESTS.find((r) => r.form === picked)?.label ?? COPY[picked].title}</span>
+                  <button type="button" onClick={() => pick(null)} autoFocus={moved}>Change request type</button>
+                </p>
+                <StepForm key={picked} form={picked} />
+              </>
+            ) : (
+              <RequestChooser onPick={pick} focus={moved} />
+            )}
           </div>
 
           {/* Contact info */}
@@ -104,6 +131,9 @@ export function ContactSection({ form = "quote" }: { form?: FormKey }) {
         /* Tops line up; each box is only as tall as its own content. */
         .contact-grid > div { min-width: 0; }
         .contact-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 36px; }
+        .contact-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; color: #fff; font-size: 17px; }
+        .contact-pick button { background: none; border: 0; padding: 8px 0; min-height: 40px; color: rgba(255,255,255,0.78); font: inherit; font-size: 15.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color .2s; }
+        .contact-pick button:hover { color: #fff; }
         @media (max-width: 900px) {
           .contact-grid { grid-template-columns: 1fr; gap: 24px; }
         }

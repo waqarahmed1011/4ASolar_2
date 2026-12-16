@@ -9,10 +9,18 @@ export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // Netlify limit per submission
 export const MAX_FILES = 5;
 export const ACCEPTED_FILES = ".pdf,.jpg,.jpeg,.png,.heic,.webp,.doc,.docx";
 
+/** A short reference people can read out over the phone. */
+export function makeRef() {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  return "4A-" + Array.from(crypto.getRandomValues(new Uint8Array(7)), (n) => abc[n % abc.length]).join("");
+}
+
 export async function submitNetlifyForm(formName: string, data: FormData): Promise<boolean> {
   data.set("form-name", formName);
   // Lead attribution: which page brought the visitor in and where they converted.
   for (const [k, v] of Object.entries(attributionFields())) if (!data.has(k)) data.set(k, v);
+  // Every request needs its own reference, so it is saved once and can be looked up later.
+  if (!data.has("reference")) data.set("reference", makeRef());
   const res = await fetch(FORMS_ENDPOINT, { method: "POST", body: data });
   if (res.ok) {
     track("generate_lead", {

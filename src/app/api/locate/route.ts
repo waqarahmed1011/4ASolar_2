@@ -1,7 +1,8 @@
 // Address -> coordinates. Returns a signed token that /api/roof-map and /api/roof-model require,
 // so those endpoints only ever work for addresses looked up here.
 import { geocodeFree, geocodeGoogle, type Geo, type Parts } from "@/lib/geocode";
-import { inServiceArea, rateLimited, round5, signCoords, takeGoogleBudget } from "@/lib/roofGuard";
+import { takeGoogle } from "@/lib/googleUsage";
+import { inServiceArea, rateLimited, round5, signCoords } from "@/lib/roofGuard";
 
 const KEY = process.env.GOOGLE_MAPS_API_KEY;
 const STATE = /\b(IL|WI|IN|MI)\b/;
@@ -49,9 +50,9 @@ export async function POST(request: Request) {
 
   try {
     let geo: Geo | null = null;
-    if (KEY && takeGoogleBudget(1)) {
-      if (placeId) geo = await placeDetails(placeId, text("session", 36).replace(/[^\w-]/g, ""));
-      if (!geo) geo = await geocodeGoogle(address);
+    if (KEY) {
+      if (placeId && (await takeGoogle("place"))) geo = await placeDetails(placeId, text("session", 36).replace(/[^\w-]/g, ""));
+      if (!geo && (await takeGoogle("geocode"))) geo = await geocodeGoogle(address);
     }
     if (!geo) geo = await geocodeFree(parts, address);
     if (!geo) return Response.json({ error: "We couldn't find that address. Check the street and ZIP code, or call us and we'll look it up for you." }, { status: 404 });

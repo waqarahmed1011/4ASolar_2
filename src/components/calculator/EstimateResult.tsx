@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Bookmark, Check, ChevronDown, Pencil, Star } from "lucide-react";
 import { SavePdfButton } from "@/components/SavePdfButton";
-import { track } from "@/lib/analytics";
+import { ESTIMATE_KEY, track } from "@/lib/analytics";
 import { notSent, submitNetlifyForm } from "@/lib/netlifyForms";
 import { exampleBuilding, exampleRoof } from "@/lib/roofModel";
 import { SITE } from "@/lib/site";
@@ -60,6 +60,26 @@ export function EstimateResult({ answers, place, roof, onEdit, onRestart }: Prop
   const kw = (panels * model.panelWatts) / 1000;
   const kwh = model.panels.slice(0, panels).reduce((s, p) => s + p.kwh, 0);
   const e = estimate({ kind, state: place.state, utility: answers.utility, bill: answers.bill, kw, kwh, batteries, payBy, incentives });
+
+  // Count this estimate once, with the town and system size only. A request sent later is matched to it.
+  const counted = useRef(false);
+  useEffect(() => {
+    if (counted.current) return;
+    counted.current = true;
+    const id = crypto.randomUUID();
+    try {
+      sessionStorage.setItem(ESTIMATE_KEY, id);
+    } catch {
+      /* storage blocked */
+    }
+    void fetch("/api/estimate", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, kind, city: place.city, zip: place.zip, panels, kw, batteries, realRoof: Boolean(roof.model) }),
+    }).catch(() => undefined);
+  }, [kind, place, panels, kw, batteries, roof]);
+
   const hasHelp = place.state === "IL" && panels > 0 && payBy !== "lease" && e.help.hi > 0;
   const nothing = panels === 0 && batteries === 0;
   const loses = e.savings.hi < 0;

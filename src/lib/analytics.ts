@@ -43,6 +43,8 @@ function cleanUrl() {
 
 const FIRST_TOUCH_KEY = "4a_first_touch";
 const PAGES_KEY = "4a_pages";
+/** The last roof estimate in this visit, so a request can be matched to it. */
+export const ESTIMATE_KEY = "4a_estimate";
 
 interface FirstTouch {
   landing: string;
@@ -106,6 +108,7 @@ export function attributionFields(): Record<string, string> {
     "utm-medium": ft?.utm_medium ?? "",
     "utm-campaign": ft?.utm_campaign ?? "",
     "pages-viewed": pages.join(" → "),
+    "estimate-id": safe(() => sessionStorage.getItem(ESTIMATE_KEY) ?? "", ""),
   };
 }
 
@@ -117,4 +120,5 @@ export const ATTRIBUTION_FIELD_NAMES = [
   "utm-medium",
   "utm-campaign",
   "pages-viewed",
+  "estimate-id",
 ];

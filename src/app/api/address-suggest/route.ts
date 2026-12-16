@@ -1,6 +1,7 @@
 // Address suggestions while typing (Google Places). Without a key it returns nothing and the
 // visitor simply types the full address.
-import { rateLimited, takeGoogleBudget } from "@/lib/roofGuard";
+import { takeGoogle } from "@/lib/googleUsage";
+import { rateLimited } from "@/lib/roofGuard";
 
 const KEY = process.env.GOOGLE_MAPS_API_KEY;
 
@@ -9,7 +10,7 @@ export async function POST(request: Request) {
   if (!KEY || rateLimited(request, 200, 60 * 60 * 1000, "suggest")) return none;
   const body = (await request.json().catch(() => null)) as { q?: unknown; session?: unknown } | null;
   const q = String(body?.q ?? "").trim().slice(0, 120);
-  if (q.length < 4 || !takeGoogleBudget(1, "suggest")) return none;
+  if (q.length < 4 || !(await takeGoogle("suggest"))) return none;
   try {
     const r = await fetch("https://places.googleapis.com/v1/places:autocomplete", {
       method: "POST",

@@ -1,6 +1,7 @@
 // Google's Photorealistic 3D Tiles, passed through so the key never reaches the browser.
 // Only the first request of a view (root.json) is billed: 1,000 free a month, then $6 per 1,000.
-import { inServiceArea, openSession, rateLimited, sealSession, takeGoogleBudget, verifyCoords } from "@/lib/roofGuard";
+import { takeGoogle } from "@/lib/googleUsage";
+import { inServiceArea, openSession, rateLimited, sealSession, verifyCoords } from "@/lib/roofGuard";
 
 const KEY = process.env.GOOGLE_MAPS_API_KEY;
 const PATH = /^datasets\/[\w-]+\/files\/[\w.-]+\.(glb|json)$/;
@@ -13,7 +14,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ path
   if (path === "root.json") {
     const [lat, lng] = [Number(q.get("lat")), Number(q.get("lng"))];
     if (!inServiceArea(lat, lng) || !verifyCoords(lat, lng, Number(q.get("exp")), q.get("sig") ?? "")) return new Response("Forbidden", { status: 403 });
-    if (rateLimited(request, 30, 60 * 60 * 1000, "tiles") || !takeGoogleBudget(1)) return new Response("Too many requests", { status: 429 });
+    if (rateLimited(request, 30, 60 * 60 * 1000, "tiles") || !(await takeGoogle("view"))) return new Response("Too many requests", { status: 429 });
   } else {
     // Only sessions this site signed when it served root.json are accepted.
     const session = openSession(q.get("session") ?? "");
