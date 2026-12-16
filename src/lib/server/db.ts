@@ -7,7 +7,7 @@ const KEY = process.env.SUPABASE_SECRET_KEY;
 export const dbReady = () => Boolean(URL_ && KEY);
 
 interface Options {
-  method?: "GET" | "POST" | "PATCH";
+  method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: unknown;
   /** PostgREST preferences, such as "return=representation". */
   prefer?: string;
