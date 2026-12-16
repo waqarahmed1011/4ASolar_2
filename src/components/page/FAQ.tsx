@@ -19,7 +19,7 @@ export function FAQ({ items, title = ["Questions,", "answered simply."], backgro
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id={id} className="section" style={{ background }} aria-labelledby={`${id}-heading`}>
-      <div className="faq-grid" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
+      <div className="wrap faq-grid">
         <div>
           <p className="eyebrow" style={{ marginBottom: 16 }}>FAQ</p>
           <SplitHeading
@@ -30,8 +30,8 @@ export function FAQ({ items, title = ["Questions,", "answered simply."], backgro
             ]}
           />
           <p className="lead" style={{ marginTop: 20, maxWidth: 360 }}>
-            Don&apos;t see your question? Call <a href="tel:+17735021529" style={{ color: "#FF5938" }}>773-502-1529</a> —
-            you&apos;ll talk to an engineer, not a call center.
+            Don&apos;t see your question? Call <a href="tel:+17735021529" style={{ color: "#FF5938" }}>773-502-1529</a>. You&apos;ll
+            talk to an engineer, not a call center.
           </p>
         </div>
         <Reveal delay={0.1}>

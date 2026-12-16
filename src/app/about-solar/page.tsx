@@ -77,7 +77,7 @@ export default function AboutSolarPage() {
             { title: "Install", body: "Professional install, inspection and power-on." },
           ]}
         />
-        <section style={{ background: "#ffffff", padding: "96px 0 0" }}>
+        <section style={{ background: "#ffffff", padding: "96px 0" }}>
           <SavingsCalculator compact />
         </section>
         <FAQ items={SOLAR_MYTHS} title={["Solar myths,", "busted."]} background="#eee8e2" id="myths" />

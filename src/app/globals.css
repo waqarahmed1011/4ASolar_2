@@ -603,8 +603,8 @@ html.lenis, html.lenis body { height: auto; }
   -webkit-mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%); }
 .heroA-logo { position: relative; width: min(680px, 86vw); }
 .heroA-mark, .heroA-tagline { width: 100%; height: auto; display: block; }
-.heroA-mark { filter: drop-shadow(0 1px 2px rgba(255,255,255,0.55)) drop-shadow(0 0 1px rgba(255,255,255,0.9)); }
-.heroA-tagline { position: absolute; inset: 0; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.6)) drop-shadow(0 0 12px rgba(0,0,0,0.45)); }
+.heroA-mark { clip-path: polygon(0 0, 100% 0, 100% 64%, 38% 64%, 38% 100%, 0 100%); filter: drop-shadow(0 1px 2px rgba(255,255,255,0.55)) drop-shadow(0 0 1px rgba(255,255,255,0.9)); }
+.heroA-tagline { position: absolute; inset: 0; clip-path: inset(64% 0 0 38%); filter: drop-shadow(0 1px 3px rgba(0,0,0,0.6)) drop-shadow(0 0 12px rgba(0,0,0,0.45)); }
 .heroA-ctas { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: clamp(26px, 3vw, 40px); }
 .heroA-btn { min-width: 190px; justify-content: center; font-size: 17px; padding: 16px 30px; box-shadow: 0 14px 40px -12px rgba(0,0,0,0.45); }
 .heroA-center > * { opacity: 0; transform: translateY(22px); transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out); }
@@ -660,11 +660,19 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Temporary banner switcher */
 .hero-switch { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 1200; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(20,20,20,0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 16px 40px -14px rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.12); }
-.hero-switch-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,0.6); padding: 6px 0 4px; }
+.hero-switch-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,0.6); padding: 6px 0 4px; }
 .hero-switch-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: #fff; font-size: 15px; cursor: pointer; transition: background .2s ease; }
 .hero-switch-btn:hover { background: rgba(255,255,255,0.12); }
 .hero-switch-btn.is-on { background: #ff5938; }
-@media (max-width: 768px) { .hero-switch { right: 8px; top: auto; bottom: 96px; transform: none; } }
+/* Phones: a short row in the header's empty space, so it never covers the banner. */
+@media (max-width: 768px) {
+  .hero-switch { position: absolute; right: 72px; top: calc(var(--topbar-h) + 14px); transform: none; flex-direction: row; gap: 0; padding: 4px; }
+  .hero-switch-label { display: none; }
+  body:has(.mobile-menu.is-open) .hero-switch { display: none; }
+}
+@media (min-width: 641px) and (max-width: 768px) { .hero-switch { right: 100px; } }
+/* Banner B's photo dots sit in the corner where the chat button floats. */
+@media (min-width: 769px) { .hero .hero-dots { right: 92px; } }
 @media (prefers-reduced-motion: reduce) {
   .heroA-center > *, .heroC-inner > *, .heroC-strip { transition: none !important; opacity: 1 !important; transform: none !important; }
   .heroA-center > .heroA-halo { transform: translate(-50%, -46%) !important; }
@@ -696,10 +704,11 @@ html.lenis, html.lenis body { height: auto; }
 .trust-link:focus-visible { outline: 2px solid #ff5938; outline-offset: 4px; }
 
 /* "Save as PDF" under the calculators */
+.pdf-btn svg { flex: none; }
 .pdf-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin-top: 10px; padding: 0 22px; border-radius: 999px; background: none; font: inherit; font-size: 16px; cursor: pointer; transition: background .2s, border-color .2s; }
 .pdf-btn.is-dark { color: #fff; border: 1px solid rgba(255,255,255,0.45); }
 .pdf-btn.is-dark:hover { background: rgba(255,255,255,0.12); }
-.pdf-btn.is-light { width: auto; color: #1f1e1e; border: 1px solid rgba(31,30,30,0.25); }
+.pdf-btn.is-light { color: #1f1e1e; border: 1px solid rgba(31,30,30,0.25); }
 .pdf-btn.is-light:hover { border-color: #1f1e1e; }
 
 /* Card grids where every card is the same size. Cards left over on the last row are centered, never stretched. */

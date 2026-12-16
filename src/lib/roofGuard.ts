@@ -94,3 +94,18 @@ export function verifyCoords(lat: number, lng: number, exp: number, sig: string)
   const got = Buffer.from(sig);
   return expected.length === got.length && timingSafeEqual(expected, got);
 }
+
+// Google's 3D tile sessions, signed so the tile route only passes on views that started on this site.
+// Format: <google session>.<expiry>.<signature>
+const SESSION_MS = 3 * 60 * 60 * 1000;
+const sessionSig = (session: string, exp: number) => createHmac("sha256", secret()).update(`tiles:${session}:${exp}`).digest("hex").slice(0, 32);
+export function sealSession(session: string) {
+  const exp = Date.now() + SESSION_MS;
+  return `${session}.${exp}.${sessionSig(session, exp)}`;
+}
+/** Returns Google's session, or null if this site didn't sign it or it has expired. */
+export function openSession(sealed: string): string | null {
+  const m = /^(.+)\.(\d{13})\.([0-9a-f]{32})$/.exec(sealed);
+  if (!m || !secret() || Number(m[2]) < Date.now()) return null;
+  return timingSafeEqual(Buffer.from(sessionSig(m[1], Number(m[2]))), Buffer.from(m[3])) ? m[1] : null;
+}

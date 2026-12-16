@@ -163,7 +163,9 @@ export default function SustainabilityPage() {
         )}
 
         <FAQ title={["Solar & the climate,", "answered simply."]} items={SUSTAINABILITY_FAQS} background="#eee8e2" />
-        <CTABand title="Ready to run on sunshine?" body="Get a free, no-pressure design from a NABCEP-certified engineer, including your CO₂ savings." />
+        <section style={{ background: "#ffffff", paddingTop: 96 }}>
+          <CTABand title="Ready to run on sunshine?" body="Get a free, no-pressure design from a NABCEP-certified engineer, including your CO₂ savings." />
+        </section>
         <ContactSection />
       </main>
       <SiteFooter />

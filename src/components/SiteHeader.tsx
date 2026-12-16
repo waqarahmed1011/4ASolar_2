@@ -106,9 +106,9 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
             aria-hidden={showLogo ? undefined : true}
           >
             <Image
-              src="/images/4asolar-logo.png"
-              width={880}
-              height={283}
+              src="/images/4asolar-logo-dark-tagline.png"
+              width={1760}
+              height={537}
               alt="4A Solar — Keep It Simple"
               priority
               className="header-logo-img"
@@ -202,7 +202,7 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
       <div className={`mobile-menu ${mobileOpen ? "is-open" : ""}`} aria-hidden={!mobileOpen}>
         <div className="flex items-center justify-between mb-8">
           <Link href="/" onClick={() => setMobileOpen(false)} className="header-logo" aria-label="4A Solar home">
-            <Image src="/images/4asolar-logo.png" width={880} height={283} alt="4A Solar" className="header-logo-img mobile-menu-logo" />
+            <Image src="/images/4asolar-logo-dark-tagline.png" width={1760} height={537} alt="4A Solar" className="header-logo-img mobile-menu-logo" />
           </Link>
           <button
             onClick={() => setMobileOpen(false)}

@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PayForm } from "@/components/PayForm";
 import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { toCents } from "@/lib/pay";
+import { isLocal } from "@/lib/netlifyForms";
 import { SITE } from "@/lib/site";
 import { MAX_CENTS, paymentsReady, testMode } from "@/lib/stripe";
 
@@ -39,7 +40,7 @@ export default async function PayPage({ searchParams }: { searchParams: Promise<
           <div>
             {one(q.canceled) && <p className="py-note" role="status">Your payment was canceled and you haven&apos;t been charged. You can try again below.</p>}
             {testMode() && <p className="py-note">Test mode is on. No real money will move.</p>}
-            {ready || process.env.NODE_ENV === "development" ? (
+            {ready || isLocal ? (
               <>
                 {!ready && <p className="py-note">Preview only: the Stripe key hasn&apos;t been added yet, so the last step won&apos;t open.</p>}
                 <PayForm amount={amount} reference={invoice} maxCents={MAX_CENTS} />

@@ -86,7 +86,7 @@ export default function ServiceAreaPage() {
         .other-label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #9f908d; margin-bottom: 10px; }
         .other-grid li { font-size: 15.5px; color: #1f1e1e; padding: 4px 0; }
         @media (max-width: 800px) { .other-grid { grid-template-columns: 1fr 1fr; } }
-        .city-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .city-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 16px; }
         .city-grid > div { height: 100%; } .city-card { display: block; height: 100%; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid rgba(31,30,30,0.08); text-decoration: none; transition: transform .4s var(--ease-out), box-shadow .4s ease; }
         .city-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(15,20,30,0.12); }
         .city-img { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }

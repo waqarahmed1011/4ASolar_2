@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     "NABCEP certified installer",
   ],
   alternates: { canonical: "/" },
-  icons: { icon: "/images/brand_assets/favicon.png", apple: "/images/brand_assets/favicon.png" },
+  icons: { icon: "/images/4asolar-icon.png", apple: "/images/4asolar-icon.png" },
   openGraph: {
     title: "4A Solar | Chicago Solar Installer — Keep It Simple",
     description,

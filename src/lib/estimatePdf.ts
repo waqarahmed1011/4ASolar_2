@@ -23,7 +23,7 @@ const SOFT = "#5a5453";
 const plain = (s: string) => s.replace(/−/g, "-").replace(/₂/g, "2").replace(/[→↗]/g, "").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/ /g, " ");
 
 async function logo(): Promise<string | null> {
-  const blob = await fetch("/images/4asolar-logo.png").then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+  const blob = await fetch("/images/4asolar-logo-dark-tagline.png").then((r) => (r.ok ? r.blob() : null)).catch(() => null);
   if (!blob) return null;
   return new Promise((done) => {
     const f = new FileReader();
@@ -49,7 +49,7 @@ export async function saveEstimatePdf(e: EstimatePdf) {
   };
   const wrap = (s: string, size: number, width: number): string[] => d.setFont("helvetica", "normal").setFontSize(size).splitTextToSize(plain(s), width);
 
-  if (mark) d.addImage(mark, "PNG", M, y - 6, 124, 40);
+  if (mark) d.addImage(mark, "PNG", M, y - 5, 124, 37.8);
   text(new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }), W - M, y + 8, 10, SOFT, "right");
   text(`${SITE.phone}  |  ${SITE.email}`, W - M, y + 24, 10, SOFT, "right");
   y += 76;

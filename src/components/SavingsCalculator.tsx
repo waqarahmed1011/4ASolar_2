@@ -94,7 +94,7 @@ export function SavingsCalculator({ compact = false }: { compact?: boolean }) {
 
   return (
     <section id="calculator" className="calc" aria-labelledby="calc-heading">
-      <div ref={ref} style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
+      <div ref={ref} className="wrap">
         {!compact && (
           <div style={{ maxWidth: 720, marginBottom: 48, ...fadeUp(inView) }}>
             <p className="eyebrow" style={{ marginBottom: 16 }}>Solar savings calculator</p>

@@ -27,7 +27,7 @@ export function ContactSection({ form = "quote" }: { form?: FormKey }) {
 
   return (
     <section id="contact" style={{ background: "#1f1e1e", padding: "96px 0" }} aria-labelledby="contact-heading">
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
+      <div className="wrap">
         <div style={{ maxWidth: 760, ...fadeUp(inView) }}>
           <p className="eyebrow" style={{ marginBottom: 14 }}>{COPY[form].eyebrow}</p>
           <h2
@@ -100,9 +100,9 @@ export function ContactSection({ form = "quote" }: { form?: FormKey }) {
       </div>
 
       <style>{`
-        .contact-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: stretch; }
-        /* Both boxes start and end on the same lines, whichever is taller. */
-        .contact-grid > div { display: flex; flex-direction: column; min-width: 0; } .contact-grid > div > * { flex: 1 1 auto; }
+        .contact-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+        /* Tops line up; each box is only as tall as its own content. */
+        .contact-grid > div { min-width: 0; }
         .contact-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 36px; }
         @media (max-width: 900px) {
           .contact-grid { grid-template-columns: 1fr; gap: 24px; }

@@ -37,7 +37,7 @@ export function localBusinessJsonLd() {
     name: SITE.name,
     slogan: SITE.tagline,
     url: SITE.url,
-    logo: `${SITE.url}/images/4asolar-logo.png`,
+    logo: `${SITE.url}/images/4asolar-logo-dark-tagline.png`,
     image: `${SITE.url}${DEFAULT_OG}`,
     telephone: "+1-773-502-1529",
     email: SITE.email,

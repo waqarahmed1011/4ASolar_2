@@ -174,7 +174,7 @@ export function EstimateResult({ answers, place, roof, onEdit, onRestart }: Prop
 
         <div className="er-card">
           <div className="er-co">
-            <Image src="/images/4asolar-logo.png" alt="4A Solar" width={880} height={283} />
+            <Image src="/images/4asolar-logo-dark-tagline.png" alt="4A Solar" width={1760} height={537} />
             <span><Star size={16} fill="#f2a71b" stroke="#f2a71b" aria-hidden="true" /> 5.0 customer rating</span>
           </div>
 

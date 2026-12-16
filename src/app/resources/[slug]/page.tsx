@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           description: a.description,
           image: `${SITE.url}${a.image}`,
           author: { "@type": "Organization", name: "4A Solar" },
-          publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/images/4asolar-logo.png` } },
+          publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/images/4asolar-logo-dark-tagline.png` } },
           mainEntityOfPage: `${SITE.url}/resources/${a.slug}`,
         }}
       />
@@ -72,7 +72,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {others.map((o) => (
                 <Link key={o.slug} href={`/resources/${o.slug}`} className="article-link">{o.title} →</Link>
               ))}
-              <Link href="/#calculator" className="virya-btn-primary" style={{ marginTop: 20 }}>Estimate my savings</Link>
+              <Link href="/#calculator" className="virya-btn-primary" style={{ marginTop: 20, justifyContent: "center" }}>Estimate my savings</Link>
             </aside>
           </div>
         </section>

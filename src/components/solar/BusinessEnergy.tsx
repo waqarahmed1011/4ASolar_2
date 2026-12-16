@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { SavePdfButton } from "@/components/SavePdfButton";
 import { Range } from "@/components/Range";
 import { BIZ as C, BusinessScene, kwf, type BizPart, type Kind } from "@/components/solar/BusinessScene";
@@ -322,6 +323,7 @@ export function BusinessEnergy({ id = "business-energy", defaultKind = "office" 
             <strong>This is only an estimate, not an official quote.</strong> It assumes ${DEMAND_RATE}/kW demand, {Math.round(ENERGY_RATE * 100)}¢/kWh, solar averaged over a year. Demand savings count the battery only,
             since the month&apos;s peak can fall on a cloudy day. We model yours from 12 months of ComEd interval data.
           </p>
+          <Link href="/request-a-quote" className="virya-btn-primary be-cta">Get my exact numbers →</Link>
           <SavePdfButton make={pdf} tone="light" />
         </div>
       </div>
@@ -407,6 +409,7 @@ export function BusinessEnergy({ id = "business-energy", defaultKind = "office" 
         .be-total { grid-column: span 2; border-top: 1px solid rgba(31,30,30,0.08); padding-top: 12px; }
         .be-total strong { font-size: 34px; color: #1d8a5f; display: block; line-height: 1.1; margin-top: 2px; }
         .be-total em { font-style: normal; font-size: 13px; color: #6b6361; }
+        .be-cta { margin-top: 16px; width: 100%; justify-content: center; }
         .be-fine { font-size: 12px; color: #9f908d; margin-top: 12px; line-height: 1.5; }
         @media (min-width: 1025px) and (max-height: 820px) {
           .be-panel { padding: 16px 20px; }

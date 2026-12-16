@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  output: "standalone",
+  // The local preview uses `next start`, which doesn't work with standalone output.
+  output: process.env.NEXT_PUBLIC_LOCAL_PREVIEW ? undefined : "standalone",
   images: {
     qualities: [90],
     formats: ["image/avif", "image/webp"],

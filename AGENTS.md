@@ -591,6 +591,12 @@ These items are flagged — do not invent or use placeholder text for them; wait
 - **Careers:** includes a Second Chance (returning citizens) Installer Trainee posting tied to the Illinois Shines Equity Accountability System.
 - **Service pages** are data-driven from `src/content/services.ts` via `src/components/page/ServicePage.tsx`.
 - **Referral program:** $500 by check once the referred customer's system is installed and paid in full; the referred customer must be new to 4A Solar (`/referral-program`).
+- **Local preview:** use `npm run preview` (production build at http://localhost:3000). Rebuild after each change. `npm run dev` has shown old code in the browser before. The script sets `NEXT_PUBLIC_LOCAL_PREVIEW=1`; never set that on Netlify.
+- **Logo files (`public/images/`):** `4asolar-logo-dark-tagline.png` on light backgrounds and in PDFs, `4asolar-logo-white-tagline.png` on photos, `4asolar-logo.png` only in the footer (shown white).
+- **Contact section:** the black contact box ends with its own text and lines up with the top of the quote form. Never stretch it to the form's height.
+- **Save as PDF:** its own full-width button directly under "Get my exact numbers" on the calculators.
+- **Section widths:** wrap section content in `.wrap` so left edges line up. Put `CTABand` in a white section with 96px top padding when the section above is colored.
+- **Analytics:** Google Analytics loads only when `NEXT_PUBLIC_GA_ID` is set. Page views are sent by `src/lib/analytics.ts`, with private address details removed. Owner's guide: `docs/marketing/analytics-guide.md` (and `.pdf`); update both when events change.
 - **Copyright:** "Copyright © {year} JBW Tech Co".
 - **Live colors in use:** navy `#08426E` (footer/stat band) alongside the Virya orange/beige/dark/muted tokens.
 

@@ -15,6 +15,32 @@ declare global {
   }
 }
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
+/**
+ * Sets up Google's event queue. It has to exist before the first page view, which is
+ * usually recorded before Google's own script has loaded. The script then sends the queue.
+ */
+function ready() {
+  if (!GA_ID || typeof window.gtag === "function") return;
+  window.dataLayer = window.dataLayer || [];
+  // Google's script only reads real `arguments` objects, not arrays.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID, { send_page_view: false, page_location: cleanUrl() });
+}
+
+/** The page address without private details such as invoice numbers. Campaign tags stay. */
+function cleanUrl() {
+  const u = new URL(window.location.href);
+  for (const k of [...u.searchParams.keys()]) if (!/^(utm_\w+|gclid|gbraid|wbraid|fbclid|msclkid)$/.test(k)) u.searchParams.delete(k);
+  u.hash = "";
+  return u.toString();
+}
+
 const FIRST_TOUCH_KEY = "4a_first_touch";
 const PAGES_KEY = "4a_pages";
 
@@ -37,6 +63,7 @@ function safe<T>(fn: () => T, fallback: T): T {
 
 export function track(event: string, params: Params = {}) {
   if (typeof window === "undefined") return;
+  ready();
   const payload = { page_path: window.location.pathname, ...params };
   if (typeof window.gtag === "function") window.gtag("event", event, payload);
   else (window.dataLayer = window.dataLayer || []).push({ event, ...payload });
@@ -61,7 +88,10 @@ export function recordPageView(path: string) {
     if (pages[pages.length - 1] !== path) pages.push(path);
     sessionStorage.setItem(PAGES_KEY, JSON.stringify(pages.slice(-15)));
   }, undefined);
-  if (typeof window.gtag === "function") window.gtag("event", "page_view", { page_path: path, page_location: window.location.href });
+  ready();
+  if (typeof window.gtag !== "function") return;
+  window.gtag("set", { page_location: cleanUrl() });
+  window.gtag("event", "page_view", { page_path: path, page_location: cleanUrl() });
 }
 
 export function attributionFields(): Record<string, string> {

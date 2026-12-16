@@ -10,11 +10,12 @@ export function MobileCTA() {
 
   useEffect(() => {
     const onScroll = () => {
-      const contact = document.getElementById("contact");
-      const inContact = contact
-        ? contact.getBoundingClientRect().top < window.innerHeight && contact.getBoundingClientRect().bottom > 0
-        : false;
-      setVisible(window.scrollY > window.innerHeight * 0.6 && !inContact);
+      // Never cover a form someone is filling in, or the quote section itself.
+      const busy = [...document.querySelectorAll("#contact, main form, main .sc-card")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      });
+      setVisible(window.scrollY > window.innerHeight * 0.6 && !busy);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

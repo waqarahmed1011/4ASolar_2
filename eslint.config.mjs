@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party 3D decoder and other checkouts, not this site's code.
+    "public/draco/**",
+    ".claude/worktrees/**",
   ]),
 ]);
 

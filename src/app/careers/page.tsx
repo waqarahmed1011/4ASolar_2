@@ -85,7 +85,7 @@ export default function CareersPage() {
     description: `<p>${j.summary}</p><ul>${j.duties.map((d) => `<li>${d}</li>`).join("")}</ul>`,
     datePosted: "2026-12-14",
     employmentType: "FULL_TIME",
-    hiringOrganization: { "@type": "Organization", name: SITE.name, sameAs: SITE.url, logo: `${SITE.url}/images/4asolar-logo.png` },
+    hiringOrganization: { "@type": "Organization", name: SITE.name, sameAs: SITE.url, logo: `${SITE.url}/images/4asolar-logo-dark-tagline.png` },
     jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Chicago", addressRegion: "IL", addressCountry: "US" } },
     directApply: true,
   }));

@@ -25,7 +25,7 @@ export default function ReviewPage() {
       <main id="main" style={{ background: "radial-gradient(120% 70% at 0% 0%, #ffffff 0%, #f7f3ee 60%, #efe8e0 100%)", minHeight: "100svh" }}>
         <section style={{ padding: "calc(var(--topbar-h) + 150px) 0 110px" }}>
           <div className="wrap" style={{ maxWidth: 860, textAlign: "center" }}>
-            <Image src="/images/4asolar-logo.png" alt="4A Solar" width={880} height={283} style={{ width: 260, height: "auto", margin: "0 auto" }} />
+            <Image src="/images/4asolar-logo-dark-tagline.png" alt="4A Solar" width={1760} height={537} style={{ width: 260, height: "auto", margin: "0 auto" }} />
             <h1 className="h-display" style={{ color: "#1f1e1e", marginTop: 36 }}>Thank you for going solar<br /><span style={{ color: "#9f908d" }}>with us.</span></h1>
             <p className="lead" style={{ marginTop: 20, maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
               We&apos;re a small, engineer-led team, and reviews from customers like you are how neighbors find us. It takes about a minute.

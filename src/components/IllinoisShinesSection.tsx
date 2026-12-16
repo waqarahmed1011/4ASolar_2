@@ -35,7 +35,7 @@ export function IllinoisShinesSection() {
 
   return (
     <section id="illinois-shines" className="shines" aria-labelledby="shines-heading">
-      <div ref={ref} style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
+      <div ref={ref} className="wrap">
         <div className="shines-top">
           <div style={fadeUp(inView)}>
             <p className="eyebrow" style={{ marginBottom: 16 }}>Illinois Shines participating contractor</p>

@@ -19,7 +19,7 @@ export function MapSection() {
 
   return (
     <section id="service-area" style={{ background: "#eee8e2", padding: "110px 0" }} aria-labelledby="area-heading">
-      <div ref={ref} className="area-grid" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
+      <div ref={ref} className="wrap area-grid">
         <div style={fadeUp(inView)}>
           <p className="eyebrow" style={{ marginBottom: 16 }}>Service area</p>
           <SplitHeading

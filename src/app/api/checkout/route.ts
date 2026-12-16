@@ -1,6 +1,7 @@
 // Starts a Stripe Checkout session and returns its address.
 import { PURPOSES, dollars, toCents } from "@/lib/pay";
 import { rateLimited } from "@/lib/roofGuard";
+import { isLocal } from "@/lib/netlifyForms";
 import { SITE } from "@/lib/site";
 import { MAX_CENTS, MIN_CENTS, createCheckout, paymentsReady } from "@/lib/stripe";
 
@@ -10,7 +11,7 @@ function originOf(request: Request) {
   const site = process.env.SITE_NAME; // set by Netlify
   const preview = Boolean(site) && o.startsWith("https://") && (o === `https://${site}.netlify.app` || o.endsWith(`--${site}.netlify.app`));
   const own = o === SITE.url || o === "https://www.4asolar.com" || o === process.env.URL || preview;
-  const local = process.env.NODE_ENV !== "production" && /^http:\/\/localhost:\d+$/.test(o);
+  const local = isLocal && /^http:\/\/localhost:\d+$/.test(o);
   return own || local ? o : (process.env.URL ?? SITE.url);
 }
 

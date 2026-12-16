@@ -111,10 +111,10 @@ function HeroFull({ mounted }: { mounted: boolean }) {
       <div className="heroA-shade" />
       <div className={`heroA-center ${mounted ? "is-in" : ""}`}>
         <h1 className="sr-only">4A Solar — engineer-led solar installer proudly serving Chicago and surrounding areas. Keep it simple.</h1>
-        {/* Two layers so the tagline can be white on the photo while the mark keeps its colors. */}
+        {/* The same file twice: each copy shows one part, so the navy gets a light edge and the white tagline a dark one. */}
         <div className="heroA-logo">
-          <Image src="/images/4asolar-logo-mark.png" width={880} height={283} alt="4A Solar — Keep It Simple" priority sizes="(max-width: 768px) 86vw, 680px" className="heroA-mark" />
-          <Image src="/images/4asolar-tagline-white.png" width={880} height={283} alt="" priority sizes="(max-width: 768px) 86vw, 680px" className="heroA-tagline" />
+          <Image src="/images/4asolar-logo-white-tagline.png" width={1760} height={537} alt="4A Solar — Keep It Simple" priority sizes="(max-width: 768px) 86vw, 680px" className="heroA-mark" />
+          <Image src="/images/4asolar-logo-white-tagline.png" width={1760} height={537} alt="" priority sizes="(max-width: 768px) 86vw, 680px" className="heroA-tagline" />
         </div>
         <div className="heroA-ctas">
           <Link href="/#contact" className="virya-btn-primary heroA-btn">
@@ -137,9 +137,9 @@ function HeroSplit({ mounted }: { mounted: boolean }) {
     <section className="hero" aria-label="4A Solar — Keep It Simple">
       <div className={`hero-content ${mounted ? "is-in" : ""}`}>
         <Image
-          src="/images/4asolar-logo.png"
-          width={880}
-          height={283}
+          src="/images/4asolar-logo-dark-tagline.png"
+          width={1760}
+          height={537}
           alt="4A Solar — Keep It Simple"
           priority
           sizes="(max-width: 1024px) 86vw, 620px"

@@ -67,7 +67,9 @@ export default function HowSolarWorksPage() {
             { label: "Check your roof", href: "/roof-check", body: "See what solar could produce on your home." },
           ]}
         />
-        <CTABand title="Want to see it on your own roof?" body="A NABCEP-certified engineer will design your system for free, no pressure." />
+        <section style={{ background: "#ffffff", paddingTop: 96 }}>
+          <CTABand title="Want to see it on your own roof?" body="A NABCEP-certified engineer will design your system for free, no pressure." />
+        </section>
         <ContactSection />
       </main>
       <SiteFooter />
