@@ -12,7 +12,7 @@ export default function Page() {
     <RequestPage
       form="removal"
       path="/removal-reinstallation-request"
-      name="Removal & reinstallation"
+      name="Removal & reinstallation request"
       title={["New roof?", "We'll move the panels."]}
       intro="Tell us about your panels and your roofing plans. Complete details and documents help us quote faster."
       ready={[

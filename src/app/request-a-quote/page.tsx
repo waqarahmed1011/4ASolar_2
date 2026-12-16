@@ -12,7 +12,7 @@ export default function Page() {
     <RequestPage
       form="quote"
       path="/request-a-quote"
-      name="Request a quote"
+      name="Solar install request"
       title={["Get a quote", "built on the math."]}
       intro="Answer a few quick questions and attach a recent electric bill if you have one. An engineer reviews every request."
       ready={[

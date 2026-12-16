@@ -48,3 +48,6 @@ next-env.d.ts
 # Local temp files
 temp/
 /public/_tmp
+
+# Internal documents. This repo is public: never commit these.
+/private/

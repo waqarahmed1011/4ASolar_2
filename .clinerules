@@ -658,6 +658,8 @@ These items are flagged — do not invent or use placeholder text for them; wait
 ## Current Site State (Dec 2026 — supersedes the Section Mapping above where they conflict)
 
 - **Navigation (grouped, in this order):** Services ▾ · Get Started ▾ · Company ▾ · Resources ▾ · Contact ▾. Each heading links to its own overview page (`HubPage`). Source of truth: `NAV` in `src/lib/site.ts`.
+- **Contact names:** Solar Install Request · Service Request · EV Charging Request · Removal & Reinstallation Request · Book a Consultation · Make a Payment. Use these on menus, cards and form pages. "Get a Free Quote" buttons stay. Every menu item needs a `description`.
+- **Private documents:** internal documents live in `private/`, which is gitignored because this repo is public. Never commit them.
 - **Reviews:** never use Mohammed Saleem's review or name anywhere on the site (client instruction). All reviews live on `/testimonials/all`; the Testimonials page shows the top 6 Yelp reviews (`TOP_YELP`).
 - **Illinois Shines / Solar for All logos:** always link to https://illinoisshines.com/ and https://www.illinoissfa.com/ wherever they appear.
 - **Contact data:** always import from `SITE` in `src/lib/site.ts`; never hardcode phone/email.

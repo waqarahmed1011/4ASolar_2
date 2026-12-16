@@ -59,7 +59,7 @@ export const GET_STARTED_LINKS: NavLink[] = [
 ];
 
 export const CONTACT_LINKS: NavLink[] = [
-  { label: "Request a Quote", href: "/request-a-quote", description: "Start a home or business project" },
+  { label: "Solar Install Request", href: "/request-a-quote", description: "Start a home or business project" },
   { label: "Service Request", href: "/service-request", description: "Get help with an existing system" },
   { label: "EV Charging Request", href: "/ev-charging-request", description: "Estimate for a home charger" },
   { label: "Removal & Reinstallation Request", href: "/removal-reinstallation-request", description: "Getting a new roof under solar" },
@@ -76,14 +76,14 @@ export const RESOURCE_LINKS: NavLink[] = [
   { label: "About Solar", href: "/about-solar", description: "Solar basics, in plain English" },
   { label: "Solar & Sustainability", href: "/sustainability", description: "Our climate commitment & CO₂ savings" },
   { label: "Guides & Articles", href: "/resources#guides", description: "Net metering, incentives & more" },
-  { label: "How Solar Energy Works", href: "/resources/how-solar-works" },
-  { label: "Going Solar in Illinois", href: "/resources/guide-to-going-solar" },
-  { label: "Know Before You Go Solar", href: "/resources/know-before-you-go-solar" },
-  { label: "Net Metering After 2025", href: "/resources/net-metering" },
-  { label: "Illinois Clean Energy Goals", href: "/resources/illinois-clean-energy-goals" },
-  { label: "Home Solar & Carbon", href: "/resources/solar-and-climate-change" },
-  { label: "Panel Lifespan & Recycling", href: "/resources/solar-panel-lifecycle-recycling" },
-  { label: "Fossil Fuels, Fracking & CO₂", href: "/resources/fossil-fuels-fracking-and-climate" },
+  { label: "Solar Energy Breakdown", href: "/resources/how-solar-works", description: "How sunlight becomes electricity" },
+  { label: "Going Solar in Illinois", href: "/resources/guide-to-going-solar", description: "Your step-by-step guide" },
+  { label: "Know Before You Go Solar", href: "/resources/know-before-you-go-solar", description: "9 things homeowners should know" },
+  { label: "Net Metering After 2025", href: "/resources/net-metering", description: "How bill credits work now" },
+  { label: "Illinois Clean Energy Goals", href: "/resources/illinois-clean-energy-goals", description: "The state's path to 100% clean power" },
+  { label: "Home Solar & Carbon", href: "/resources/solar-and-climate-change", description: "How much CO₂ a home system saves" },
+  { label: "Panel Lifespan & Recycling", href: "/resources/solar-panel-lifecycle-recycling", description: "How panels are made, used and recycled" },
+  { label: "Fossil Fuels, Fracking & CO₂", href: "/resources/fossil-fuels-fracking-and-climate", description: "The real cost of grid power" },
 ];
 
 export const COMPANY_LINKS: NavLink[] = [
@@ -94,8 +94,8 @@ export const COMPANY_LINKS: NavLink[] = [
   { label: "Jobs / Careers", href: "/careers", description: "Join our team" },
   { label: "Service Area", href: "/service-area", description: "Where we work" },
   { label: "Referral Program", href: "/referral-program", description: "Refer a friend and get $500" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Cookie Policy", href: "/cookie-policy" },
+  { label: "Privacy Policy", href: "/privacy-policy", description: "How we handle your information" },
+  { label: "Cookie Policy", href: "/cookie-policy", description: "What we store and your choices" },
 ];
 
 /** @deprecated kept for older imports */

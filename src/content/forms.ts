@@ -120,7 +120,7 @@ const addressFields: Field[] = [
 export const FORMS = {
   quote: {
     name: "quote-request",
-    heading: "Request a quote",
+    heading: "Solar install request",
     blurb: "Answer a few quick questions and attach a recent electric bill if you have one. An engineer reviews every request.",
     subject: "New quote request",
     submit: "Request my quote",
