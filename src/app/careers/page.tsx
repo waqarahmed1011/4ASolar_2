@@ -6,6 +6,7 @@ import { FAQ } from "@/components/page/FAQ";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, faqJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { CAREERS_FAQS } from "@/content/pageFaqs";
 
 export const metadata = pageMetadata({
   title: "Solar Jobs & Careers in Chicago — Second Chance Hiring Welcome",
@@ -74,13 +75,6 @@ const JOBS: Job[] = [
   },
 ];
 
-const FAQS = [
-  { q: "I have a criminal record. Can I still apply?", a: "Yes. 4A Solar is a second-chance employer. A conviction history does not automatically disqualify anyone — we look at each person individually and focus on who you are today and your willingness to learn." },
-  { q: "Why does 4A Solar hire returning citizens?", a: "Illinois' clean energy law (CEJA) and the Illinois Shines Equity Accountability System encourage solar companies to build a workforce that includes equity eligible persons — including returning residents and graduates of state clean jobs training programs. We believe in it: solar is a career that can change lives." },
-  { q: "Do I need experience or a résumé?", a: "No. For the Second Chance Installer Trainee role, we provide paid on-the-job training. If you don't have a résumé, just tell us about yourself in the application." },
-  { q: "What could my career path look like?", a: "Trainees can grow into installer, lead installer and electrical roles, with support toward industry certifications like OSHA 10 and NABCEP PV Associate. Our founder has trained 200+ solar professionals — teaching is in our DNA." },
-];
-
 const positions = JOBS.map((j) => j.title).concat("General application");
 
 export default function CareersPage() {
@@ -101,7 +95,7 @@ export default function CareersPage() {
       {jobPostings.map((jp) => (
         <JsonLd key={jp.title} data={jp} />
       ))}
-      <JsonLd data={faqJsonLd(FAQS)} />
+      <JsonLd data={faqJsonLd(CAREERS_FAQS)} />
       <SiteHeader />
       <main id="main">
         <PageHero
@@ -218,7 +212,7 @@ export default function CareersPage() {
           </div>
         </section>
 
-        <FAQ items={FAQS} title={["Hiring questions,", "answered honestly."]} />
+        <FAQ items={CAREERS_FAQS} title={["Hiring questions,", "answered honestly."]} />
       </main>
       <SiteFooter />
       <style>{`

@@ -7,7 +7,7 @@ const services = [
   "Residential Solar",
   "Commercial Solar",
   "Solar for Non-Profits",
-  "Battery Storage",
+  "Batteries & Energy Storage",
   "EV Chargers",
   "Service & Repairs",
   "Solar Incentives",

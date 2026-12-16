@@ -93,6 +93,7 @@ export const REVIEWS: Review[] = [
   },
   {
     group: "customer",
+    featured: true,
     name: "Karen M.",
     title: "Homeowner · Poway, CA",
     context: "Yelp review",

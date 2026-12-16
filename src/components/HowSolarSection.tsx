@@ -17,11 +17,13 @@ export function HowSolarSection() {
               ]}
             />
             <p id="hs-home-intro" className="lead" style={{ marginTop: 18 }}>
-              Click through each part of a solar system, explained the way Sam teaches it to installers, or play a full day.
+              Click through each part of a solar system, explained the way we teach it to installers, or play a full day.
             </p>
           </div>
           <Link href="/how-solar-works" className="virya-btn-ghost">Open the full guide →</Link>
         </div>
+      </div>
+      <div className="wrap wrap-wide">
         <HowSolarWorks id="how-solar-home" />
       </div>
     </section>

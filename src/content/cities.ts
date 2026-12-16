@@ -129,7 +129,7 @@ export const CITIES: City[] = [
       "Commercial rooftop solar with ROI and depreciation modeling",
       "HOA approvals and documentation for townhome communities",
       "EV charging for workplaces and multi-family properties",
-      "Close to our founder's roots — Sam worked at Motorola in Schaumburg for a decade",
+      "Close to our roots: our founder worked as an engineer at Motorola in Schaumburg for a decade",
     ],
     nearby: ["arlington-heights", "palatine", "elgin", "des-plaines"],
   },

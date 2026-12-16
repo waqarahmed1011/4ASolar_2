@@ -24,6 +24,10 @@ export async function submitNetlifyForm(formName: string, data: FormData): Promi
   return res.ok;
 }
 
+/** Error text for a form that didn't send. Netlify receives forms only on the deployed site, never on localhost. */
+export const notSent = (message: string) =>
+  process.env.NODE_ENV === "development" ? "Nothing is wrong with your answers. Forms only send from the live Netlify site, so they can't be submitted from this local preview." : message;
+
 export function formatBytes(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;

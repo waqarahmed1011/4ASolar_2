@@ -26,7 +26,7 @@ export function MobileCTA() {
       <a href={SITE.phoneHref} style={{ color: "#fff", border: "1px solid rgba(255,255,255,0.25)" }} tabIndex={visible ? 0 : -1}>
         Call us
       </a>
-      <Link href="/#contact" style={{ background: "#FF5938", color: "#fff" }} tabIndex={visible ? 0 : -1}>
+      <Link href="/request-a-quote" style={{ background: "#FF5938", color: "#fff" }} tabIndex={visible ? 0 : -1}>
         Free quote
       </Link>
     </div>

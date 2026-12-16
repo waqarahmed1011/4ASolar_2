@@ -35,11 +35,11 @@ export function ProjectGallery() {
         ))}
       </div>
 
-      <div className="pg-grid">
-        {list.map((p, i) => (
-          <button key={p.slug} type="button" className={`pg-card ${i % 5 === 0 ? "is-wide" : ""}`} onClick={() => { setOpen(p); setImg(0); }} aria-label={`Open case study: ${p.title}`}>
+      <div className="even-3 even-rows">
+        {list.map((p) => (
+          <button key={p.slug} type="button" className="pg-card" onClick={() => { setOpen(p); setImg(0); }} aria-label={`Open case study: ${p.title}`}>
             <span className="pg-img">
-              <Image src={p.images[0]} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 40vw" style={{ objectFit: "cover" }} />
+              <Image src={p.images[0]} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw" style={{ objectFit: "cover" }} />
             </span>
             <span className="pg-body">
               <span className="pg-type">{p.type}</span>
@@ -88,20 +88,17 @@ export function ProjectGallery() {
         .pg-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
         .pg-filter { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(31,30,30,0.14); background: #fff; font-size: 14.5px; color: #1f1e1e; cursor: pointer; transition: all .2s; }
         .pg-filter.is-on { background: #1f1e1e; border-color: #1f1e1e; color: #fff; }
-        .pg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
         .pg-card { text-align: left; padding: 0; border: 1px solid rgba(31,30,30,0.08); background: #fff; border-radius: 22px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform .4s var(--ease-out), box-shadow .4s ease; }
         .pg-card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -20px rgba(15,20,30,0.25); }
-        .pg-card.is-wide { grid-column: span 2; }
         .pg-img { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
-        .pg-card.is-wide .pg-img { aspect-ratio: 16 / 8.2; }
         .pg-img img { transition: transform .9s var(--ease-out); }
         .pg-card:hover .pg-img img { transform: scale(1.05); }
         .pg-rep { position: absolute; left: 12px; top: 12px; z-index: 2; background: rgba(0,0,0,0.55); color: #fff; font-size: 11px; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; }
-        .pg-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 24px; }
+        .pg-body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 24px; }
         .pg-type { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #FF5938; }
         .pg-title { font-size: 21px; color: #1f1e1e; line-height: 1.25; letter-spacing: -0.01em; }
         .pg-client { font-size: 14px; color: #9f908d; }
-        .pg-more { font-size: 14.5px; color: #1f1e1e; margin-top: 8px; }
+        .pg-more { font-size: 14.5px; color: #1f1e1e; margin-top: auto; padding-top: 8px; }
         .pg-modal { position: fixed; inset: 0; z-index: 3000; background: rgba(10,12,16,0.72); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 24px; animation: pgFade .3s ease; overflow-y: auto; }
         @keyframes pgFade { from { opacity: 0; } to { opacity: 1; } }
         .pg-sheet { position: relative; width: min(980px, 100%); background: #fff; border-radius: 26px; overflow: hidden; animation: pgUp .5s var(--ease-out); max-height: calc(100svh - 48px); overflow-y: auto; }
@@ -122,8 +119,7 @@ export function ProjectGallery() {
         .pg-hl li { background: #f5f1ec; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; color: #1f1e1e; }
         .pg-q { margin-top: 28px; padding: 22px 24px; background: #08426E; color: #fff; border-radius: 18px; font-size: 18px; line-height: 1.5; }
         .pg-q cite { display: block; font-style: normal; font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 10px; }
-        @media (max-width: 1100px) { .pg-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 760px) { .pg-grid { grid-template-columns: 1fr; } .pg-card.is-wide { grid-column: auto; } .pg-cols { grid-template-columns: 1fr; gap: 18px; } .pg-thumbs { display: none; } }
+        @media (max-width: 760px) { .pg-cols { grid-template-columns: 1fr; gap: 18px; } .pg-thumbs { display: none; } }
       `}</style>
     </div>
   );

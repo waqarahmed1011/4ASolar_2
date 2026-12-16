@@ -12,6 +12,10 @@ export const metadata = pageMetadata({
 const ROWS = [
   { name: "4a_first_touch", type: "Local storage", purpose: "Remembers how you first found us (landing page, referring site, campaign tags) so it can be included with a form you send.", length: "Until you clear it" },
   { name: "4a_pages", type: "Session storage", purpose: "The pages viewed during this visit, included with a form you send.", length: "Until you close the tab" },
+  { name: "4a-form-*", type: "Local storage", purpose: "Saves your answers in a request form you haven't finished, so you can come back to it. Files you attach are not saved. Deleted when you send the form.", length: "7 days" },
+  { name: "4a-estimate", type: "Local storage", purpose: "Keeps a solar estimate you choose to save, including the address, on your device so you can reopen it.", length: "30 days, or until you delete it" },
+  { name: "4a-chat", type: "Session storage", purpose: "Keeps your chat with our assistant as you move between pages.", length: "Until you close the tab or start over" },
+  { name: "4a-chat-hint", type: "Session storage", purpose: "Remembers that the chat hint was already shown, so it appears once.", length: "Until you close the tab" },
   { name: "4a-hero-variant", type: "Local storage", purpose: "Remembers which homepage banner version you chose to preview.", length: "Until you clear it" },
   { name: "4a-roof-prefill", type: "Session storage", purpose: "Carries an address typed on the homepage to the roof check page. Deleted as soon as it's read.", length: "Moments" },
   { name: "_ga, _ga_*", type: "Cookie (Google Analytics)", purpose: "Counts visits and shows which pages lead to quote requests. Only set if analytics is enabled.", length: "Up to 2 years" },
@@ -26,7 +30,7 @@ export default function CookiePolicyPage() {
       </p>
 
       <h2>What we use</h2>
-      <table>
+      <div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label="Cookie list"><table>
         <thead>
           <tr><th>Name</th><th>Type</th><th>Purpose</th><th>How long</th></tr>
         </thead>
@@ -35,7 +39,7 @@ export default function CookiePolicyPage() {
             <tr key={r.name}><td><code>{r.name}</code></td><td>{r.type}</td><td>{r.purpose}</td><td>{r.length}</td></tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>Third-party services</h2>
       <p>

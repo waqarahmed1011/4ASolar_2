@@ -81,10 +81,12 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
         aria-hidden={scrolled}
       >
         <div className="virya-wrapper flex items-center justify-between gap-4 h-full">
-          <span className="hidden sm:inline">{SITE.areaSummary}</span>
-          <span className="sm:hidden">{SITE.areaShort}</span>
+          <span>
+            {SITE.ownership}
+            <span className="hidden md:inline"> &nbsp;|&nbsp; {SITE.areaSummary.replace(/\.$/, "")}</span>
+          </span>
           <div className="flex items-center gap-5">
-            <a href={SITE.emailHref} className="hidden md:inline hover:text-white transition-colors">
+            <a href={SITE.emailHref} className="hidden lg:inline hover:text-white transition-colors">
               {SITE.email}
             </a>
             <a href={SITE.phoneHref} className="hover:text-white transition-colors">
@@ -113,21 +115,21 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
             />
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-0 xl:gap-1 relative" aria-label="Main navigation">
             {NAV.map((group) =>
               group.children ? (
                 <div
                   key={group.label}
-                  className="relative"
+                  className={`nav-group relative ${group.children.length > 4 ? "has-wide" : ""}`}
                   onMouseEnter={() => enter(group.label)}
                   onMouseLeave={leave}
                 >
-                  <button
-                    type="button"
-                    className={`nav-link ${light ? "is-light" : ""}`}
+                  <Link
+                    href={group.href ?? "/"}
+                    className={`nav-link ${light ? "is-light" : ""} ${isActive(group.href) ? "is-active" : ""}`}
                     aria-expanded={openMenu === group.label}
                     aria-haspopup="true"
-                    onClick={() => setOpenMenu(openMenu === group.label ? null : group.label)}
+                    onClick={() => setOpenMenu(null)}
                     onFocus={() => enter(group.label)}
                   >
                     {group.label}
@@ -139,7 +141,7 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
                         transform: openMenu === group.label ? "rotate(180deg)" : "none",
                       }}
                     />
-                  </button>
+                  </Link>
                   <div
                     className={`nav-dropdown ${openMenu === group.label ? "is-open" : ""} ${
                       group.children.length > 4 ? "is-wide" : ""
@@ -176,17 +178,17 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
             )}
           </nav>
 
-          <div className="hidden xl:flex items-center gap-3 shrink-0">
-            <a href={SITE.phoneHref} className="btn-black btn-sm" aria-label={`Call us at ${SITE.phone}`}>
+          <div className="hidden md:flex items-center gap-3 shrink-0">
+            <a href={SITE.phoneHref} className="btn-black btn-sm nav-call" aria-label={`Call us at ${SITE.phone}`}>
               Call Us
             </a>
-            <Link href="/#contact" className="virya-btn-primary btn-sm">
-              Get a Free Quote
+            <Link href="/request-a-quote" className="virya-btn-primary btn-sm nav-quote">
+              <span><span className="hidden lg:inline">Get a </span>Free Quote</span>
             </Link>
           </div>
 
           <button
-            className="xl:hidden flex items-center justify-center p-2 rounded-full"
+            className="md:hidden flex items-center justify-center p-2 rounded-full"
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation"
             style={{ color: light ? "#ffffff" : "#1f1e1e" }}
@@ -215,22 +217,27 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
           {NAV.map((group, gi) =>
             group.children ? (
               <div key={group.label} className="mobile-group" style={{ transitionDelay: `${0.05 * gi + 0.1}s` }}>
-                <button
-                  type="button"
-                  className="mobile-group-btn"
-                  aria-expanded={mobileGroup === group.label}
-                  onClick={() => setMobileGroup(mobileGroup === group.label ? null : group.label)}
-                >
-                  {group.label}
-                  <ChevronDownIcon
-                    width={20}
-                    height={20}
-                    style={{
-                      transition: "transform 0.25s ease",
-                      transform: mobileGroup === group.label ? "rotate(180deg)" : "none",
-                    }}
-                  />
-                </button>
+                <div className="mobile-group-row">
+                  <Link href={group.href ?? "/"} onClick={() => setMobileOpen(false)} className="mobile-group-btn">
+                    {group.label}
+                  </Link>
+                  <button
+                    type="button"
+                    className="mobile-group-toggle"
+                    aria-expanded={mobileGroup === group.label}
+                    aria-label={`Show ${group.label} pages`}
+                    onClick={() => setMobileGroup(mobileGroup === group.label ? null : group.label)}
+                  >
+                    <ChevronDownIcon
+                      width={20}
+                      height={20}
+                      style={{
+                        transition: "transform 0.25s ease",
+                        transform: mobileGroup === group.label ? "rotate(180deg)" : "none",
+                      }}
+                    />
+                  </button>
+                </div>
                 <div className={`mobile-sub ${mobileGroup === group.label ? "is-open" : ""}`}>
                   <div className="overflow-hidden">
                     {group.children.map((child) => (
@@ -262,7 +269,7 @@ export function SiteHeader({ alwaysScrolled = false }: SiteHeaderProps) {
 
         <div className="pt-6 flex flex-col gap-3">
           <Link
-            href="/#contact"
+            href="/request-a-quote"
             onClick={() => setMobileOpen(false)}
             className="virya-btn-primary justify-center"
           >

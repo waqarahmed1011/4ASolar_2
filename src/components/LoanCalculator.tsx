@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Range } from "@/components/Range";
+import { SavePdfButton } from "@/components/SavePdfButton";
 import Link from "next/link";
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -18,7 +20,7 @@ interface RowProps { label: string; value: number; min: number; max: number; ste
 const Row = ({ label, value, min, max, step, onChange, fmt }: RowProps) => (
   <div className="lc-row">
     <div className="lc-row-top"><label>{label}</label><span>{fmt(value)}</span></div>
-    <input type="range" className="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} aria-label={label} />
+    <Range min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} aria-label={label} />
   </div>
 );
 
@@ -36,6 +38,29 @@ export function LoanCalculator() {
   const diff = savings - pay;
   const totalInterest = pay * term * 12 - financed;
 
+  const pdf = () => ({
+    title: "Your solar loan estimate",
+    figures: [
+      { label: "Loan payment", value: `${money(pay)} a month` },
+      { label: "Estimated bill savings", value: `${money(savings)} a month` },
+      { label: diff >= 0 ? "Ahead each month by" : "Net monthly cost", value: money(Math.abs(diff)) },
+    ],
+    sections: [{
+      title: "Your numbers",
+      rows: [
+        ["System cost you entered", money(cost)],
+        ["Incentives and rebates you entered", money(incentives)],
+        ["Down payment", money(down)],
+        ["Amount financed", money(financed)],
+        ["Interest rate (APR)", `${apr.toFixed(2)}%`],
+        ["Loan term", `${term} years`],
+        ["Total interest", money(Math.max(0, totalInterest))],
+        ["Current monthly electric bill", money(bill)],
+      ] as [string, string][],
+    }],
+    notes: ["You chose the cost, incentives and loan terms above. They are not 4A Solar's prices or a lender's offer.", "Bill savings assume solar covers 85% of your current bill."],
+    file: "4A-Solar-loan-estimate",
+  });
 
   return (
     <div className="lc">
@@ -57,7 +82,8 @@ export function LoanCalculator() {
           <div><p className="lc-k">Total interest</p><p className="lc-v">{money(Math.max(0, totalInterest))}</p></div>
         </div>
         <Link href="/book" className="virya-btn-primary" style={{ marginTop: 26, justifyContent: "center", width: "100%" }}>Get real numbers for my home →</Link>
-        <p className="lc-fine">Illustration only — not a loan offer. Your actual system cost, incentives, rate and terms depend on your project and lender approval.</p>
+        <SavePdfButton make={pdf} tone="dark" />
+        <p className="lc-fine"><strong>This is only an estimate, not an official quote.</strong> It isn&apos;t a loan offer either. Your actual system cost, incentives, rate and terms depend on your project and lender approval.</p>
       </div>
       <style>{`
         .lc { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; border-radius: 28px; overflow: hidden; border: 1px solid rgba(31,30,30,0.08); background: #fff; box-shadow: 0 30px 80px -40px rgba(15,20,30,0.3); }
@@ -70,7 +96,7 @@ export function LoanCalculator() {
         .lc-big span { font-size: 20px; color: rgba(255,255,255,0.6); margin-left: 4px; }
         .lc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,0.15); }
         .lc-v { font-size: 22px; margin-top: 4px; }
-        .lc-fine { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 14px; line-height: 1.5; }
+        .lc-fine strong { font-weight: 600; color: #fff; } .lc-fine { font-size: 14px; color: rgba(255,255,255,0.78); margin-top: 14px; line-height: 1.5; }
         @media (max-width: 900px) { .lc { grid-template-columns: 1fr; } }
       `}</style>
     </div>

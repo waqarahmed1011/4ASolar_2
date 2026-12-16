@@ -153,24 +153,24 @@ export default function AboutPage() {
                   needs, no pressure, no guesswork.
                 </p>
               </Reveal>
-              <Reveal delay={0.15} className="founder-lists">
-                <div>
-                  <p className="founder-sub">Certifications</p>
-                  <ul className="founder-creds">
-                    {CREDENTIALS.map((c) => <li key={c}>{c}</li>)}
-                  </ul>
-                </div>
-                <div>
-                  <p className="founder-sub">Expertise</p>
-                  <ul className="founder-creds">
-                    {EXPERTISE.map((c) => <li key={c}>{c}</li>)}
-                  </ul>
-                </div>
-              </Reveal>
             </div>
           </div>
-        </section>
 
+          <div className="wrap founder-lists">
+            <Reveal className="founder-box">
+              <h3>Certifications</h3>
+              <ul className="founder-creds is-two">
+                {CREDENTIALS.map((c) => <li key={c}>{c}</li>)}
+              </ul>
+            </Reveal>
+            <Reveal delay={0.08} className="founder-box">
+              <h3>Expertise</h3>
+              <ul className="founder-creds">
+                {EXPERTISE.map((c) => <li key={c}>{c}</li>)}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
 
         <FeatureGrid
           eyebrow="What we stand for"
@@ -218,12 +218,15 @@ export default function AboutPage() {
         .founder-badges a:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(15,20,30,0.45); }
         .founder-badges a:focus-visible { outline: 2px solid #ff5938; outline-offset: 3px; }
         .founder-badges img { background: #fff; border-radius: 10px; padding: 6px; display: block; }
-        .founder-sub { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #9f908d; margin: 22px 0 10px; }
-        .founder-lists { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px 40px; margin-top: 30px; padding-top: 8px; border-top: 1px solid rgba(31,30,30,0.08); }
-        @media (max-width: 640px) { .founder-lists { grid-template-columns: 1fr; } }
-        .founder-creds { display: grid; gap: 8px; }
-        .founder-creds li { font-size: 14.5px; color: #3d3a39; padding-left: 18px; position: relative; }
-        .founder-creds li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #FF5938; }
+        .founder-lists { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; margin-top: 64px; }
+        .founder-box { background: #f8f5f2; border-radius: 24px; padding: clamp(24px, 3vw, 40px); }
+        .founder-box h3 { font-size: clamp(24px, 2vw, 30px); font-weight: 400; letter-spacing: -0.02em; color: #1f1e1e; margin-bottom: 20px; }
+        .founder-creds { display: grid; gap: 12px 32px; align-content: start; }
+        .founder-creds.is-two { display: block; columns: 2; column-gap: 32px; } .founder-creds.is-two li { break-inside: avoid; margin-bottom: 12px; }
+        @media (max-width: 900px) { .founder-lists { grid-template-columns: 1fr; margin-top: 40px; } }
+        @media (max-width: 560px) { .founder-creds.is-two { columns: 1; } }
+        .founder-creds li { font-size: 16px; line-height: 1.45; color: #3d3a39; padding-left: 20px; position: relative; }
+        .founder-creds li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #FF5938; }
         .timeline { display: grid; gap: 0; }
         .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 32px; padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.12); }
         .timeline-year { color: #FF5938; font-size: 15px; letter-spacing: 0.04em; padding-top: 4px; }

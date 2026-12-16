@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SavePdfButton } from "@/components/SavePdfButton";
+import { Range } from "@/components/Range";
+import { BIZ as C, BusinessScene, kwf, type BizPart, type Kind } from "@/components/solar/BusinessScene";
+import { clamp, clock } from "@/components/solar/sceneUtils";
 
 /* ──────────────────────────────────────────────────────────────────────────────
    "Solar for your business" interactive.
@@ -11,13 +15,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
    so the model shows both. Rates and load shapes are illustrative, not a quote.
    ────────────────────────────────────────────────────────────────────────────── */
 
-type Kind = "office" | "warehouse" | "community" | "restaurant";
-
-const KINDS: { id: Kind; label: string; blurb: string }[] = [
-  { id: "office", label: "Office", blurb: "Busy 8 to 6, air conditioning peaks mid-afternoon." },
-  { id: "warehouse", label: "Warehouse", blurb: "Lighting, docks and equipment all shift long." },
-  { id: "community", label: "Church / non-profit", blurb: "Light use by day, programs and events in the evening." },
-  { id: "restaurant", label: "Restaurant", blurb: "Kitchens peak at lunch and again at dinner." },
+/** `maxKw` is about what a typical roof of that kind holds, at roughly 100 sq ft per kW. */
+const KINDS: { id: Kind; label: string; blurb: string; maxKw: number }[] = [
+  { id: "office", label: "Office", blurb: "Busy 8 to 6, air conditioning peaks mid-afternoon.", maxKw: 120 },
+  { id: "warehouse", label: "Warehouse", blurb: "Lighting, docks and equipment all shift long.", maxKw: 200 },
+  { id: "community", label: "Church / non-profit", blurb: "Light use by day, programs and events in the evening.", maxKw: 80 },
+  { id: "restaurant", label: "Restaurant", blurb: "Kitchens peak at lunch and again at dinner.", maxKw: 50 },
 ];
 
 const DEMAND_RATE = 15; // $ per kW of monthly peak demand (illustrative)
@@ -108,137 +111,21 @@ function simulate(kind: Kind, size: number, battery: boolean, chargers: number):
 }
 
 const money = (v: number) => `$${Math.round(v).toLocaleString("en-US")}`;
-const kwf = (v: number) => `${Math.abs(v) < 0.5 ? "0" : Math.round(Math.abs(v))} kW`;
-function clock(t: number) {
-  const h = Math.floor(t) % 24;
-  const m = Math.round((t - Math.floor(t)) * 60) % 60;
-  return `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
-}
-const C = { pv: "#ffb020", ac: "#ff5938", bat: "#22b07d", grid: "#5b7fa6" };
-const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
-/* ── Building scene ───────────────────────────────────────────────────────── */
-function Flow({ d, kw, color, reverse }: { d: string; kw: number; color: string; reverse?: boolean }) {
-  const on = Math.abs(kw) > 0.5;
-  const dur = clamp(40 / Math.max(Math.abs(kw), 4), 0.4, 5);
-  return (
-    <g>
-      <path d={d} className="be-wire" />
-      <path
-        d={d}
-        className={`be-dots ${on ? "is-on" : ""}`}
-        style={{ stroke: color, strokeWidth: 3 + clamp(Math.abs(kw) / 40) * 4, animationDuration: `${dur}s`, animationDirection: reverse ? "reverse" : "normal" }}
-      />
-    </g>
-  );
-}
-
-function Scene({ t, pv, load, grid, dis, soc, chargers, battery, size }: {
-  t: number; pv: number; load: number; grid: number; dis: number; soc: number; chargers: number; battery: boolean; size: number;
-}) {
-  const day = clamp(Math.min(t - 5, 21 - t) / 1.6);
-  const sky = day > 0.5 ? ["#6fb6f2", "#dcefff"] : day > 0 ? ["#f08a5d", "#ffc48a"] : ["#0b1430", "#1d2a52"];
-  const theta = clamp((t - 5.5) / 15) * Math.PI;
-  const sunX = 450 - 420 * Math.cos(theta);
-  const sunY = 330 - 270 * Math.sin(theta);
-  const rows = Math.max(1, Math.min(4, Math.round(size / 40)));
-  const ev = Math.min(chargers, 4);
-  const glow = clamp(pv / 120);
-  return (
-    <svg viewBox="0 0 900 430" className="be-svg" role="img" aria-label={`Business at ${clock(t)}: solar ${kwf(pv)}, building using ${kwf(load)}, ${grid >= 0 ? "drawing " + kwf(grid) + " from" : "sending " + kwf(grid) + " to"} the grid.`}>
-      <defs>
-        <linearGradient id="be-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={sky[0]} />
-          <stop offset="1" stopColor={sky[1]} />
-        </linearGradient>
-        <radialGradient id="be-sun">
-          <stop offset="0" stopColor="#fff7d1" />
-          <stop offset="0.45" stopColor="#ffd25a" />
-          <stop offset="1" stopColor="#ffb020" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="be-panel" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1c3a6b" />
-          <stop offset="1" stopColor="#0a1a33" />
-        </linearGradient>
-      </defs>
-      <rect width="900" height="430" fill="url(#be-sky)" style={{ transition: "fill .6s" }} />
-      {t > 5.5 && t < 20.5 && (
-        <g>
-          <circle cx={sunX} cy={sunY} r={80} fill="url(#be-sun)" opacity={0.5 + glow * 0.5} />
-          <circle cx={sunX} cy={sunY} r={24} fill="#ffd864" />
-        </g>
-      )}
-      {/* skyline silhouette */}
-      <g fill={day > 0.5 ? "#b9d2e8" : "#24304f"} opacity="0.7">
-        <rect x="560" y="210" width="40" height="150" /><rect x="610" y="180" width="30" height="180" /><rect x="650" y="225" width="50" height="135" />
-        <rect x="40" y="230" width="36" height="130" /><rect x="84" y="200" width="28" height="160" />
-      </g>
-      {/* ground + lot */}
-      <rect y="360" width="900" height="70" fill={day > 0.5 ? "#7fae5c" : "#243022"} />
-      <rect x="20" y="360" width="250" height="70" fill={day > 0.5 ? "#9aa1a6" : "#3a3f45"} />
-      {[60, 120, 180, 240].map((x) => <rect key={x} x={x} y="372" width="3" height="46" fill="#fff" opacity="0.6" />)}
-
-      {/* building */}
-      <rect x="280" y="200" width="380" height="160" fill={day > 0.5 ? "#e8e1d8" : "#5c5650"} />
-      <rect x="272" y="192" width="396" height="12" fill={day > 0.5 ? "#cfc6bb" : "#4a453f"} />
-      {Array.from({ length: 3 }).map((_, r) =>
-        Array.from({ length: 7 }).map((__, c) => (
-          <rect key={`${r}-${c}`} x={300 + c * 50} y={218 + r * 40} width="34" height="24" rx="2"
-            fill={load > 40 && day < 0.6 ? "#ffe6a3" : day > 0.5 ? "#8fb4d6" : "#2b3550"} />
-        )),
-      )}
-      <rect x="452" y="322" width="36" height="38" fill="#4a4645" />
-      {/* roof array: ballasted rows */}
-      {Array.from({ length: rows }).map((_, r) =>
-        Array.from({ length: 9 }).map((__, c) => (
-          <g key={`${r}-${c}`} transform={`translate(${292 + c * 41} ${180 - r * 9})`}>
-            <path d="M0 10 L36 10 L32 0 L4 0 Z" fill="url(#be-panel)" stroke="#9fb6d4" strokeWidth="0.6" />
-            <path d="M6 2 L30 2" stroke="#fff" strokeOpacity={glow * 0.6} strokeWidth="1.2" />
-          </g>
-        )),
-      )}
-      {/* inverter */}
-      <rect x="668" y="236" width="36" height="46" rx="4" fill="#f4f1ec" stroke="#1f1e1e" strokeOpacity="0.2" />
-      <circle cx="686" cy="252" r="5" fill={pv > 1 ? "#22b07d" : "#c9c2bc"} />
-      <text x="686" y="296" textAnchor="middle" className="be-lbl">Inverter</text>
-      {/* battery cabinet */}
-      <g opacity={battery ? 1 : 0.25}>
-        <rect x="716" y="290" width="56" height="70" rx="5" fill="#f4f1ec" stroke="#1f1e1e" strokeOpacity="0.2" />
-        <rect x="728" y={300 + 50 * (1 - soc / 100)} width="32" height={50 * (soc / 100)} rx="3" fill={C.bat} opacity="0.85" />
-        <text x="744" y="378" textAnchor="middle" className="be-lbl">{battery ? `Battery ${Math.round(soc)}%` : "No battery"}</text>
-      </g>
-      {/* utility pole */}
-      <rect x="840" y="110" width="7" height="250" fill="#6b4a2f" />
-      <rect x="818" y="118" width="52" height="5" fill="#6b4a2f" />
-      <rect x="826" y="140" width="22" height="26" rx="3" fill="#9aa1a6" />
-      <text x="843" y="100" textAnchor="middle" className="be-lbl be-lbl-sky">ComEd grid</text>
-      {/* EV chargers */}
-      {Array.from({ length: ev }).map((_, i) => (
-        <g key={i} transform={`translate(${40 + i * 60} 330)`}>
-          <rect x="0" y="0" width="12" height="30" rx="2" fill="#f4f1ec" stroke="#1f1e1e" strokeOpacity="0.25" />
-          <rect x="3" y="5" width="6" height="5" fill={evKw(1, t) > 0.5 ? C.bat : "#c9c2bc"} />
-          <g transform="translate(16 32)">
-            <rect x="0" y="0" width="38" height="16" rx="6" fill={["#d94b2b", "#3d6ea5", "#e8e1d8", "#2c2c2c"][i]} />
-            <rect x="6" y="-8" width="24" height="10" rx="4" fill={["#d94b2b", "#3d6ea5", "#e8e1d8", "#2c2c2c"][i]} />
-            <circle cx="8" cy="16" r="4" fill="#1f1e1e" /><circle cx="30" cy="16" r="4" fill="#1f1e1e" />
-          </g>
-        </g>
-      ))}
-      {chargers > 4 && <text x="145" y="318" textAnchor="middle" className="be-lbl be-lbl-sky">+{chargers - 4} more chargers</text>}
-
-      {/* power flows */}
-      <Flow d="M480 176 L686 176 L686 236" kw={pv} color={C.pv} />
-      <Flow d="M668 262 L640 262" kw={pv} color={C.ac} />
-      {battery && <Flow d="M744 290 L744 270 L704 270" kw={dis} color={C.bat} reverse={dis < 0} />}
-      <Flow d="M840 150 Q760 175 668 210" kw={grid} color={grid >= 0 ? C.grid : C.ac} reverse={grid < 0} />
-      {chargers > 0 && <Flow d="M280 340 L250 340 L250 326 L56 326" kw={evKw(chargers, t)} color={C.ac} />}
-    </svg>
-  );
-}
+/** Shown when a numbered part of the drawing is picked. */
+const PARTS: Record<BizPart, { title: string; body: string }> = {
+  panels: { title: "Rooftop array", body: "On flat roofs, panels usually sit in weighted racks, so there are few or no holes in the roof. Rows are spaced so they don't shade each other." },
+  inverter: { title: "Inverters", body: "They turn the panels' DC power into the AC your building runs on, and report production so problems show up early." },
+  switchgear: { title: "Switchgear", body: "The building's main electrical gear. Solar, battery and grid power meet here and feed lights, HVAC, equipment and chargers." },
+  battery: { title: "Battery peak shaving", body: "The battery discharges during your highest-use minutes, so the grid never sees the full spike that sets your demand charge." },
+  meter: { title: "Utility meter", body: "It records two things: the energy you use (kWh) and your highest demand (kW). Solar trims the first, a battery trims the second." },
+  grid: { title: "ComEd grid", body: "The grid covers whatever solar and the battery don't. When the roof makes more than the building needs, the extra flows out for credit." },
+  ev: { title: "EV chargers", body: "Staff and visitors mostly plug in during the morning. Midday solar offsets much of that load, and managed charging keeps it from adding to your peak." },
+};
 
 /* ── Day chart ────────────────────────────────────────────────────────────── */
 function Chart({ d, t, onScrub }: { d: Day; t: number; onScrub: (t: number) => void }) {
-  const W = 640, H = 170, P = { l: 34, r: 8, t: 12, b: 22 };
+  const W = 880, H = 168, P = { l: 46, r: 8, t: 12, b: 22 };
   const max = Math.max(60, Math.ceil((Math.max(...d.load, ...d.pv) * 1.08) / 20) * 20);
   const min = Math.min(0, Math.floor(Math.min(...d.grid) / 20) * 20);
   const x = (v: number) => P.l + (v / 24) * (W - P.l - P.r);
@@ -264,13 +151,12 @@ function Chart({ d, t, onScrub }: { d: Day; t: number; onScrub: (t: number) => v
       {[0, 6, 12, 18, 24].map((h) => (
         <g key={h}>
           <line x1={x(h)} x2={x(h)} y1={P.t} y2={H - P.b} stroke="rgba(31,30,30,0.07)" />
-          <text x={x(h)} y={H - 6} textAnchor="middle" className="be-ct">{h === 0 || h === 24 ? "12a" : h === 12 ? "12p" : h < 12 ? `${h}a` : `${h - 12}p`}</text>
+          <text x={x(h)} y={H - 5} textAnchor={h === 24 ? "end" : "middle"} className="be-ct">{h === 0 || h === 24 ? "12a" : h === 12 ? "12p" : h < 12 ? `${h}a` : `${h - 12}p`}</text>
         </g>
       ))}
       {[0, max / 2, max].map((v) => (
-        <text key={v} x={P.l - 6} y={y(v) + 3} textAnchor="end" className="be-ct">{Math.round(v)}</text>
+        <text key={v} x={P.l - 6} y={y(v) + 3} textAnchor="end" className="be-ct">{Math.round(v)}{v === max && <tspan className="be-unit"> kW</tspan>}</text>
       ))}
-      <text x={4} y={P.t + 2} className="be-ct">kW</text>
       <line x1={P.l} x2={W - P.r} y1={y(0)} y2={y(0)} stroke="rgba(31,30,30,0.2)" />
       <path d={area(d.load)} fill="rgba(107,99,97,0.13)" />
       <path d={line(d.load)} fill="none" stroke="#6b6361" strokeWidth="1.5" strokeDasharray="4 3" />
@@ -292,11 +178,14 @@ function Chart({ d, t, onScrub }: { d: Day; t: number; onScrub: (t: number) => v
 /* ── Main component ───────────────────────────────────────────────────────── */
 export function BusinessEnergy({ id = "business-energy", defaultKind = "office" }: { id?: string; defaultKind?: Kind }) {
   const [kind, setKind] = useState<Kind>(defaultKind);
-  const [size, setSize] = useState(80);
+  const [wanted, setSize] = useState(80);
+  const maxKw = KINDS.find((x) => x.id === kind)?.maxKw ?? 100;
+  const size = Math.min(wanted, maxKw);
   const [battery, setBattery] = useState(true);
   const [chargers, setChargers] = useState(2);
   const [t, setT] = useState(14);
   const [playing, setPlaying] = useState(false);
+  const [part, setPart] = useState<BizPart | null>(null);
   const raf = useRef<number | null>(null);
 
   const d = useMemo(() => simulate(kind, size, battery, chargers), [kind, size, battery, chargers]);
@@ -325,13 +214,51 @@ export function BusinessEnergy({ id = "business-energy", defaultKind = "office" 
   const monthly = Math.max(0, demandSave) + energySave;
   const k = KINDS.find((x) => x.id === kind)!;
 
+  const pdf = () => ({
+    title: "Your business solar estimate",
+    subject: k.label,
+    figures: [
+      { label: "Monthly savings", value: money(monthly) },
+      { label: "Rooftop solar", value: `${size} kW` },
+      { label: "Solar per month", value: `${Math.round(monthlyKwh).toLocaleString("en-US")} kWh` },
+    ],
+    sections: [{
+      title: "Your numbers",
+      rows: [
+        ["Battery", battery ? `${BATT_KW} kW / ${BATT_KWH} kWh` : "None"],
+        ["EV chargers", String(chargers)],
+        ["Billed peak demand", `${Math.round(base.peakBefore)} kW before, ${Math.round(cloudy.peakAfter)} kW after`],
+        ["Demand charge savings", `${money(Math.max(0, demandSave))} a month`],
+        ["Energy savings", `${money(energySave)} a month`],
+      ] as [string, string][],
+    }],
+    notes: [`Assumes $${DEMAND_RATE} per kW of demand and ${Math.round(ENERGY_RATE * 100)} cents per kWh, with a typical load for this kind of building. Solar is averaged over a year.`, "Demand savings count the battery only, since the month's peak can fall on a cloudy day. Savings are before the cost of the system."],
+    file: "4A-Solar-business-estimate",
+  });
+
   return (
     <div className="be" id={id}>
       <div className="be-stage">
         <div className="be-left">
           <div className="be-scene">
-            <Scene t={t} pv={d.pv[i]} load={d.load[i]} grid={d.grid[i]} dis={d.dis[i]} soc={d.soc[i]} chargers={chargers} battery={battery} size={size} />
+            <BusinessScene
+              kind={kind} t={t} pv={d.pv[i]} load={d.load[i]} ev={evKw(chargers, t)} grid={d.grid[i]} dis={d.dis[i]} soc={d.soc[i]}
+              chargers={chargers} battery={battery} size={size} focus={part} onPick={(p) => setPart((cur) => (cur === p ? null : p))}
+            />
             <div className="be-clock" aria-hidden="true">{clock(t)}</div>
+            {part && (
+              <div className="be-info" role="status">
+                <button type="button" onClick={() => setPart(null)} aria-label="Close">×</button>
+                <strong>{PARTS[part].title}</strong>
+                <p>{PARTS[part].body}</p>
+              </div>
+            )}
+            <dl className="be-readout">
+              <div><dt>Solar</dt><dd style={{ color: "#c98400" }}>{kwf(d.pv[i])}</dd></div>
+              <div><dt>Building + EV</dt><dd>{kwf(d.load[i])}</dd></div>
+              <div><dt>Battery</dt><dd style={{ color: "#1d8a5f" }}>{battery ? `${Math.round(d.soc[i])}%` : "Off"}{battery && Math.abs(d.dis[i]) > 0.5 && <small> {d.dis[i] > 0 ? "↓" : "↑"} {kwf(d.dis[i])}</small>}</dd></div>
+              <div><dt>{d.grid[i] < -0.5 ? "Sending to grid" : "From grid"}</dt><dd style={{ color: d.grid[i] < -0.5 ? C.ac : C.grid }}>{kwf(d.grid[i])}</dd></div>
+            </dl>
           </div>
           <div className="be-chart-wrap">
             <Chart d={d} t={t} onScrub={(v) => { setPlaying(false); setT(v); }} />
@@ -360,12 +287,12 @@ export function BusinessEnergy({ id = "business-energy", defaultKind = "office" 
           <p className="be-blurb">{k.blurb}</p>
 
           <div className="be-field">
-            <label htmlFor={`${id}-size`}>Rooftop solar <strong>{size} kW</strong></label>
-            <input id={`${id}-size`} type="range" className="range" min={0} max={200} step={10} value={size} onChange={(e) => setSize(Number(e.target.value))} />
+            <label htmlFor={`${id}-size`}>Rooftop solar <small>(up to {maxKw} kW)</small> <strong>{size} kW</strong></label>
+            <Range id={`${id}-size`} min={0} max={maxKw} step={10} value={size} onChange={(e) => setSize(Number(e.target.value))} />
           </div>
           <div className="be-field">
             <label htmlFor={`${id}-ev`}>EV chargers for staff &amp; visitors <strong>{chargers}</strong></label>
-            <input id={`${id}-ev`} type="range" className="range" min={0} max={8} step={1} value={chargers} onChange={(e) => setChargers(Number(e.target.value))} />
+            <Range id={`${id}-ev`} min={0} max={8} step={1} value={chargers} onChange={(e) => setChargers(Number(e.target.value))} />
           </div>
           <label className="be-switch">
             <input type="checkbox" checked={battery} onChange={(e) => setBattery(e.target.checked)} />
@@ -373,7 +300,7 @@ export function BusinessEnergy({ id = "business-energy", defaultKind = "office" 
           </label>
           <div className="be-field">
             <label htmlFor={`${id}-time`}>Time of day <strong>{clock(t)}</strong></label>
-            <input id={`${id}-time`} type="range" className="range" min={0} max={23.75} step={0.25} value={t} onChange={(e) => { setPlaying(false); setT(Number(e.target.value)); }} />
+            <Range id={`${id}-time`} min={0} max={23.75} step={0.25} value={t} onChange={(e) => { setPlaying(false); setT(Number(e.target.value)); }} />
           </div>
 
           <div className="be-results" aria-live="polite">
@@ -392,21 +319,55 @@ export function BusinessEnergy({ id = "business-energy", defaultKind = "office" 
             </div>
           </div>
           <p className="be-fine">
-            Illustrative: ${DEMAND_RATE}/kW demand, {Math.round(ENERGY_RATE * 100)}¢/kWh, solar averaged over a year. Demand savings count the battery only,
+            <strong>This is only an estimate, not an official quote.</strong> It assumes ${DEMAND_RATE}/kW demand, {Math.round(ENERGY_RATE * 100)}¢/kWh, solar averaged over a year. Demand savings count the battery only,
             since the month&apos;s peak can fall on a cloudy day. We model yours from 12 months of ComEd interval data.
           </p>
+          <SavePdfButton make={pdf} tone="light" />
         </div>
       </div>
 
       <style>{`
         .be { --be-r: 24px; }
-        .be-stage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 20px; align-items: stretch; max-width: calc((100svh - 160px) * 1.85); margin-inline: auto; }
+        .be-stage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(360px, 1fr); gap: 20px; align-items: stretch; }
         .be-left { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-        .be-scene { position: relative; border-radius: var(--be-r); overflow: hidden; box-shadow: 0 30px 70px -30px rgba(15,20,30,0.45); }
-        .be-svg { display: block; width: 100%; height: auto; }
+        .be-scene { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; border-radius: var(--be-r); overflow: hidden; background: #0b1430; box-shadow: 0 30px 70px -30px rgba(15,20,30,0.45); }
+        .be-svg { display: block; width: 100%; flex: 1 1 0; min-height: 0; aspect-ratio: 1200 / 560; overflow: visible; }
+        .be-readout { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; }
+        .be-readout > div { padding: 9px 16px; min-width: 0; }
+        .be-readout > div + div { border-left: 1px solid rgba(31,30,30,0.08); }
+        .be-readout dt { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #9f908d; white-space: nowrap; }
+        .be-readout dd { font-size: 19px; color: #1f1e1e; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .be-readout small { font-size: 13px; color: #6b6361; }
+        .be-info { position: absolute; top: 14px; right: 14px; width: min(320px, calc(100% - 28px)); background: rgba(255,255,255,0.97); border-radius: 16px; padding: 14px 40px 14px 16px; box-shadow: 0 18px 40px -18px rgba(15,20,30,0.5); z-index: 1; }
+        .be-info strong { font-weight: 400; font-size: 17px; color: #1f1e1e; }
+        .be-info p { font-size: 14px; line-height: 1.5; color: #4a4645; margin-top: 4px; }
+        .be-info button { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; border: 0; background: transparent; font-size: 22px; line-height: 1; color: #6b6361; cursor: pointer; }
+        .be-part { transition: opacity .4s ease; }
+        .be-part.is-muted { opacity: .4; }
+        .be-tag { cursor: pointer; }
+        .be-tag > rect { fill: rgba(255,255,255,0.94); stroke: rgba(31,30,30,0.12); transition: fill .2s; }
+        .be-tag text { font-size: 14px; fill: #1f1e1e; font-family: inherit; }
+        .be-tag circle { fill: #1f1e1e; }
+        .be-tag .be-tag-nt { fill: #fff; font-size: 12px; }
+        .be-tag.is-active circle, .be-tag:hover circle { fill: #ff5938; }
+        .be-tag:hover > rect, .be-tag:focus-visible > rect { fill: #fff3ef; stroke: #ff5938; }
+        .be-tag:focus { outline: none; }
+        .be-lcd { font-size: 9.5px; fill: #7ff0b8; font-family: ui-monospace, monospace; }
+        .be-soc { font-size: 15px; fill: #1f1e1e; font-weight: 600; font-family: inherit; }
+        .be-sign { font-size: 12px; letter-spacing: .08em; fill: #fff; font-family: inherit; }
+        .be-star { animation: beBlink 3s ease-in-out infinite; }
+        .be-blink { animation: beBlink 1.5s ease-in-out infinite; }
+        @keyframes beBlink { 50% { opacity: .35; } }
+        .be-cloud { animation: beDrift 100s linear infinite; }
+        @keyframes beDrift { from { transform: translateX(-260px); } to { transform: translateX(1300px); } }
+        .be-fan { animation: beSpin 1.2s linear infinite; transform-origin: 886px 185px; }
+        .be-needle { animation: beSpin 2.4s linear infinite; transform-origin: 911px 343px; }
+        @keyframes beSpin { to { transform: rotate(360deg); } }
+        .be-fork { animation: beFork 7s ease-in-out infinite; }
+        @keyframes beFork { 50% { transform: translateX(-14px); } }
+        .be-steam { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 3; stroke-linecap: round; animation: beSteam 2.4s ease-out infinite; }
+        @keyframes beSteam { from { opacity: 0; transform: translateY(8px); } 40% { opacity: .8; } to { opacity: 0; transform: translateY(-12px); } }
         .be-clock { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.9); color: #1f1e1e; border-radius: 999px; padding: 6px 13px; font-size: 14px; font-variant-numeric: tabular-nums; }
-        .be-lbl { font-size: 12px; fill: #1f1e1e; font-family: inherit; }
-        .be-lbl-sky { fill: #1f1e1e; paint-order: stroke; stroke: rgba(255,255,255,0.75); stroke-width: 3px; }
         .be-wire { fill: none; stroke: rgba(40,40,40,0.25); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
         .be-dots { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 16; opacity: 0; transition: opacity .4s; animation: beFlow linear infinite; }
         .be-dots.is-on { opacity: 1; }
@@ -447,8 +408,30 @@ export function BusinessEnergy({ id = "business-energy", defaultKind = "office" 
         .be-total strong { font-size: 34px; color: #1d8a5f; display: block; line-height: 1.1; margin-top: 2px; }
         .be-total em { font-style: normal; font-size: 13px; color: #6b6361; }
         .be-fine { font-size: 12px; color: #9f908d; margin-top: 12px; line-height: 1.5; }
-        @media (max-width: 1100px) { .be-stage { grid-template-columns: 1fr; max-width: none; } }
-        @media (prefers-reduced-motion: reduce) { .be-dots { animation: none; stroke-dasharray: none; } }
+        @media (min-width: 1025px) and (max-height: 820px) {
+          .be-panel { padding: 16px 20px; }
+          .be-kinds { margin-top: 6px; gap: 6px; } .be-kinds button { padding: 6px 12px; font-size: 13px; }
+          .be-blurb { margin-top: 6px; font-size: 13.5px; } .be-field { margin-top: 8px; } .be-switch { margin-top: 10px; }
+          .be-results { margin-top: 10px; padding: 12px 14px; gap: 8px 14px; } .be-total { padding-top: 8px; } .be-total strong { font-size: 27px; }
+          .be-fine { margin-top: 8px; font-size: 11.5px; line-height: 1.4; }
+        }
+        @media (max-width: 1024px) {
+          .be-stage { grid-template-columns: minmax(0, 1fr); }
+          .be-svg { flex: none; height: auto; }
+        }
+        @media (max-width: 640px) {
+          .be-svg { aspect-ratio: 1200 / 760; }
+          .be-readout { grid-template-columns: 1fr 1fr; }
+          .be-readout > div:nth-child(3) { border-left: 0; }
+          .be-readout > div:nth-child(n+3) { border-top: 1px solid rgba(31,30,30,0.08); }
+          .be-tag > rect, .be-tag > text { display: none; }
+          .be-tag-dot { transform: scale(2.7); transform-box: fill-box; transform-origin: center; }
+          .be-ct { font-size: 20px; } .be-unit { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .be-dots { animation: none; stroke-dasharray: none; }
+          .be-star, .be-blink, .be-cloud, .be-fan, .be-needle, .be-fork, .be-steam { animation: none; }
+        }
       `}</style>
     </div>
   );

@@ -87,7 +87,7 @@ export function ProjectsSlider() {
             className="virya-btn-ghost"
             style={{ whiteSpace: "nowrap", marginTop: 8 }}
           >
-            See all reviews →
+            See more reviews →
           </Link>
         </div>
 

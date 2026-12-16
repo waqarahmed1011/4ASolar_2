@@ -1,6 +1,7 @@
 // Content for the service pages. Core copy comes from the client's website content document.
 
 import type { FAQItem } from "@/components/page/FAQ";
+import type { FormKey } from "@/content/forms";
 import type { Feature } from "@/components/page/blocks";
 
 export interface ServicePageData {
@@ -15,6 +16,10 @@ export interface ServicePageData {
   secondary?: { eyebrow?: string; title: [string, string]; paragraphs: string[]; bullets?: string[]; image: string; imageAlt: string };
   stats?: { v: string; l: string }[];
   calculator?: boolean;
+  /** Which request form the page ends with. Defaults to the quote form. */
+  form?: FormKey;
+  /** Show the interactive home walkthrough. */
+  home?: boolean;
   /** Show the interactive business energy model, starting on this building type. */
   business?: "office" | "warehouse" | "community" | "restaurant";
   faqs: FAQItem[];
@@ -32,6 +37,7 @@ const STANDARD_STATS = [
 export const SERVICES: Record<string, ServicePageData> = {
   residential: {
     slug: "residential",
+    home: true,
     navLabel: "Residential Solar",
     metaTitle: "Residential Solar Installation in Chicago & Chicagoland",
     metaDescription:
@@ -65,7 +71,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       items: [
         { title: "Lower electric bills", body: "Generate your own clean power and cut what you buy from ComEd, with savings that grow as utility rates rise." },
         { title: "Increase home value", body: "High-quality, owned solar systems are an upgrade buyers value — and they make your home more energy efficient." },
-        { title: "Engineering, not sales quotas", body: "Sam spent 10 years as a Senior Electrical Engineer at Motorola. Your system is sized on the math, not on a commission." },
+        { title: "Engineering, not sales quotas", body: "Our founder spent 10 years as a Senior Electrical Engineer at Motorola. Your system is sized on the math, not on a commission." },
         { title: "Premium equipment", body: "Tier-one panels, inverters and racking selected for Illinois winters, snow loads and long-term reliability." },
         { title: "Backup-ready", body: "Pair your system with Tesla Powerwall, Enphase or other batteries to keep the lights on during outages." },
         { title: "We stay with you", body: "Monitoring, maintenance and repairs from the same team that designed your system — long after install day." },
@@ -73,7 +79,7 @@ export const SERVICES: Record<string, ServicePageData> = {
     },
     process: [
       { title: "Free consultation", body: "We review your bills, goals and roof — online or at your home. No pressure, no scripts." },
-      { title: "Custom design", body: "Sam engineers a system and plan set sized to your usage, with a clear savings breakdown." },
+      { title: "Custom design", body: "We engineer a system and plan set sized to your usage, with a clear savings breakdown." },
       { title: "Permits & incentives", body: "We handle permits, utility interconnection, Illinois Shines and ComEd rebate paperwork." },
       { title: "Install & power on", body: "A clean, professional install — then we test, commission and walk you through your monitoring app." },
     ],
@@ -214,29 +220,29 @@ export const SERVICES: Record<string, ServicePageData> = {
 
   batteries: {
     slug: "batteries",
-    navLabel: "Battery Storage",
-    metaTitle: "Solar Battery Storage & Backup Power in Chicago",
+    navLabel: "Batteries & Energy Storage",
+    metaTitle: "Batteries and Energy Storage in Chicago",
     metaDescription:
-      "Tesla Powerwall, Enphase and Neo Volta battery storage installed by NABCEP-certified pros. Backup power for outages, self-consumption and time-of-use energy arbitrage.",
+      "Home batteries and commercial energy storage systems, designed by a NABCEP-certified engineer. Tesla Powerwall, Enphase and Neo Volta for backup power, solar self-use and peak shaving.",
     hero: {
-      eyebrow: "Energy storage",
-      title: ["Store your sunshine.", "Keep the lights on."],
+      eyebrow: "Backup power, day and night",
+      title: ["Batteries and", "energy storage."],
       intro:
-        "Advanced solar batteries let you store surplus energy, use it at night or during peak pricing, and keep power flowing during utility outages.",
-      image: "/images/photos/battery-wall.jpg",
-      imageAlt: "Technician wiring a solar energy system",
+        "A battery holds the energy. A storage system decides when to use it. We design both together, so you can run on solar at night, avoid peak prices and keep power flowing during outages.",
+      image: "/images/photos/battery-garage.jpg",
+      imageAlt: "Home batteries and an EV charger on a garage wall, with a car parked outside",
     },
     intro: {
-      title: ["Get the most out of", "every kilowatt-hour."],
+      title: ["The battery is one part.", "The system is the whole."],
       paragraphs: [
-        "At 4A Solar, we're committed to helping you get the most out of your solar energy system. We empower customers to generate and store solar energy — and to take advantage of energy arbitrage using advanced storage batteries.",
-        "With batteries like the Tesla Powerwall, Enphase Encharge, Neo Volta and others, you can store surplus energy generated during the day and use it at night or during peak demand and time-of-use (TOU) periods, maximizing your solar investment and enhancing your energy security.",
+        "A battery stores electricity. An energy storage system is everything that makes it useful: the battery, the inverter that charges and discharges it, the backup switch that separates you from the grid in an outage, and the software that decides when to save power and when to use it.",
+        "We work with batteries like the Tesla Powerwall, Enphase Encharge and Neo Volta, and design the rest of the system around them. Store surplus solar during the day, then use it at night, during peak demand or in time-of-use (TOU) periods.",
       ],
       image: "/images/photos/battery-exterior.jpg",
       imageAlt: "Home with lights on at night",
     },
     features: {
-      eyebrow: "Three ways batteries pay off",
+      eyebrow: "What energy storage does for you",
       title: ["Backup. Savings.", "Independence."],
       columns: 3,
       items: [
@@ -266,17 +272,19 @@ export const SERVICES: Record<string, ServicePageData> = {
       { title: "Monitor", body: "Track charge, backup and savings from your phone." },
     ],
     faqs: [
+      { q: "What's the difference between a battery and an energy storage system?", a: "The battery is the part that holds electricity. An energy storage system also includes the inverter, the backup switch, the safety equipment and the software that controls charging. Some products combine most of this in one unit; others use separate parts. We design and install the full system." },
       { q: "How long will a battery power my home during an outage?", a: "It depends on battery capacity and what you power. Backing up essential loads (fridge, lights, furnace fan, Wi-Fi) can last many hours to days, especially with solar recharging during the day. We size storage to your priorities." },
       { q: "Can I add a battery to my existing solar system?", a: "Usually, yes. We can integrate batteries with most existing systems, sometimes with an inverter or panel upgrade. We'll assess compatibility on a site visit." },
       { q: "Whole-home or partial backup — which do I need?", a: "Partial (essential-load) backup is more affordable and covers what matters most. Whole-home backup may require multiple batteries. We'll walk through both options." },
       { q: "Are there rebates for batteries in Illinois?", a: "ComEd has offered storage rebates for eligible systems, typically requiring participation in a time-based rate or demand response program. Programs change, so we'll confirm current availability for your project." },
     ],
     related: ["residential", "commercial", "maintenance"],
-    cta: { title: "Never sit in the dark again.", body: "Get a free battery storage consultation." },
+    cta: { title: "Never sit in the dark again.", body: "Get a free battery and energy storage consultation." },
   },
 
   "ev-chargers": {
     slug: "ev-chargers",
+    form: "ev",
     navLabel: "EV Chargers",
     metaTitle: "EV Charger Installation — Home & Commercial Chargers as a Service",
     metaDescription:
@@ -296,8 +304,8 @@ export const SERVICES: Record<string, ServicePageData> = {
         "Residential EV charger installations are customized to your home's needs. Our trained professionals ensure a seamless installation so you can charge quickly and efficiently right from your driveway or garage — and pair it with solar to charge on clean, home-grown energy.",
       ],
       bullets: ["Level 2 home chargers", "Panel capacity checks and upgrades", "Solar + EV integrated designs", "Commercial and multi-unit charging"],
-      image: "/images/photos/ev-wall-chargers.jpg",
-      imageAlt: "Three wall-mounted Level 2 EV chargers with an electric car plugged in",
+      image: "/images/photos/ev-wood-wall.jpg",
+      imageAlt: "White electric car plugged into a black wall-mounted charger on a wood-slat wall",
     },
     features: {
       eyebrow: "Commercial EV chargers as a service",
@@ -327,6 +335,7 @@ export const SERVICES: Record<string, ServicePageData> = {
 
   maintenance: {
     slug: "maintenance",
+    form: "service",
     navLabel: "Maintenance Service",
     metaTitle: "Solar Maintenance, Inspections, Cleaning & Upgrades",
     metaDescription:
@@ -378,6 +387,7 @@ export const SERVICES: Record<string, ServicePageData> = {
 
   "solar-panel-repair": {
     slug: "solar-panel-repair",
+    form: "service",
     navLabel: "Solar Panel Repair",
     metaTitle: "Solar Panel & Inverter Repair — Any Brand, Any Installer",
     metaDescription:
@@ -432,6 +442,7 @@ export const SERVICES: Record<string, ServicePageData> = {
 
   "roof-repair": {
     slug: "roof-repair",
+    form: "service",
     navLabel: "Roof Repair",
     metaTitle: "Roof Repair & Solar Panel Remove-and-Reinstall",
     metaDescription:
@@ -478,8 +489,67 @@ export const SERVICES: Record<string, ServicePageData> = {
       { q: "How long will my system be offline?", a: "We schedule removal and reinstallation as close together as possible. In most cases downtime is limited to the roofing window itself." },
       { q: "Can you fix a leak around my solar panels?", a: "Yes. Leaks around mounts usually come from failed flashing or sealant. We diagnose the source and repair it properly." },
     ],
-    related: ["solar-panel-repair", "maintenance", "residential"],
+    related: ["removal-reinstallation", "solar-panel-repair", "maintenance"],
     cta: { title: "Roof work coming up?", body: "Talk to the team that understands both your roof and your solar." },
+  },
+  "removal-reinstallation": {
+    slug: "removal-reinstallation",
+    form: "removal",
+    navLabel: "Removal & Reinstallation",
+    metaTitle: "Solar Panel Removal & Reinstallation in Chicago",
+    metaDescription:
+      "Getting a new roof under your solar panels? 4A Solar removes your system, coordinates with your roofer, reinstalls it and tests it. Serving Chicago and surrounding areas.",
+    hero: {
+      eyebrow: "Removal & reinstallation",
+      title: ["New roof coming?", "We'll handle the panels."],
+      intro: "We take your solar system down, work around your roofer's schedule, then put it back and test it.",
+      image: "/images/photos/crew-three-installers.jpg",
+      imageAlt: "Installers lifting a solar panel onto a shingle roof",
+    },
+    intro: {
+      title: ["Your roof gets replaced.", "Your solar keeps going."],
+      paragraphs: [
+        "Panels and racking have to come off before a roof can be replaced. That's electrical work as much as roofing work, so it should be done by people who understand both.",
+        "We disconnect and remove the system, protect the equipment while your roofer works, and reinstall it once the new roof is on. If someone else installed your panels, or they're already down, we can still help.",
+      ],
+      bullets: ["Systems from any installer", "Scheduled around your roofer", "New flashing and sealing at the mounts", "Full system test before we leave"],
+      image: "/images/photos/installer-close.jpg",
+      imageAlt: "Installer fastening a solar panel on a roof",
+    },
+    features: {
+      eyebrow: "When you need it",
+      title: ["Four common reasons", "panels come down."],
+      columns: 4,
+      items: [
+        { title: "A new roof", body: "Shingles are worn out, and the panels have to come off before the old roof does." },
+        { title: "Storm damage", body: "Hail or wind has damaged the roof and an insurance repair is being scheduled." },
+        { title: "A leak under the array", body: "Water is getting in below the panels, where nobody can reach it with them in place." },
+        { title: "Panels already down", body: "Another crew removed your system and you need someone to put it back correctly." },
+      ],
+    },
+    process: [
+      { title: "Document", body: "We photograph and test the system, so we know how it was running before anything moves." },
+      { title: "Remove", body: "We shut the system down safely, then take off and protect the panels and racking." },
+      { title: "Roof", body: "Your roofer replaces the roof. We stay in touch so reinstallation follows closely." },
+      { title: "Reinstall & test", body: "We mount, flash, rewire and test, and confirm the system is producing." },
+    ],
+    secondary: {
+      eyebrow: "Plan ahead",
+      title: ["Good things to have", "when you contact us."],
+      paragraphs: ["None of this is required, but it helps us quote faster and more accurately."],
+      bullets: ["The number of panels on your roof", "Your original solar plans or contract", "Your roofer's name and expected dates", "Photos of the roof, panels and inverter"],
+      image: "/images/photos/roof-crew.jpg",
+      imageAlt: "Two roofers working on a shingle roof",
+    },
+    faqs: [
+      { q: "Do my panels really need to come off for a new roof?", a: "Yes. Panels and racking cover the shingles and are fastened through them, so they need to come off for a full roof replacement." },
+      { q: "Can you work on a system you didn't install?", a: "Yes. We remove and reinstall systems from other installers. Original plans and photos help, and we'll work from the site if you don't have them." },
+      { q: "How long will my system be off?", a: "That depends mostly on the roofing schedule. We plan removal and reinstallation as close to your roofer's dates as we can to keep downtime short." },
+      { q: "Can I upgrade while the panels are down?", a: "Often, yes. It's a good time to look at aging equipment, or to get ready for a battery or EV charger. Ask when you send your request." },
+      { q: "What if I don't have a roofer yet?", a: "Choose \"No\" on the form and we'll talk it through. We also handle roof repairs ourselves." },
+    ],
+    related: ["roof-repair", "solar-panel-repair", "maintenance"],
+    cta: { title: "Have a roofing date in mind?", body: "The earlier we know, the easier it is to line up both crews." },
   },
 };
 
@@ -487,10 +557,11 @@ export const SERVICE_SUMMARIES: Record<string, { label: string; href: string; bo
   residential: { label: "Residential Solar", href: "/residential", body: "Custom home systems sized on the math." },
   commercial: { label: "Commercial Solar", href: "/commercial", body: "Lower operating costs with measurable ROI." },
   "non-profits": { label: "Non-Profits", href: "/non-profits", body: "Mission-aligned energy and funding pathways." },
-  batteries: { label: "Battery Storage", href: "/batteries", body: "Backup power, self-consumption and arbitrage." },
+  batteries: { label: "Batteries & Energy Storage", href: "/batteries", body: "Backup power, solar at night and lower peak costs." },
   "ev-chargers": { label: "EV Chargers", href: "/ev-chargers", body: "Home and commercial charging solutions." },
   maintenance: { label: "Maintenance Service", href: "/maintenance", body: "Inspections, cleaning and upgrades." },
   "solar-panel-repair": { label: "Solar Panel Repair", href: "/solar-panel-repair", body: "Diagnostics and repairs for any brand." },
-  "roof-repair": { label: "Roof Repair", href: "/roof-repair", body: "Roofing and solar remove-and-reinstall." },
+  "roof-repair": { label: "Roof Repair", href: "/roof-repair", body: "Leaks, storm damage and solar-ready roofs." },
+  "removal-reinstallation": { label: "Removal & Reinstallation", href: "/removal-reinstallation", body: "Panels off and back on around your new roof." },
   "solar-incentives": { label: "Solar Incentives", href: "/solar-incentives", body: "Illinois Shines, ComEd rebates and more." },
 };

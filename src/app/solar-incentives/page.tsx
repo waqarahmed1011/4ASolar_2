@@ -8,6 +8,7 @@ import { FAQ } from "@/components/page/FAQ";
 import { PageHero, FeatureGrid, CTABand, TrustStrip } from "@/components/page/blocks";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { INCENTIVE_FAQS } from "@/content/pageFaqs";
 
 export const metadata = pageMetadata({
   title: "Illinois Solar Incentives 2026 — Illinois Shines, ComEd Rebates & Tax Credits",
@@ -54,17 +55,10 @@ const PROGRAMS = [
   },
 ];
 
-const FAQS = [
-  { q: "Can homeowners still get the 30% federal solar tax credit?", a: "No. The federal residential clean energy credit (Section 25D) ended for homeowner-owned systems with installation completed after December 31, 2025. Illinois Shines REC payments and ComEd rebates are still available and can meaningfully reduce your net cost." },
-  { q: "How do Illinois Shines payments work?", a: "Your solar system earns one REC for every megawatt-hour it produces. Through Illinois Shines, utilities buy those RECs under a multi-year contract. The payment flows through your approved vendor and is commonly passed to you as an upfront incentive or price reduction." },
-  { q: "What changed with ComEd net metering in 2025?", a: "Systems interconnected before January 1, 2025 kept full retail net metering. Newer systems receive credits for the supply portion of exported electricity, plus access to ComEd's distributed generation rebate. That makes right-sizing and battery storage more important than ever." },
-  { q: "Do incentives ever change?", a: "Yes — often. Program capacity, prices and rules are updated regularly. We track the latest Illinois Power Agency and ComEd updates and will show you exactly what's available at the time of your project. This page is educational and not tax advice." },
-];
-
 export default function SolarIncentivesPage() {
   return (
     <>
-      <JsonLd data={faqJsonLd(FAQS)} />
+      <JsonLd data={faqJsonLd(INCENTIVE_FAQS)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Solar Incentives", path: "/solar-incentives" }])} />
       <SiteHeader />
       <main id="main">
@@ -148,7 +142,7 @@ export default function SolarIncentivesPage() {
         <section style={{ background: "#ffffff", padding: "96px 0 0" }}>
           <SavingsCalculator compact />
         </section>
-        <FAQ items={FAQS} />
+        <FAQ items={INCENTIVE_FAQS} />
         <CTABand title="Find out what you qualify for." body="Free incentive review and savings estimate — no obligation." />
         <ContactSection />
       </main>

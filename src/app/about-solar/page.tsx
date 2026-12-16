@@ -9,6 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { ARTICLES } from "@/content/articles";
 import { HowSolarWorks } from "@/components/solar/HowSolarWorks";
+import { SOLAR_MYTHS } from "@/content/pageFaqs";
 
 export const metadata = pageMetadata({
   title: "About Solar — How It Works, Benefits & Myths for Illinois",
@@ -18,18 +19,10 @@ export const metadata = pageMetadata({
   image: "/images/photos/brick-home-solar.jpg",
 });
 
-const MYTHS = [
-  { q: "Myth: Solar doesn't work in Chicago.", a: "Fact: Germany — far cloudier than Illinois — is a world leader in solar. Panels run on light, not heat, and work more efficiently in cold weather. Chicagoland gets plenty of sun for solar to pay off." },
-  { q: "Myth: Snow ruins solar panels.", a: "Fact: Panels are rated for heavy snow loads. Snow usually slides off tilted panels quickly, and winter is only a small share of annual production anyway." },
-  { q: "Myth: Solar panels damage your roof.", a: "Fact: Properly flashed mounts protect your roof, and panels shade it from UV and weather. Our team is skilled in both roofing and solar, so penetrations are done right." },
-  { q: "Myth: Solar requires a lot of maintenance.", a: "Fact: Solar has no moving parts. Occasional inspections and cleaning keep it at peak output — and monitoring alerts you if anything changes." },
-  { q: "Myth: Bigger is always better.", a: "Fact: Since 2025, ComEd credits exports at the supply rate, so oversizing wastes money. The right size, based on your real usage, delivers the best return." },
-];
-
 export default function AboutSolarPage() {
   return (
     <>
-      <JsonLd data={faqJsonLd(MYTHS)} />
+      <JsonLd data={faqJsonLd(SOLAR_MYTHS)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Solar", path: "/about-solar" }])} />
       <SiteHeader />
       <main id="main">
@@ -58,6 +51,8 @@ export default function AboutSolarPage() {
           <div className="wrap">
             <p className="eyebrow" style={{ marginBottom: 16 }}>Step by step</p>
             <h2 className="h-section" style={{ marginBottom: 32 }}>Click through a <span style={{ color: "#9f908d" }}>solar-powered home.</span></h2>
+          </div>
+          <div className="wrap wrap-wide">
             <HowSolarWorks id="how-solar-about" />
           </div>
         </section>
@@ -85,7 +80,7 @@ export default function AboutSolarPage() {
         <section style={{ background: "#ffffff", padding: "96px 0 0" }}>
           <SavingsCalculator compact />
         </section>
-        <FAQ items={MYTHS} title={["Solar myths,", "busted."]} background="#eee8e2" id="myths" />
+        <FAQ items={SOLAR_MYTHS} title={["Solar myths,", "busted."]} background="#eee8e2" id="myths" />
         <section className="section" style={{ background: "#ffffff" }}>
           <div className="wrap">
             <h2 className="h-section" style={{ color: "#1f1e1e", marginBottom: 32 }}>Keep learning<span style={{ color: "#9f908d" }}>.</span></h2>

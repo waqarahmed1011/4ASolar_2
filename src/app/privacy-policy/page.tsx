@@ -20,11 +20,28 @@ export default function PrivacyPolicyPage() {
 
       <h2>Information you give us</h2>
       <ul>
-        <li><strong>Quote and contact requests:</strong> your name, email, phone number, address or city, the service you&apos;re interested in, your message, and any files you upload (for example utility bills, photos or roof plans).</li>
+        <li><strong>Quote, service, EV charging and removal requests:</strong> your name, email, phone number, address, details about your project or system, your message, and any files you upload (for example utility bills, photos or roof plans).</li>
+        <li><strong>Referrals:</strong> your contact details, and the name, contact details and address of the person you refer. We use theirs only to contact them about solar, and to send your reward.</li>
         <li><strong>Consultation bookings:</strong> your contact details, preferred date and time, and for site visits the site address.</li>
-        <li><strong>Roof check:</strong> the address you enter. We use it to look up sunlight and roof data. It is only saved and sent to us if you ask for a detailed report.</li>
+        <li><strong>Roof check:</strong> the address you enter, and your bill, utility and goal. We use the address to look up sunlight and roof data. Your answers are only sent to us if you ask us to review your estimate. If you choose to save an estimate, it stays on your device.</li>
         <li><strong>Job applications:</strong> your contact details, experience, and the résumé or certificates you upload.</li>
       </ul>
+
+      <h2 id="chat" style={{ scrollMarginTop: 130 }}>Chat assistant</h2>
+      <p>
+        Our chat is answered by AI, not a person. When it&apos;s switched on, the questions you type and recent messages in the
+        same chat go to OpenRouter and the company running the AI model, such as NVIDIA. They may keep messages and use them to
+        improve their services. We remove email addresses, phone numbers and card numbers we recognize before sending, but please
+        don&apos;t type personal, health or payment details. We don&apos;t save chats on our side. The chat stays in your browser
+        until you close the tab or start over.
+      </p>
+
+      <h2>Online payments</h2>
+      <p>
+        Payments are handled by Stripe. We send Stripe your name, email, amount and invoice or project number. You enter your card
+        or bank details on Stripe&apos;s page, and we never see the full number. Stripe handles those details under its own{" "}
+        <a href="https://stripe.com/privacy">privacy policy</a>. We keep a record of the payment for our accounts.
+      </p>
 
       <h2>Information collected automatically</h2>
       <p>
@@ -47,8 +64,8 @@ export default function PrivacyPolicyPage() {
       <h2>Who we share it with</h2>
       <p>We share information only as needed to do the work you asked for, with:</p>
       <ul>
-        <li><strong>Service providers</strong> that run our website and forms (Netlify) and analytics (Google Analytics, if enabled)</li>
-        <li><strong>Address and solar data services</strong> used by the roof check: the U.S. Census Bureau geocoder, OpenStreetMap Nominatim, the National Renewable Energy Laboratory (NREL), and Google Maps Platform when enabled. They receive the address or map coordinates only.</li>
+        <li><strong>Service providers</strong> that run our website and forms (Netlify), payments (Stripe), the chat assistant (OpenRouter and its AI model providers) and analytics (Google Analytics, if enabled)</li>
+        <li><strong>Address and solar data services</strong> used by the roof check: the U.S. Census Bureau geocoder, OpenStreetMap Nominatim, the U.S. Geological Survey (aerial photos), the National Renewable Energy Laboratory (NREL), and Google Maps Platform when enabled. They receive the address or map coordinates only.</li>
         <li><strong>Utilities, permitting offices, incentive programs and financing partners</strong>, when your project requires it and you&apos;ve asked us to proceed</li>
         <li><strong>Authorities</strong>, when the law requires it</li>
       </ul>

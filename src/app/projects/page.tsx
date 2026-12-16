@@ -7,7 +7,7 @@ import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Solar Projects & Case Studies",
-  description: "Residential, commercial, off-grid and utility-scale solar projects designed and installed by 4A Solar founder Sam Syed — with the challenge, solution and result for each.",
+  description: "Residential, commercial, off-grid and utility-scale solar projects designed and installed by the team behind 4A Solar, with the challenge, solution and result for each.",
   path: "/projects",
   image: "/images/photos/aerial-home-pool.jpg",
 });

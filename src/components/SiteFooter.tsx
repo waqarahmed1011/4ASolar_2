@@ -23,7 +23,9 @@ const COMPANY = [
   { label: "Jobs / Careers", href: "/careers" },
   { label: "Service Area", href: "/service-area" },
   { label: "Book a Consultation", href: "/book" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Referral Program", href: "/referral-program" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "Make a Payment", href: "/pay" },
 ];
 
 const ICONS = { LinkedIn: LinkedInIcon, YouTube: YouTubeIcon, Instagram: InstagramIcon, Yelp: YelpIcon } as const;
@@ -67,7 +69,7 @@ export function SiteFooter() {
               A free, no-pressure consultation with a NABCEP-certified engineer. We size your system on the math — never on a sales quota.
             </p>
             <div style={{ display: "flex", gap: 12, marginTop: 30, flexWrap: "wrap" }}>
-              <Link href="/#contact" className="virya-btn-primary">
+              <Link href="/request-a-quote" className="virya-btn-primary">
                 Get a Free Quote →
               </Link>
               <a href={SITE.phoneHref} className="virya-btn-outline">

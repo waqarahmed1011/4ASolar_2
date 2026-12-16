@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FileDrop } from "@/components/FileDrop";
-import { submitNetlifyForm } from "@/lib/netlifyForms";
+import { notSent, submitNetlifyForm } from "@/lib/netlifyForms";
 import { SITE } from "@/lib/site";
 
 interface CareersFormProps {
@@ -85,7 +85,7 @@ export function CareersForm({ positions }: CareersFormProps) {
       />
       {err && <p style={{ color: "#FF5938", fontSize: 14 }}>{err}</p>}
       {status === "error" && (
-        <p style={{ color: "#FF5938", fontSize: 14 }}>Something went wrong. Please email {SITE.email} or call {SITE.phone}.</p>
+        <p style={{ color: "#FF5938", fontSize: 14 }}>{notSent(`Something went wrong. Please email ${SITE.email} or call ${SITE.phone}.`)}</p>
       )}
       <button type="submit" className="virya-btn-primary" style={{ justifyContent: "center" }} disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Submit application →"}

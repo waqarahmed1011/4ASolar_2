@@ -36,7 +36,7 @@ export const ARTICLES: Article[] = [
     readMins: 6,
     sections: [
       { h: "1. Free consultation", p: ["We start with your goals and 12 months of electric bills. We'll look at your roof using satellite imagery, then visit to confirm measurements, roof condition, shading and your electrical panel."] },
-      { h: "2. Engineering & design", p: ["Sam designs a system sized to your real usage — not the biggest system that fits on your roof. You'll see expected production, savings, and how incentives apply before you decide anything."] },
+      { h: "2. Engineering & design", p: ["Our engineers design a system sized to your real usage — not the biggest system that fits on your roof. You'll see expected production, savings, and how incentives apply before you decide anything."] },
       { h: "3. Incentives & paperwork", p: ["We prepare the Illinois Shines REC application, ComEd rebate and interconnection requests, and local building permits, including complete solar plan sets."] },
       { h: "4. Installation", p: ["Most residential installations take one to three days. Our crew mounts the racking and panels, installs the inverter or microinverters, and makes the electrical connections — keeping your property clean as we go."] },
       { h: "5. Inspection & permission to operate", p: ["After the local inspection, ComEd approves the interconnection (Permission to Operate). We commission the system, set up your monitoring app and walk you through it."] },
@@ -119,6 +119,26 @@ export const ARTICLES: Article[] = [
       { h: "What fracking is", p: ["Much of America's natural gas comes from hydraulic fracturing, or fracking: drilling into shale rock and pumping in water, sand and chemicals at high pressure to crack the rock and release gas."], list: ["Large water use: a single well can require millions of gallons", "Wastewater: fluid that returns to the surface contains salts, chemicals and naturally occurring radioactive material, and must be disposed of", "Earthquakes: the U.S. Geological Survey links injecting this wastewater deep underground to increased earthquakes in some regions", "Methane leaks and local air pollution around well sites"] },
       { h: "The fuel cycle never ends", p: ["Fossil-fuel power plants have to keep mining, drilling and burning for as long as they run, and their fuel costs swing with global markets. Your electric bill carries that volatility."] },
       { h: "Stepping off it with solar", p: ["Solar panels burn nothing. Once they're on your roof they produce electricity with no fuel, no combustion, no water and no emissions for 25 years or more. A typical 8 kW Chicagoland system avoids roughly 6.7 tons of CO₂ a year, and pairing it with a battery and an EV shifts even more of your life away from fossil fuels."] },
+    ],
+  },
+  {
+    slug: "know-before-you-go-solar",
+    tag: "Guide",
+    title: "Know Before You Go Solar: 9 Things Illinois Homeowners Should Know",
+    description:
+      "What to check before you sign a solar contract in Illinois: your roof, your real usage, net metering, incentives, loans, leases and the questions to ask any installer.",
+    image: "/images/photos/tile-roof-home.jpg",
+    readMins: 5,
+    sections: [
+      { h: "1. Your roof comes first", p: ["Solar panels last 25 years or more. If your roof has less than 10 to 15 years left, plan the roof work first. Taking panels off and putting them back later costs extra."] },
+      { h: "2. Bigger isn't always better", p: ["A system should match the electricity you use. In Illinois, power you send to the grid earns less than power you use at home, so extra panels take longer to pay off. Ask for a design based on 12 months of bills."] },
+      { h: "3. Net metering changed in 2025", p: ["ComEd customers who connected after January 1, 2025 get credits for the supply part of their rate, not delivery. If a quote still assumes full credit for every kilowatt-hour, its savings are too high."] },
+      { h: "4. The federal tax credit for homeowners has ended", p: ["The 30% credit for home systems you own covered installations finished by December 31, 2025. If a newer quote still subtracts it, ask why."] },
+      { h: "5. Illinois incentives are still available", p: ["Illinois Shines pays for the renewable energy credits your system earns, and ComEd offers a rebate based on system size. Ask how much of the Illinois Shines payment comes to you, and get it in writing."] },
+      { h: "6. A low monthly payment can cost more", p: ["Compare the total you'll pay, not just the monthly amount. Check the interest rate, any dealer fee added to the loan, and whether the payment goes up later."] },
+      { h: "7. With a lease, you don't own the system", p: ["A lease can mean no upfront cost, but the owner keeps the incentives. Check how much the payment rises each year and what happens if you sell your home."] },
+      { h: "8. Solar alone won't keep the lights on", p: ["Most solar systems shut off in a power outage to protect line workers. If backup matters to you, ask for a battery and which circuits it would run."] },
+      { h: "9. Check who does the work", p: ["Before you sign, ask:"], list: ["Are you NABCEP certified, and who designs my system?", "Does your own crew install it?", "Who handles permits, ComEd and Illinois Shines paperwork?", "Who do I call if something stops working in year five?"] },
     ],
   },
 ];

@@ -661,15 +661,23 @@ These items are flagged — do not invent or use placeholder text for them; wait
 
 ## Current Site State (Dec 2026 — supersedes the Section Mapping above where they conflict)
 
-- **Navigation (grouped, in this order):** Services ▾ · Get Started ▾ · Company ▾ · Resources ▾. Source of truth: `NAV` in `src/lib/site.ts`.
+- **Navigation (grouped, in this order):** Services ▾ · Get Started ▾ · Company ▾ · Resources ▾ · Contact ▾. Each heading links to its own overview page (`HubPage`). Source of truth: `NAV` in `src/lib/site.ts`.
 - **Reviews:** never use Mohammed Saleem's review or name anywhere on the site (client instruction). All reviews live on `/testimonials/all`; the Testimonials page shows the top 6 Yelp reviews (`TOP_YELP`).
 - **Illinois Shines / Solar for All logos:** always link to https://illinoisshines.com/ and https://www.illinoissfa.com/ wherever they appear.
 - **Contact data:** always import from `SITE` in `src/lib/site.ts`; never hardcode phone/email.
 - **Hero:** stock-photo crossfade slideshow (no wind/turbine video — 4A Solar has no connection to wind). Logo sits on a white card.
 - **Illinois Shines:** 4A Solar is an active participating contractor; the Illinois Shines section sits above Illinois Solar for All on the homepage and links to https://illinoisshines.com/.
-- **Forms:** Netlify Forms, posted to `/__forms.html` (`src/lib/netlifyForms.ts`). Forms: `contact` (with up to 5 file uploads) and `careers` (résumé upload). Notification emails are configured in the Netlify dashboard.
+- **Forms:** Netlify Forms, posted to `/__forms.html` (`src/lib/netlifyForms.ts`). Step-by-step request forms (quote, service, EV charging, removal & reinstallation, referral) are defined in `src/content/forms.ts` and rendered by `src/components/forms/StepForm.tsx`; after changing their fields run `node scripts/sync-forms.mjs` to re-register them in `public/__forms.html`. Other forms: `careers` (résumé upload), `booking`, `roof-check`. Notification emails are configured in the Netlify dashboard.
+- **Solar calculator (`/roof-check`):** `src/components/calculator/` (steps, results, three.js house). Savings maths and all market assumptions with sources: `src/lib/solarEstimate.ts`. Roof geometry: `src/lib/roofModel.ts` (shared by real Google roofs and the example house); Google Solar API: `src/lib/googleRoof.ts`. Works without keys (example house, USGS photo); needs `GOOGLE_MAPS_API_KEY` for address suggestions and real roofs. Prices shown are market averages and must stay labelled "not a 4A Solar quote". Real roofs open in a 3D photo view (Google Photorealistic 3D Tiles through `src/app/api/tiles3d/`, drawn by `photoHouse.ts`; 1,000 free views a month, then $6 per 1,000) with a "Model" toggle. Google's terms: keep the "Google Maps" credit visible, never measure from the photo mesh, never put it in a PDF. Limits live in `HOME_LIMITS` / `maxBatteries` (homes 50 panels and 4 batteries; businesses scale with the roof).
+- **Estimate PDFs:** `src/lib/estimatePdf.ts` + `SavePdfButton`, on every calculator. They are summaries, never contracts or quotes; keep that wording.
+- **Card grids:** use `.even-3` / `.even-2` (globals.css) so cards are always the same size. Never stretch or enlarge one card.
+- **Chat assistant:** `src/components/chat/` (UI), `src/app/api/chat/route.ts` (OpenRouter, streamed), knowledge and rules in `src/content/assistant.ts`, guards and the no-key fallback in `src/lib/assistant.ts`. The AI model answers first; the site's own answers are only a backup when the model is missing, slow or failing (and for fire/shock emergencies). It answers only from site content, never gives prices, and swaps out any dollar figure not already on the site.
+- **Naming Sam:** outside the About page (and quoted reviews), credit work to 4A Solar or "our team", not Sam by name. Reviews and past installs come from the team's earlier work in San Diego, so say that rather than implying 4A Solar did them.
+- **Page FAQs:** `src/content/pageFaqs.ts` (used by both the pages and the assistant).
+- **Payments (`/pay`):** Stripe Checkout via `src/lib/stripe.ts`. 4A Solar absorbs card fees. Ready-filled links work: `/pay?invoice=1042&amount=2500`.
 - **Careers:** includes a Second Chance (returning citizens) Installer Trainee posting tied to the Illinois Shines Equity Accountability System.
 - **Service pages** are data-driven from `src/content/services.ts` via `src/components/page/ServicePage.tsx`.
+- **Referral program:** $500 by check once the referred customer's system is installed and paid in full; the referred customer must be new to 4A Solar (`/referral-program`).
 - **Copyright:** "Copyright © {year} JBW Tech Co".
 - **Live colors in use:** navy `#08426E` (footer/stat band) alongside the Virya orange/beige/dark/muted tokens.
 

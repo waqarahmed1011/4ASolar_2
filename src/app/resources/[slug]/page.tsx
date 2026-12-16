@@ -35,7 +35,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           headline: a.title,
           description: a.description,
           image: `${SITE.url}${a.image}`,
-          author: { "@type": "Person", name: "Muqheet \"Sam\" Syed" },
+          author: { "@type": "Organization", name: "4A Solar" },
           publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/images/4asolar-logo.png` } },
           mainEntityOfPage: `${SITE.url}/resources/${a.slug}`,
         }}
@@ -63,8 +63,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               ))}
               <div className="callout">
                 <p style={{ margin: 0 }}>
-                  Written by Sam Syed, NABCEP Certified PV Installation Professional, PV System Inspector and former solar
-                  instructor. Incentive details change — <Link href="/solar-incentives">see our incentives guide</Link> or call {SITE.phone}.
+                  Written by 4A Solar&apos;s NABCEP-certified team. Incentive details change: <Link href="/solar-incentives">see our incentives guide</Link> or call {SITE.phone}.
                 </p>
               </div>
             </Prose>

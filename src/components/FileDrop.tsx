@@ -10,6 +10,7 @@ interface FileDropProps {
   hint?: string;
   dark?: boolean;
   maxFiles?: number;
+  maxBytes?: number;
 }
 
 export function FileDrop({
@@ -19,6 +20,7 @@ export function FileDrop({
   hint = "Utility bills, roof photos, site plans or existing system paperwork. PDF, JPG, PNG, HEIC or Word — up to 8 MB total.",
   dark = false,
   maxFiles = MAX_FILES,
+  maxBytes = MAX_UPLOAD_BYTES,
 }: FileDropProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
@@ -35,7 +37,7 @@ export function FileDrop({
         setError(`You can attach up to ${maxFiles} files.`);
         break;
       }
-      if (next.reduce((s, x) => s + x.size, 0) + f.size > MAX_UPLOAD_BYTES) {
+      if (next.reduce((s, x) => s + x.size, 0) + f.size > maxBytes) {
         setError("Files are over the 8 MB limit. Email larger files to us instead.");
         break;
       }

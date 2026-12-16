@@ -6,9 +6,9 @@ import { AllReviews } from "@/components/AllReviews";
 import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "All Reviews — Every Yelp and LinkedIn Review of Sam Syed",
+  title: "All Reviews — Every Yelp and LinkedIn Review",
   description:
-    "Every review of 4A Solar founder Sam Syed in one place: Yelp reviews from his San Diego solar customers and LinkedIn recommendations from clients, students and engineers.",
+    "Every review of the team behind 4A Solar in one place: Yelp reviews from our earlier solar work in San Diego and LinkedIn recommendations from clients, students and engineers.",
   path: "/testimonials/all",
   image: "/images/photos/gable-roof-solar.jpg",
 });
@@ -28,7 +28,7 @@ export default function AllReviewsPage() {
         <PageHero
           eyebrow="All reviews"
           title={["Every review,", "in one place."]}
-          intro="Yelp reviews from Sam's solar customers and LinkedIn recommendations from the clients, students and engineers who have worked with him."
+          intro="Yelp reviews from our team's earlier solar work in San Diego, and LinkedIn recommendations from the clients, students and engineers who have worked with our founder."
           image="/images/photos/gable-roof-solar.jpg"
           imageAlt="Solar panels under a blue sky"
           crumbs={[
@@ -42,7 +42,7 @@ export default function AllReviewsPage() {
           </div>
         </section>
         <section style={{ background: "#ffffff", paddingTop: 96 }}>
-          <CTABand title="Join our five-star customers." body="Get a free, no-pressure solar consultation with Sam." />
+          <CTABand title="Join our five-star customers." body="Get a free, no-pressure solar consultation with our team." />
         </section>
         <ContactSection />
       </main>

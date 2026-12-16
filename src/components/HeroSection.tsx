@@ -111,15 +111,11 @@ function HeroFull({ mounted }: { mounted: boolean }) {
       <div className="heroA-shade" />
       <div className={`heroA-center ${mounted ? "is-in" : ""}`}>
         <h1 className="sr-only">4A Solar — engineer-led solar installer proudly serving Chicago and surrounding areas. Keep it simple.</h1>
-        <Image
-          src="/images/4asolar-logo.png"
-          width={880}
-          height={283}
-          alt="4A Solar — Keep It Simple"
-          priority
-          sizes="(max-width: 768px) 86vw, 680px"
-          className="heroA-logo"
-        />
+        {/* Two layers so the tagline can be white on the photo while the mark keeps its colors. */}
+        <div className="heroA-logo">
+          <Image src="/images/4asolar-logo-mark.png" width={880} height={283} alt="4A Solar — Keep It Simple" priority sizes="(max-width: 768px) 86vw, 680px" className="heroA-mark" />
+          <Image src="/images/4asolar-tagline-white.png" width={880} height={283} alt="" priority sizes="(max-width: 768px) 86vw, 680px" className="heroA-tagline" />
+        </div>
         <div className="heroA-ctas">
           <Link href="/#contact" className="virya-btn-primary heroA-btn">
             Get a Free Quote <span aria-hidden="true">→</span>

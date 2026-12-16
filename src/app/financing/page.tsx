@@ -6,6 +6,7 @@ import { FAQ } from "@/components/page/FAQ";
 import { PageHero, CTABand, TrustStrip } from "@/components/page/blocks";
 import { Reveal, SplitHeading } from "@/components/motion/Reveal";
 import { pageMetadata, JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { FINANCING_FAQS } from "@/content/pageFaqs";
 
 export const metadata = pageMetadata({
   title: "Solar Financing in Chicago — Loans, Leases, PPAs & Cash",
@@ -49,18 +50,10 @@ const OPTIONS = [
   },
 ];
 
-const FAQS = [
-  { q: "Should I buy or lease solar?", a: "If you can use the incentives and want the most savings over the system's life, owning (cash or loan) usually wins. A lease or PPA can make sense if you want little upfront cost and no responsibility for maintenance. We'll show you both side by side." },
-  { q: "Can I finance solar with $0 down?", a: "Often, yes. Many solar loans offer $0-down options, subject to credit approval. We'll help you compare rates and terms so you understand exactly what you're signing." },
-  { q: "Does financing affect my Illinois Shines incentive?", a: "With a cash purchase or loan, you own the system and the REC incentive value comes to you. With a lease or PPA, the system owner receives it and passes the value on through your rate." },
-  { q: "Is there financing for low-income households?", a: "Yes. Illinois Solar for All offers solar for income-eligible households with no upfront cost and guaranteed savings. 4A Solar is a participating contractor — ask us whether you qualify." },
-  { q: "How do businesses finance solar?", a: "Options include cash, equipment loans, leases/PPAs and C-PACE where available. Eligible commercial projects may also benefit from federal tax credits and accelerated depreciation — talk to your tax advisor about your specifics." },
-];
-
 export default function FinancingPage() {
   return (
     <>
-      <JsonLd data={faqJsonLd(FAQS)} />
+      <JsonLd data={faqJsonLd(FINANCING_FAQS)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Financing", path: "/financing" }])} />
       <SiteHeader />
       <main id="main">
@@ -116,7 +109,7 @@ export default function FinancingPage() {
             </Reveal>
           </div>
         </section>
-        <FAQ items={FAQS} title={["Financing questions,", "answered plainly."]} background="#eee8e2" />
+        <FAQ items={FINANCING_FAQS} title={["Financing questions,", "answered plainly."]} background="#eee8e2" />
         <section style={{ background: "#ffffff", paddingTop: 96 }}>
           <CTABand title="Let's find the right fit." body="We'll compare cash, loan and lease options using your real numbers." />
         </section>

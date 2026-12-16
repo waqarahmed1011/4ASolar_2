@@ -6,9 +6,11 @@ import { FAQ } from "@/components/page/FAQ";
 import { PageHero, FeatureGrid, SplitSection, CTABand } from "@/components/page/blocks";
 import { Reveal } from "@/components/motion/Reveal";
 import { CarbonCalculator } from "@/components/solar/CarbonCalculator";
+import { ImpactGrid } from "@/components/solar/ImpactGrid";
 import { pageMetadata, JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { ARTICLES } from "@/content/articles";
 import { CLIMATE } from "@/content/climate";
+import { SUSTAINABILITY_FAQS } from "@/content/pageFaqs";
 
 export const metadata = pageMetadata({
   title: "Our Climate Commitment — Solar, Sustainability & CO₂ Savings",
@@ -17,13 +19,6 @@ export const metadata = pageMetadata({
   path: "/sustainability",
   image: "/images/photos/aerial-home-pool.jpg",
 });
-
-const FAQS = [
-  { q: "How much CO₂ does home solar save?", a: "A typical 8 kW Chicagoland system makes about 9,600 kWh a year. Using the EPA's average for grid electricity (about 0.7 metric tons of CO₂ per MWh), that's roughly 6.7 tons of CO₂ avoided every year, and well over 150 tons across its life." },
-  { q: "Isn't making solar panels bad for the environment?", a: "Manufacturing does use energy, but a panel typically pays that energy back within its first few years of operation and then produces clean power for 25 years or more. Across their full lifecycle, NREL research puts solar at roughly 40 grams of CO₂ per kWh, compared with about 1,000 grams for coal and around 490 for natural gas." },
-  { q: "Can solar panels be recycled?", a: "Yes. Panels are mostly glass and aluminum, with copper wiring and silicon cells, and most of that material can be recovered. Dedicated solar recycling programs are growing quickly in the US." },
-  { q: "Can my home or business be carbon neutral with solar?", a: "Solar can cover most or all of your electricity use, which is often the biggest single piece of a home's or small business's carbon footprint. Pair it with a battery, an EV and efficient electric heating and you can get very close to net-zero." },
-];
 
 const FOSSIL = [
   { k: "Carbon dioxide", v: "420+ ppm", body: "CO₂ in the atmosphere is now above 420 parts per million, up from about 280 before the industrial era, according to NOAA. Most of that increase comes from burning fossil fuels." },
@@ -37,7 +32,7 @@ const SUSTAIN_ARTICLES = ARTICLES.filter((a) => a.tag === "Sustainability");
 export default function SustainabilityPage() {
   return (
     <>
-      <JsonLd data={faqJsonLd(FAQS)} />
+      <JsonLd data={faqJsonLd(SUSTAINABILITY_FAQS)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Our Climate Commitment", path: "/sustainability" }])} />
       <SiteHeader />
       <main id="main">
@@ -95,17 +90,30 @@ export default function SustainabilityPage() {
           </div>
         </section>
 
+        <section className="section" style={{ background: "#ffffff" }}>
+          <div className="wrap">
+            <p className="eyebrow" style={{ marginBottom: 16 }}>Greenhouse gas emissions data</p>
+            <h2 className="h-section" style={{ marginBottom: 16 }}>
+              What our systems avoid <span style={{ color: "#9f908d" }}>every year.</span>
+            </h2>
+            <p className="lead" style={{ maxWidth: 720, marginBottom: 36 }}>
+              The yearly CO₂ avoided by the solar our team has installed is about the same as the emissions from:
+            </p>
+            <ImpactGrid />
+          </div>
+        </section>
+
         <FeatureGrid
           eyebrow="How we keep it sustainable"
           title={["Built to last.", "Designed to waste nothing."]}
-          background="#ffffff"
+          background="#eee8e2"
           items={[
             { title: "Right-sized, never oversized", body: "Systems are engineered to your real usage, so every panel earns its place and no material is wasted." },
             { title: "Built for 25+ years", body: "Quality equipment and code-perfect installs mean your system keeps cutting carbon for decades, not just until the warranty runs out." },
             { title: "Repair before replace", body: "We diagnose and fix systems of any brand to keep working panels on the roof and out of the waste stream." },
             { title: "Clean energy for everyone", body: "We help non-profits and income-eligible households use Illinois Solar for All and Illinois Shines, so clean power isn't only for some." },
             { title: "Electrify the rest", body: "Batteries and EV charging let you run more of your life on your own sunshine, from your car to your evenings." },
-            { title: "Training the workforce", body: "Sam has trained 200+ solar professionals. More skilled installers means more clean energy, done right." },
+            { title: "Training the workforce", body: "Our team has trained 200+ solar professionals. More skilled installers means more clean energy, done right." },
           ]}
         />
 
@@ -154,7 +162,7 @@ export default function SustainabilityPage() {
           </section>
         )}
 
-        <FAQ title={["Solar & the climate,", "answered simply."]} items={FAQS} background="#eee8e2" />
+        <FAQ title={["Solar & the climate,", "answered simply."]} items={SUSTAINABILITY_FAQS} background="#eee8e2" />
         <CTABand title="Ready to run on sunshine?" body="Get a free, no-pressure design from a NABCEP-certified engineer, including your CO₂ savings." />
         <ContactSection />
       </main>

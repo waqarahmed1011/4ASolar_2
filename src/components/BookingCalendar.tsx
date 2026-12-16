@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { submitNetlifyForm } from "@/lib/netlifyForms";
+import { notSent, submitNetlifyForm } from "@/lib/netlifyForms";
 import { SITE, SERVICE_OPTIONS } from "@/lib/site";
 
 const EMBED_URL = process.env.NEXT_PUBLIC_BOOKING_URL; // Calendly / Cal.com link, optional
@@ -91,9 +91,9 @@ export function BookingCalendar() {
     try {
       const ok = await submitNetlifyForm("booking", d);
       if (ok) setStep(3);
-      else setErr(`Something went wrong. Please call ${SITE.phone}.`);
+      else setErr(notSent(`Something went wrong. Please call ${SITE.phone}.`));
     } catch {
-      setErr(`Something went wrong. Please call ${SITE.phone}.`);
+      setErr(notSent(`Something went wrong. Please call ${SITE.phone}.`));
     } finally {
       setSending(false);
     }

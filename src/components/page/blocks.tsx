@@ -47,7 +47,7 @@ export function PageHero({ eyebrow, title, intro, image, imageAlt, crumbs = [], 
         <Reveal delay={0.25}>
           <p className="page-hero-intro">{intro}</p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 30 }}>
-            <Link href={primaryCta?.href ?? "/#contact"} className="virya-btn-primary">
+            <Link href={primaryCta?.href ?? "/request-a-quote"} className="virya-btn-primary">
               {primaryCta?.label ?? "Get a Free Quote"} →
             </Link>
             <a href={SITE.phoneHref} className="virya-btn-outline">Call {SITE.phone}</a>
@@ -272,7 +272,7 @@ export function RelatedLinks({ title = "Related services", links }: { title?: st
 
 /* ---------------------------------- CTA band ---------------------------------- */
 
-export function CTABand({ title, body }: { title: string; body: string }) {
+export function CTABand({ title, body, cta }: { title: string; body: string; cta?: { label: string; href: string } }) {
   return (
     <section style={{ background: "#ffffff", padding: "0 0 96px" }}>
       <div className="wrap">
@@ -282,7 +282,7 @@ export function CTABand({ title, body }: { title: string; body: string }) {
             <h2 className="h-section" style={{ color: "#fff", maxWidth: 680 }}>{title}</h2>
             <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 18, marginTop: 14, maxWidth: 560, lineHeight: 1.55 }}>{body}</p>
             <div style={{ display: "flex", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
-              <Link href="/#contact" className="virya-btn-primary">Get a Free Quote →</Link>
+              <Link href={cta?.href ?? "/request-a-quote"} className="virya-btn-primary">{cta?.label ?? "Get a Free Quote"} →</Link>
               <a href={SITE.phoneHref} className="virya-btn-outline">Call {SITE.phone}</a>
             </div>
           </div>

@@ -23,7 +23,7 @@ export function Analytics() {
       const label = (a.textContent || "").trim().slice(0, 60);
       if (href.startsWith("tel:")) track("click_call", { link_text: label });
       else if (href.startsWith("mailto:")) track("click_email", { link_text: label });
-      else if (href.includes("#contact")) track("click_quote_cta", { link_text: label });
+      else if (href.includes("#contact") || href.startsWith("/request-a-quote")) track("click_quote_cta", { link_text: label });
       else if (href.startsWith("/book")) track("click_book_cta", { link_text: label });
       else if (href.startsWith("/roof-check")) track("click_roof_check", { link_text: label });
     };

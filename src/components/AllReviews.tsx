@@ -24,7 +24,8 @@ const ITEMS: Item[] = [
     highlight: r.highlight,
     quote: r.quote,
   })),
-  ...REVIEWS.map((r) => ({
+  // Skip anyone already listed above with their Yelp review.
+  ...REVIEWS.filter((r) => !YELP_REVIEWS.some((y) => y.name === r.name)).map((r) => ({
     key: `l-${r.name}`,
     source: "linkedin" as const,
     name: r.name,
@@ -69,7 +70,7 @@ export function AllReviews() {
           </button>
         ))}
       </div>
-      <div className="ar-grid" aria-live="polite">
+      <div className="even-2" aria-live="polite">
         {list.map((r) => (
           <figure key={r.key} className="card-soft ar-card">
             <div className="ar-top">
@@ -95,14 +96,13 @@ export function AllReviews() {
         .ar-tab.is-on { background: #1f1e1e; color: #fff; border-color: #1f1e1e; }
         .ar-tab:focus-visible { outline: 2px solid #FF5938; outline-offset: 3px; }
         .ar-count { opacity: .6; margin-left: 4px; }
-        .ar-grid { columns: 3 320px; column-gap: 18px; }
-        .ar-card { break-inside: avoid; margin: 0 0 18px; padding: 28px; display: block; }
+        .ar-card { margin: 0; padding: clamp(26px, 2.6vw, 36px); display: flex; flex-direction: column; }
         .ar-top { display: flex; justify-content: space-between; align-items: center; }
         .ar-pill { font-size: 12px; letter-spacing: 0.06em; border-radius: 999px; padding: 3px 10px; }
         .ar-pill.yelp { color: #d32323; border: 1px solid rgba(211,35,35,0.3); }
         .ar-pill.linkedin { color: #0a66c2; border: 1px solid rgba(10,102,194,0.3); }
         .ar-highlight { font-size: 19px; line-height: 1.4; color: #1f1e1e; margin-top: 14px; letter-spacing: -0.01em; }
-        .ar-quote { font-size: 15.5px; line-height: 1.65; color: #3d3a39; margin-top: 10px; }
+        .ar-quote { font-size: 15.5px; line-height: 1.65; color: #3d3a39; margin-top: 10px; flex: 1; }
         .ar-who { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
         .ar-avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #FF5938, #08426E); color: #fff; font-size: 14px; flex-shrink: 0; }
         .ar-name { display: block; color: #1f1e1e; font-size: 16px; }

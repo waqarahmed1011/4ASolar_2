@@ -7,7 +7,7 @@ import { useInView, fadeUp } from "@/hooks/useInView";
 const panels = [
   {
     word: "Homeowners",
-    desc: "Going solar at home should be straightforward. Sam sizes your system based on your actual utility bills and roof conditions — no oversizing, no pressure, and a full walkthrough of every incentive available to you.",
+    desc: "Going solar at home should be straightforward. We size your system based on your actual utility bills and roof conditions — no oversizing, no pressure, and a full walkthrough of every incentive available to you.",
     image: "/images/photos/tile-roof-home.jpg",
     href: "/residential",
     tags: [

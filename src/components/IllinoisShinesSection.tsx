@@ -9,7 +9,7 @@ const STEPS = [
   {
     n: "01",
     title: "We design & install",
-    body: "Sam engineers a system sized to your real usage. As an Illinois Shines participating contractor, we handle the program paperwork for you.",
+    body: "We engineer a system sized to your real usage. As an Illinois Shines participating contractor, we handle the program paperwork for you.",
   },
   {
     n: "02",
@@ -53,7 +53,7 @@ export function IllinoisShinesSection() {
               receive REC incentive payments for the solar energy their systems produce.
             </p>
             <div style={{ display: "flex", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
-              <Link href="/#contact" className="virya-btn-primary">See if you qualify →</Link>
+              <Link href="/request-a-quote" className="virya-btn-primary">See if you qualify →</Link>
               <Link href="/solar-incentives" className="virya-btn-ghost">All Illinois incentives</Link>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { JsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MobileCTA } from "@/components/MobileCTA";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Analytics } from "@/components/Analytics";
 import { BadgeLightbox } from "@/components/BadgeLightbox";
 
@@ -74,6 +75,7 @@ export default function RootLayout({
         <SmoothScroll />
         {children}
         <MobileCTA />
+        <ChatWidget />
         <Analytics />
         <BadgeLightbox />
       </body>
