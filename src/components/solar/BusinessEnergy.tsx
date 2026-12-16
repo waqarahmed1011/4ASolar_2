@@ -24,7 +24,9 @@ const KINDS: { id: Kind; label: string; blurb: string; maxKw: number }[] = [
   { id: "restaurant", label: "Restaurant", blurb: "Kitchens peak at lunch and again at dinner.", maxKw: 50 },
 ];
 
-const DEMAND_RATE = 15; // $ per kW of monthly peak demand (illustrative)
+// ComEd's 2026 delivery charge per kW of monthly peak demand: $12.92 up to 100 kW, $13.02 from 101 to 400 kW.
+// Source: ComEd, "A Guide to the Retail Customer's Billed Delivery Service Charges", June 2026.
+const DEMAND_RATE = 13;
 const ENERGY_RATE = 0.11; // $ per kWh (illustrative commercial supply + delivery)
 const BATT_KW = 40;
 const BATT_KWH = 120;
@@ -233,7 +235,7 @@ export function BusinessEnergy({ id = "business-energy", defaultKind = "office" 
         ["Energy savings", `${money(energySave)} a month`],
       ] as [string, string][],
     }],
-    notes: [`Assumes $${DEMAND_RATE} per kW of demand and ${Math.round(ENERGY_RATE * 100)} cents per kWh, with a typical load for this kind of building. Solar is averaged over a year.`, "Demand savings count the battery only, since the month's peak can fall on a cloudy day. Savings are before the cost of the system."],
+    notes: [`Assumes about $${DEMAND_RATE} per kW of demand (ComEd's 2026 delivery charge) and ${Math.round(ENERGY_RATE * 100)} cents per kWh, with a typical load for this kind of building. Solar is averaged over a year.`, "Demand savings count the battery only, since the month's peak can fall on a cloudy day. Savings are before the cost of the system."],
     file: "4A-Solar-business-estimate",
   });
 
